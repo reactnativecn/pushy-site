@@ -183,7 +183,7 @@
 `,(0,i.jsxs)(d.li,{children:["在正常解析启动 bundle 之前调用 ",(0,i.jsx)(d.code,{children:"configure"}),"，解析之后调用 ",(0,i.jsx)(d.code,{children:"prepareBundle"}),"。",(0,i.jsx)(d.code,{children:"prepareBundle"})," 不会再次解析 bundle、不会重载 React Native，也不会弹窗；选定的 bundle 从下次启动开始使用。"]}),`
 `,(0,i.jsx)(d.li,{children:"调用了这些原生接口的宿主需要同步修改调用代码并重新构建原生应用。JS SDK、JS 桥接、服务端路径、配置值、结果字段和持久化状态均不变，未调用原生宿主接口的应用正常升级即可。"}),`
 `]}),`
-`,(0,i.jsxs)(d.p,{children:["完整示例见",(0,i.jsx)(d.a,{href:"https://pushy.react-native.cn/docs/native-api",rel:"noopener noreferrer",target:"_blank",children:"原生配置与更新"}),"。"]}),`
+`,(0,i.jsxs)(d.p,{children:["完整示例见",(0,i.jsx)(d.a,{href:"https://pushy.reactnative.cn/docs/native-api",rel:"noopener noreferrer",target:"_blank",children:"原生配置与更新"}),"。"]}),`
 `,(0,i.jsx)(d.p,{children:(0,i.jsx)(d.a,{href:"https://github.com/reactnativecn/react-native-update/compare/v10.58.1...v10.59.0",rel:"noopener noreferrer",target:"_blank",children:"完整变更记录"})}),`
 `,(0,i.jsxs)(d.h2,{id:"v10581",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#v10581",children:"#"}),"v10.58.1"]}),`
 `,(0,i.jsx)(d.p,{children:"发布于 2026-09-26"}),`
