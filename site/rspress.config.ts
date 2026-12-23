@@ -12,7 +12,6 @@ const LOGO_PNG = `${SITE_ORIGIN}/images/logo-512.png`;
 
 const SAME_AS_LINKS = [
   'https://github.com/reactnativecn/react-native-update',
-  'https://github.com/reactnativecn/react-native-update-cli',
   'https://www.npmjs.com/package/react-native-update',
   'https://www.npmjs.com/package/react-native-update-cli',
   'https://reactnative.cn',

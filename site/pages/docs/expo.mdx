@@ -68,7 +68,7 @@ Expo 项目要做热更新（OTA），常见的选择有两个：Expo 官方的 
 | **是否需要 EAS Build** | 不需要，本地编译、EAS Build 或其他 CI 均可 | 不强制，官方说明可脱离 EAS Build 单独使用，但需自行配置 channel，部分依赖构建信息的功能不可用 |
 | **鸿蒙（HarmonyOS）** | 第一方支持，见[安装配置](/docs/getting-started)中的 Harmony 部分 | `expo-updates` 仅支持 iOS 和 Android |
 | **Expo Go** | 不支持，需要 prebuild 后自行编译 | 可配合 development build 预览更新 |
-| **客户端与工具** | 客户端、命令行工具与管理界面代码开源 | `expo-updates` 客户端开源，服务端为 Expo 托管服务 |
+| **客户端与工具** | 客户端与管理界面代码开源，命令行工具免费使用 | `expo-updates` 客户端开源，服务端为 Expo 托管服务 |
 
 关于鸿蒙需要说明一点：Expo 本身不面向鸿蒙构建。如果你的 React Native 应用同时有鸿蒙版本（基于 React Native for OpenHarmony），Pushy 可以用同一套服务和命令行管理 iOS、Android 与鸿蒙三端的热更新；鸿蒙端的接入方式与 Expo 无关，按[安装配置](/docs/getting-started)中的 Harmony 部分进行即可。
 
