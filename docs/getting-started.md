@@ -339,7 +339,29 @@ run-ios 或 run-android 命令编译，或在 Xcode/Android Studio
 
 #### Harmony
 
-在 `harmony/entry/src/main/cpp/CMakeLists.txt` 中，`add_library(rnoh_app ...)` 之后增加如下配置即可：
+以下配置已在 React Native 0.86.3 与 RNOH 0.86.2 上验证。
+
+首先确认 `harmony/entry/src/main/cpp/CMakeLists.txt` 引入 RNOH 的写法与所用的包一致（二选一，放在 `add_library(rnoh_app ...)` 之前；已经能正常编译的工程无需改动）。
+
+源码包：
+
+```cmake
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@rnoh/react-native-openharmony/src/main/cpp")
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+```
+
+预编译包 `react_native_openharmony_release2.har`：
+
+```cmake
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@rnoh/react-native-openharmony/include")
+include("${RNOH_CPP_DIR}/react-native-harmony.cmake")
+```
+
+:::info
+RNOH 0.86.x 的源码包需要 HarmonyOS API 26 的 SDK 才能编译；`release2` 预编译包可以在 API 24 上构建，但其中的 C++ 库仅包含 `arm64-v8a` 架构。预编译包的依赖配置见[鸿蒙热更新](https://pushy.reactnative.cn/docs/harmony.md#%E5%BC%95%E5%85%A5-rnoh-%E7%9A%84-c-%E9%83%A8%E5%88%86)。
+:::
+
+然后在 `add_library(rnoh_app ...)` 之后增加如下配置：
 
 ```cmake
 set(PUSHY_CPP_DIR "${NODE_MODULES}/react-native-update/harmony/pushy/src/main/cpp")
@@ -393,19 +415,21 @@ export default {
 };
 ```
 
-在 `harmony/entry/src/main/ets/RNPackagesFactory.ts` 代码如下：
+`harmony/entry/src/main/ets/RNPackagesFactory.ets` 代码如下：
 
 ```ts
 import type {
   RNPackageContext,
   RNPackage,
-} from "@rnoh/react-native-openharmony/ts";
-import { PushyPackage } from "pushy/ts";
+} from "@rnoh/react-native-openharmony";
+import { PushyPackage } from "pushy";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [new PushyPackage(ctx)];
 }
 ```
+
+旧写法（`RNPackagesFactory.ts` 配合 `import { PushyPackage } from "pushy/ts"`）仍可使用，但已弃用。迁移时把文件扩展名改为 `.ets`，并按上面的示例修改两处 import，不要同时保留 `.ts` 与 `.ets` 两个同名文件。从 `pushy` 导入 `PushyPackage` 需要 `react-native-update` v10.39.0 及以上版本。
 
 在 `harmony/entry/src/main/ets/pages/Index.ets` 中增加如下代码：
 
@@ -413,7 +437,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 // ... 其它代码
 
 // ↓↓↓请注意不要少了这句import
-import { PushyFileJSBundleProvider } from 'pushy/src/main/ets/PushyFileJSBundleProvider';
+import { PushyFileJSBundleProvider } from 'pushy';
 // ↑↑↑
 
 @Entry
@@ -432,7 +456,6 @@ struct Index {
     // when handled by RN
     this.rnohCoreContext!.dispatchBackPress()
 
-    // this.preferences = preferences.getPreferencesSync(this.context, {name:'update'});
     return true
   }
 
@@ -460,6 +483,10 @@ struct Index {
   }
 }
 ```
+
+:::warning
+如果使用 RNOH 0.72，请保留 `RNApp` 中的 `enableCAPIArchitecture`、`enableNDKTextMeasuring`、`arkTsComponentNames` 和 `ENABLE_RN_INSTANCE_CLEAN_UP`：0.72 仍会读取这些配置，从 0.77 起才失效。完整写法见[鸿蒙热更新](https://pushy.reactnative.cn/docs/harmony.md#%E7%94%A8-pushy-%E5%8A%A0%E8%BD%BD-bundle)。
+:::
 
 :::info
 请记得，任意在 `ios`、`android` 或 `harmony` 目录下的修改，都需要重新编译后才能生效。
