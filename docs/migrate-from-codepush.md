@@ -19,7 +19,7 @@
 - 下发增量补丁（bsdiff/hdiff，并针对 Hermes 字节码做了专项优化），而不是完整 bundle，详见[产品简介](https://pushy.reactnative.cn/docs/intro.md)；
 - 新版本启动崩溃自动回滚，后台支持按比例[灰度发布](https://pushy.reactnative.cn/docs/publish.md#%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)和版本健康度统计；
 - 支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与新架构；
-- 客户端 SDK 与命令行工具开源，有免费版，配额见[价格页](https://pushy.reactnative.cn/pricing.md)。
+- 客户端 SDK 开源，有免费版，配额见[价格页](https://pushy.reactnative.cn/pricing.md)。
 
 ## 概念对照
 

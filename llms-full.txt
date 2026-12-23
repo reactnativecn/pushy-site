@@ -356,7 +356,7 @@ url: https://pushy.reactnative.cn/codepush-alternative.md
 
 ### 4. 迁移到持续维护的原生热更新服务 Pushy
 
-Pushy（[`react-native-update`](https://github.com/reactnativecn/react-native-update)）自 2016 年起稳定运营至今，客户端 SDK 与 CLI 完全开源，发布心智与 CodePush 高度一致，同时补齐了现代 React Native 工程的核心诉求：
+Pushy（[`react-native-update`](https://github.com/reactnativecn/react-native-update)）自 2016 年起稳定运营至今，客户端 SDK 完全开源，发布心智与 CodePush 高度一致，同时补齐了现代 React Native 工程的核心诉求：
 
 - **新旧架构与全平台通吃**：同时兼容旧架构与 [React Native 新架构（0.82+ / Bridgeless）](https://pushy.reactnative.cn/docs/new-architecture.md)，支持 **iOS、Android 与鸿蒙 HarmonyOS NEXT**，兼容 Expo SDK 50+ prebuild。
 - **Hermes 字节码 KB 级增量**：针对每个登记的原生包计算 HBC 结构感知差量，改一行代码仅需下发 **3.4 KB**（[公开基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)），应用上架后的第一次热更新即是差量包。
@@ -406,7 +406,7 @@ Pushy 每个平台只需一个 `appKey`，无需在工程里维护多套 Deploym
 
 ### 如果公司合规要求服务端必须私有化部署或使用海外主体签约怎么办？
 
-Pushy 客户端、CLI 与管理前端均已在 GitHub 开源。如需在内网或自有云环境部署完整服务端，可发邮件至 `hi@charmlot.com` 洽谈私有化部署方案；如为出海业务需要新加坡公司主体签约与美元计费，可直接使用同源国际版服务 [Cresc](https://cresc.dev/)。
+Pushy 客户端 SDK 与管理前端已在 GitHub 开源，CLI 免费使用但不开源。如需在内网或自有云环境部署完整服务端，可发邮件至 `hi@charmlot.com` 洽谈私有化部署方案；如为出海业务需要新加坡公司主体签约与美元计费，可直接使用同源国际版服务 [Cresc](https://cresc.dev/)。
 
 ## 相关阅读
 
@@ -694,7 +694,7 @@ Expo 官方仓库中的 [`custom-expo-updates-server`](https://github.com/expo/c
 
 ### Pushy 支持私有化部署吗？
 
-支持。标准公有云套餐已包含国内外高速 CDN 且免流量费；若金融、政企等客户因数据合规要求必须将服务端部署在自有服务器或私有云内，可发送邮件至 `hi@charmlot.com` 咨询商业私有化部署方案。客户端 SDK（MIT）与 CLI（BSD-3-Clause）代码均完全开源可审计。
+支持。标准公有云套餐已包含国内外高速 CDN 且免流量费；若金融、政企等客户因数据合规要求必须将服务端部署在自有服务器或私有云内，可发送邮件至 `hi@charmlot.com` 咨询商业私有化部署方案。客户端 SDK（MIT）代码完全开源可审计。
 
 ### 移除 `expo-updates` 后还能继续用 EAS Build 和 Expo Router 吗？
 
@@ -765,7 +765,7 @@ url: https://pushy.reactnative.cn/hot-updater-vs-pushy.md
 
 # hot-updater vs Pushy：开源自建与托管式 React Native 热更新对比
 
-[hot-updater](https://hot-updater.dev) 与 Pushy 都是 CodePush 停服后活跃演进的 React Native 热更新方案，但两者在架构取舍上走向了两个明确的方向：**hot-updater 提供开源全栈代码，由你在自己的云账号里部署存储、数据库和边缘函数；Pushy 则把服务端、差量计算引擎与国内外双 CDN 全部托管好，按固定套餐开箱即用**（同时保持客户端 SDK 与 CLI 开源）。
+[hot-updater](https://hot-updater.dev) 与 Pushy 都是 CodePush 停服后活跃演进的 React Native 热更新方案，但两者在架构取舍上走向了两个明确的方向：**hot-updater 提供开源全栈代码，由你在自己的云账号里部署存储、数据库和边缘函数；Pushy 则把服务端、差量计算引擎与国内外双 CDN 全部托管好，按固定套餐开箱即用**（客户端 SDK 保持开源）。
 
 > 本文关于 hot-updater 的信息核对自其官方文档与 GitHub 仓库（截至 2026 年 10 月）。如有更新欢迎发邮件至 `hi@charmlot.com` 指正。
 
@@ -779,7 +779,7 @@ url: https://pushy.reactnative.cn/hot-updater-vs-pushy.md
 | 对比维度 | hot-updater | Pushy（`react-native-update`） |
 | - | - | - |
 | **部署模式** | **纯自托管**：通过 CLI 在你自己的 Cloudflare、Supabase、Firebase、AWS 等云账号中开通存储、数据库与边缘函数 | **全托管开箱即用**（含国内外高速 CDN）；亦提供按需报价的商业私有化部署版本 |
-| **开源协议** | MIT（服务端与控制台在对第三方提供托管服务时附加署名条款） | 客户端 SDK（MIT）、CLI（BSD-3-Clause）与管理后台前端开源 |
+| **开源协议** | MIT（服务端与控制台在对第三方提供托管服务时附加署名条款） | 客户端 SDK（MIT）与管理后台前端开源，CLI 免费使用但不开源 |
 | **软件与云费用** | 软件免费；你自行向云厂商支付对象存储、数据库、函数计算与 CDN 出网流量费 | 提供免费版；付费版 **¥960/年**起（专业版 ¥7,200/年含 100 万次日查），**CDN 流量全包无超额账单** |
 | **Hermes 增量算法** | 对变更的 Hermes bundle 默认使用普通 bsdiff（其余变更文件全量下载） | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**，普通 bsdiff 则需 93.7 KB（[公开基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)） |
 | **中国大陆网络体验** | 取决于所选云厂商；默认的 Cloudflare / Supabase / Firebase 在国内直连普遍存在延迟高或连通率波动问题 | **国内阿里云高速 CDN + 海外 Cloudflare 智能分流**，无需自行折腾域名备案与跨境加速 |
@@ -829,7 +829,7 @@ hot-updater 没有软件授权费，但“软件免费”并不等于“总拥�
 
 ### Pushy 的代码也是开源的吗？能私有化部署吗？
 
-Pushy 的客户端 SDK `react-native-update`（MIT）、命令行工具 `react-native-update-cli`（BSD-3-Clause）和管理端前端均在 [GitHub](https://github.com/reactnativecn/react-native-update) 开源，代码透明可审计。有内网隔离或私有云部署需求的企业，也可联系 `hi@charmlot.com` 获取官方商业支持的私有化服务端部署方案。
+Pushy 的客户端 SDK `react-native-update`（MIT）和管理端前端在 [GitHub](https://github.com/reactnativecn/react-native-update) 开源，集成进应用的代码透明可审计。命令行工具 `react-native-update-cli` 通过 npm 免费提供，不开源。有内网隔离或私有云部署需求的企业，也可联系 `hi@charmlot.com` 获取官方商业支持的私有化服务端部署方案。
 
 ### Pushy 支持鸿蒙（HarmonyOS NEXT）吗？
 
@@ -1308,7 +1308,7 @@ url: https://pushy.reactnative.cn/docs/intro.md
 
 # Pushy - 专业的热更新解决方案
 
-Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造的热更新服务，由 React Native 中文网自 2016 年起研发并持续运营。它让 JS 代码和图片等资源的修改无需重新提交应用商店审核即可下发到用户手机：增量包通常只有几十 KB，国内走阿里云 CDN、海外走 Cloudflare 分发，新版本启动崩溃会自动回滚。Pushy 支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与 React Native 新架构，客户端和命令行工具完全开源，提供免费版，可直接替代已于 2025 年 3 月 31 日停服的 Microsoft CodePush（App Center）。
+Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造的热更新服务，由 React Native 中文网自 2016 年起研发并持续运营。它让 JS 代码和图片等资源的修改无需重新提交应用商店审核即可下发到用户手机：增量包通常只有几十 KB，国内走阿里云 CDN、海外走 Cloudflare 分发，新版本启动崩溃会自动回滚。Pushy 支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与 React Native 新架构，客户端 SDK 完全开源，提供免费版，可直接替代已于 2025 年 3 月 31 日停服的 Microsoft CodePush（App Center）。
 
 [![npm version](https://badge.fury.io/js/react-native-update.svg)](https://www.npmjs.com/package/react-native-update)
 
@@ -1318,7 +1318,7 @@ Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造�
 
 我们致力于为全球 React Native 开发者提供最快速、最稳定、最经济的热更新体验。
 
-[reactnativecn/react-native-updatePushy 的核心代码在 GitHub 上完全开源。如果它帮到了你，欢迎点个 Star，这是对我们持续维护最好的鼓励。](https://github.com/reactnativecn/react-native-update)[Star](https://github.com/reactnativecn/react-native-update)
+[reactnativecn/react-native-updatePushy 的客户端 SDK 在 GitHub 上完全开源。如果它帮到了你，欢迎点个 Star，这是对我们持续维护最好的鼓励。](https://github.com/reactnativecn/react-native-update)[Star](https://github.com/reactnativecn/react-native-update)
 
 :::tip 推荐接入方式
 如果你正在使用 AI 编程工具，推荐先看[用 AI 自动接入](https://pushy.reactnative.cn/docs/skills.md)，复制提示词，让 AI 根据你的项目结构完成大部分接入改动。手动文档更适合混编项目、monorepo 或需要逐项校对的场景。
@@ -1336,7 +1336,7 @@ Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造�
   - ✅ **Expo** - 无缝集成
   - ✅ **新架构** - 第一时间跟进支持
   - ✅ **Hermes** - 完整支持字节码格式
-- **📖 核心逻辑完全开源**：客户端、命令行工具以及管理界面代码都[完全开源](https://github.com/reactnativecn)，接受社区审计，代码透明可信，你可以随时迁移到自建服务器或其他服务
+- **📖 客户端完全开源**：集成进应用的客户端 SDK 以及管理界面代码都[完全开源](https://github.com/reactnativecn)，接受社区审计，代码透明可信，你可以随时迁移到自建服务器或其他服务
 - **📊 发布全程可控**：后台自带**版本统计、按比例灰度发布、健康度监控**，每次发布的覆盖进度和稳定性一目了然，无需自建数据链路
 - **🔒 数据安全**：可以自行插入数据埋点，完全掌控自己的数据
 - **💬 专业人工支持**：提供付费专人技术支持，有问必答，确保你的应用稳定运行
@@ -4751,7 +4751,7 @@ url: https://pushy.reactnative.cn/docs/migrate-from-codepush.md
 - 下发增量补丁（bsdiff/hdiff，并针对 Hermes 字节码做了专项优化），而不是完整 bundle，详见[产品简介](https://pushy.reactnative.cn/docs/intro.md)；
 - 新版本启动崩溃自动回滚，后台支持按比例[灰度发布](https://pushy.reactnative.cn/docs/publish.md#%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)和版本健康度统计；
 - 支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与新架构；
-- 客户端 SDK 与命令行工具开源，有免费版，配额见[价格页](https://pushy.reactnative.cn/pricing.md)。
+- 客户端 SDK 开源，有免费版，配额见[价格页](https://pushy.reactnative.cn/pricing.md)。
 
 ## 概念对照
 
@@ -5112,7 +5112,7 @@ Expo 项目要做热更新（OTA），常见的选择有两个：Expo 官方的 
 | **是否需要 EAS Build** | 不需要，本地编译、EAS Build 或其他 CI 均可 | 不强制，官方说明可脱离 EAS Build 单独使用，但需自行配置 channel，部分依赖构建信息的功能不可用 |
 | **鸿蒙（HarmonyOS）** | 第一方支持，见[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)中的 Harmony 部分 | `expo-updates` 仅支持 iOS 和 Android |
 | **Expo Go** | 不支持，需要 prebuild 后自行编译 | 可配合 development build 预览更新 |
-| **客户端与工具** | 客户端、命令行工具与管理界面代码开源 | `expo-updates` 客户端开源，服务端为 Expo 托管服务 |
+| **客户端与工具** | 客户端与管理界面代码开源，命令行工具免费使用 | `expo-updates` 客户端开源，服务端为 Expo 托管服务 |
 
 关于鸿蒙需要说明一点：Expo 本身不面向鸿蒙构建。如果你的 React Native 应用同时有鸿蒙版本（基于 React Native for OpenHarmony），Pushy 可以用同一套服务和命令行管理 iOS、Android 与鸿蒙三端的热更新；鸿蒙端的接入方式与 Expo 无关，按[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)中的 Harmony 部分进行即可。
 
@@ -6549,7 +6549,7 @@ Microsoft App Center（含 CodePush）已于 2025 年 3 月 31 日停止服务�
 
 ### Pushy 是开源的吗？
 
-是的。Pushy 的客户端 SDK、命令行工具和管理界面代码都在 [GitHub](https://github.com/reactnativecn) 上开源，接受社区审计。
+集成进应用的客户端 SDK 和管理界面代码在 [GitHub](https://github.com/reactnativecn) 上开源，接受社区审计。命令行工具 `react-native-update-cli` 通过 npm 免费提供，不开源。
 
 ***
 

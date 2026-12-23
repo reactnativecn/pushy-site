@@ -39,7 +39,7 @@
 
 ### 4. 迁移到持续维护的原生热更新服务 Pushy
 
-Pushy（[`react-native-update`](https://github.com/reactnativecn/react-native-update)）自 2016 年起稳定运营至今，客户端 SDK 与 CLI 完全开源，发布心智与 CodePush 高度一致，同时补齐了现代 React Native 工程的核心诉求：
+Pushy（[`react-native-update`](https://github.com/reactnativecn/react-native-update)）自 2016 年起稳定运营至今，客户端 SDK 完全开源，发布心智与 CodePush 高度一致，同时补齐了现代 React Native 工程的核心诉求：
 
 - **新旧架构与全平台通吃**：同时兼容旧架构与 [React Native 新架构（0.82+ / Bridgeless）](https://pushy.reactnative.cn/docs/new-architecture.md)，支持 **iOS、Android 与鸿蒙 HarmonyOS NEXT**，兼容 Expo SDK 50+ prebuild。
 - **Hermes 字节码 KB 级增量**：针对每个登记的原生包计算 HBC 结构感知差量，改一行代码仅需下发 **3.4 KB**（[公开基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)），应用上架后的第一次热更新即是差量包。
@@ -89,7 +89,7 @@ Pushy 每个平台只需一个 `appKey`，无需在工程里维护多套 Deploym
 
 ### 如果公司合规要求服务端必须私有化部署或使用海外主体签约怎么办？
 
-Pushy 客户端、CLI 与管理前端均已在 GitHub 开源。如需在内网或自有云环境部署完整服务端，可发邮件至 `hi@charmlot.com` 洽谈私有化部署方案；如为出海业务需要新加坡公司主体签约与美元计费，可直接使用同源国际版服务 [Cresc](https://cresc.dev/)。
+Pushy 客户端 SDK 与管理前端已在 GitHub 开源，CLI 免费使用但不开源。如需在内网或自有云环境部署完整服务端，可发邮件至 `hi@charmlot.com` 洽谈私有化部署方案；如为出海业务需要新加坡公司主体签约与美元计费，可直接使用同源国际版服务 [Cresc](https://cresc.dev/)。
 
 ## 相关阅读
 

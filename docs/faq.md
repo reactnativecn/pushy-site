@@ -57,7 +57,7 @@ Microsoft App Center（含 CodePush）已于 2025 年 3 月 31 日停止服务�
 
 ### Pushy 是开源的吗？
 
-是的。Pushy 的客户端 SDK、命令行工具和管理界面代码都在 [GitHub](https://github.com/reactnativecn) 上开源，接受社区审计。
+集成进应用的客户端 SDK 和管理界面代码在 [GitHub](https://github.com/reactnativecn) 上开源，接受社区审计。命令行工具 `react-native-update-cli` 通过 npm 免费提供，不开源。
 
 ***
 

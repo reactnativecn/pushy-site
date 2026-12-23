@@ -2,7 +2,7 @@
 
 # Pushy - 专业的热更新解决方案
 
-Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造的热更新服务，由 React Native 中文网自 2016 年起研发并持续运营。它让 JS 代码和图片等资源的修改无需重新提交应用商店审核即可下发到用户手机：增量包通常只有几十 KB，国内走阿里云 CDN、海外走 Cloudflare 分发，新版本启动崩溃会自动回滚。Pushy 支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与 React Native 新架构，客户端和命令行工具完全开源，提供免费版，可直接替代已于 2025 年 3 月 31 日停服的 Microsoft CodePush（App Center）。
+Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造的热更新服务，由 React Native 中文网自 2016 年起研发并持续运营。它让 JS 代码和图片等资源的修改无需重新提交应用商店审核即可下发到用户手机：增量包通常只有几十 KB，国内走阿里云 CDN、海外走 Cloudflare 分发，新版本启动崩溃会自动回滚。Pushy 支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与 React Native 新架构，客户端 SDK 完全开源，提供免费版，可直接替代已于 2025 年 3 月 31 日停服的 Microsoft CodePush（App Center）。
 
 [![npm version](https://badge.fury.io/js/react-native-update.svg)](https://www.npmjs.com/package/react-native-update)
 
@@ -12,7 +12,7 @@ Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造�
 
 我们致力于为全球 React Native 开发者提供最快速、最稳定、最经济的热更新体验。
 
-[reactnativecn/react-native-updatePushy 的核心代码在 GitHub 上完全开源。如果它帮到了你，欢迎点个 Star，这是对我们持续维护最好的鼓励。](https://github.com/reactnativecn/react-native-update)[Star](https://github.com/reactnativecn/react-native-update)
+[reactnativecn/react-native-updatePushy 的客户端 SDK 在 GitHub 上完全开源。如果它帮到了你，欢迎点个 Star，这是对我们持续维护最好的鼓励。](https://github.com/reactnativecn/react-native-update)[Star](https://github.com/reactnativecn/react-native-update)
 
 :::tip 推荐接入方式
 如果你正在使用 AI 编程工具，推荐先看[用 AI 自动接入](https://pushy.reactnative.cn/docs/skills.md)，复制提示词，让 AI 根据你的项目结构完成大部分接入改动。手动文档更适合混编项目、monorepo 或需要逐项校对的场景。
@@ -30,7 +30,7 @@ Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造�
   - ✅ **Expo** - 无缝集成
   - ✅ **新架构** - 第一时间跟进支持
   - ✅ **Hermes** - 完整支持字节码格式
-- **📖 核心逻辑完全开源**：客户端、命令行工具以及管理界面代码都[完全开源](https://github.com/reactnativecn)，接受社区审计，代码透明可信，你可以随时迁移到自建服务器或其他服务
+- **📖 客户端完全开源**：集成进应用的客户端 SDK 以及管理界面代码都[完全开源](https://github.com/reactnativecn)，接受社区审计，代码透明可信，你可以随时迁移到自建服务器或其他服务
 - **📊 发布全程可控**：后台自带**版本统计、按比例灰度发布、健康度监控**，每次发布的覆盖进度和稳定性一目了然，无需自建数据链路
 - **🔒 数据安全**：可以自行插入数据埋点，完全掌控自己的数据
 - **💬 专业人工支持**：提供付费专人技术支持，有问必答，确保你的应用稳定运行

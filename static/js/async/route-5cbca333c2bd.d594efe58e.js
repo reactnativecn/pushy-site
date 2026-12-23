@@ -35,7 +35,7 @@
 `,(0,h.jsxs)(d.p,{children:["有免费版：可创建 3 个应用，每个应用可上传 30 个原生包和 30 个热更包，所有应用每天累计 1000 次更新检查，CDN 流量不额外收费。付费版从标准版 960 元/年起，新用户注册验证后自动获得 7 天专业版试用。具体配额以",(0,h.jsx)(d.a,{href:"/pricing.html",children:"价格页"}),"为准。"]}),`
 `,(0,h.jsx)(d.hr,{}),`
 `,(0,h.jsxs)(d.h3,{id:"pushy-是开源的吗",children:[(0,h.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#pushy-是开源的吗",children:"#"}),"Pushy 是开源的吗？"]}),`
-`,(0,h.jsxs)(d.p,{children:["是的。Pushy 的客户端 SDK、命令行工具和管理界面代码都在 ",(0,h.jsx)(d.a,{href:"https://github.com/reactnativecn",rel:"noopener noreferrer",target:"_blank",children:"GitHub"})," 上开源，接受社区审计。"]}),`
+`,(0,h.jsxs)(d.p,{children:["集成进应用的客户端 SDK 和管理界面代码在 ",(0,h.jsx)(d.a,{href:"https://github.com/reactnativecn",rel:"noopener noreferrer",target:"_blank",children:"GitHub"})," 上开源，接受社区审计。命令行工具 ",(0,h.jsx)(d.code,{children:"react-native-update-cli"})," 通过 npm 免费提供，不开源。"]}),`
 `,(0,h.jsx)(d.hr,{}),`
 `,(0,h.jsxs)(d.h2,{id:"业务问题",children:[(0,h.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#业务问题",children:"#"}),"业务问题"]}),`
 `,(0,h.jsxs)(d.h3,{id:"热更新会被苹果拒审吗能否上架-app-store",children:[(0,h.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#热更新会被苹果拒审吗能否上架-app-store",children:"#"}),"热更新会被苹果拒审吗？能否上架 App Store？"]}),`

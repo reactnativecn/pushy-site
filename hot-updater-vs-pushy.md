@@ -2,7 +2,7 @@
 
 # hot-updater vs Pushy：开源自建与托管式 React Native 热更新对比
 
-[hot-updater](https://hot-updater.dev) 与 Pushy 都是 CodePush 停服后活跃演进的 React Native 热更新方案，但两者在架构取舍上走向了两个明确的方向：**hot-updater 提供开源全栈代码，由你在自己的云账号里部署存储、数据库和边缘函数；Pushy 则把服务端、差量计算引擎与国内外双 CDN 全部托管好，按固定套餐开箱即用**（同时保持客户端 SDK 与 CLI 开源）。
+[hot-updater](https://hot-updater.dev) 与 Pushy 都是 CodePush 停服后活跃演进的 React Native 热更新方案，但两者在架构取舍上走向了两个明确的方向：**hot-updater 提供开源全栈代码，由你在自己的云账号里部署存储、数据库和边缘函数；Pushy 则把服务端、差量计算引擎与国内外双 CDN 全部托管好，按固定套餐开箱即用**（客户端 SDK 保持开源）。
 
 > 本文关于 hot-updater 的信息核对自其官方文档与 GitHub 仓库（截至 2026 年 10 月）。如有更新欢迎发邮件至 `hi@charmlot.com` 指正。
 
@@ -16,7 +16,7 @@
 | 对比维度 | hot-updater | Pushy（`react-native-update`） |
 | - | - | - |
 | **部署模式** | **纯自托管**：通过 CLI 在你自己的 Cloudflare、Supabase、Firebase、AWS 等云账号中开通存储、数据库与边缘函数 | **全托管开箱即用**（含国内外高速 CDN）；亦提供按需报价的商业私有化部署版本 |
-| **开源协议** | MIT（服务端与控制台在对第三方提供托管服务时附加署名条款） | 客户端 SDK（MIT）、CLI（BSD-3-Clause）与管理后台前端开源 |
+| **开源协议** | MIT（服务端与控制台在对第三方提供托管服务时附加署名条款） | 客户端 SDK（MIT）与管理后台前端开源，CLI 免费使用但不开源 |
 | **软件与云费用** | 软件免费；你自行向云厂商支付对象存储、数据库、函数计算与 CDN 出网流量费 | 提供免费版；付费版 **¥960/年**起（专业版 ¥7,200/年含 100 万次日查），**CDN 流量全包无超额账单** |
 | **Hermes 增量算法** | 对变更的 Hermes bundle 默认使用普通 bsdiff（其余变更文件全量下载） | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**，普通 bsdiff 则需 93.7 KB（[公开基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)） |
 | **中国大陆网络体验** | 取决于所选云厂商；默认的 Cloudflare / Supabase / Firebase 在国内直连普遍存在延迟高或连通率波动问题 | **国内阿里云高速 CDN + 海外 Cloudflare 智能分流**，无需自行折腾域名备案与跨境加速 |
@@ -66,7 +66,7 @@ hot-updater 没有软件授权费，但“软件免费”并不等于“总拥�
 
 ### Pushy 的代码也是开源的吗？能私有化部署吗？
 
-Pushy 的客户端 SDK `react-native-update`（MIT）、命令行工具 `react-native-update-cli`（BSD-3-Clause）和管理端前端均在 [GitHub](https://github.com/reactnativecn/react-native-update) 开源，代码透明可审计。有内网隔离或私有云部署需求的企业，也可联系 `hi@charmlot.com` 获取官方商业支持的私有化服务端部署方案。
+Pushy 的客户端 SDK `react-native-update`（MIT）和管理端前端在 [GitHub](https://github.com/reactnativecn/react-native-update) 开源，集成进应用的代码透明可审计。命令行工具 `react-native-update-cli` 通过 npm 免费提供，不开源。有内网隔离或私有云部署需求的企业，也可联系 `hi@charmlot.com` 获取官方商业支持的私有化服务端部署方案。
 
 ### Pushy 支持鸿蒙（HarmonyOS NEXT）吗？
 

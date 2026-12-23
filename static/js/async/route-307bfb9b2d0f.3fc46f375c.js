@@ -9,7 +9,7 @@
 `,(0,n.jsxs)(s.li,{children:["下发增量补丁（bsdiff/hdiff，并针对 Hermes 字节码做了专项优化），而不是完整 bundle，详见",(0,n.jsx)(s.a,{href:"/docs/intro.html",children:"产品简介"}),"；"]}),`
 `,(0,n.jsxs)(s.li,{children:["新版本启动崩溃自动回滚，后台支持按比例",(0,n.jsx)(s.a,{href:"/docs/publish.html#%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83",children:"灰度发布"}),"和版本健康度统计；"]}),`
 `,(0,n.jsx)(s.li,{children:"支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与新架构；"}),`
-`,(0,n.jsxs)(s.li,{children:["客户端 SDK 与命令行工具开源，有免费版，配额见",(0,n.jsx)(s.a,{href:"/pricing.html",children:"价格页"}),"。"]}),`
+`,(0,n.jsxs)(s.li,{children:["客户端 SDK 开源，有免费版，配额见",(0,n.jsx)(s.a,{href:"/pricing.html",children:"价格页"}),"。"]}),`
 `]}),`
 `,(0,n.jsxs)(s.h2,{id:"概念对照",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#概念对照",children:"#"}),"概念对照"]}),`
 `,(0,n.jsxs)(s.h3,{id:"发布模型",children:[(0,n.jsx)(s.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#发布模型",children:"#"}),"发布模型"]}),`
