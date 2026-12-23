@@ -174,7 +174,7 @@ Android、iOS、鸿蒙现在用同一种格式保存更新状态：两个存储 
 - 在正常解析启动 bundle 之前调用 `configure`，解析之后调用 `prepareBundle`。`prepareBundle` 不会再次解析 bundle、不会重载 React Native，也不会弹窗；选定的 bundle 从下次启动开始使用。
 - 调用了这些原生接口的宿主需要同步修改调用代码并重新构建原生应用。JS SDK、JS 桥接、服务端路径、配置值、结果字段和持久化状态均不变，未调用原生宿主接口的应用正常升级即可。
 
-完整示例见[原生配置与更新](https://pushy.react-native.cn/docs/native-api)。
+完整示例见[原生配置与更新](https://pushy.reactnative.cn/docs/native-api)。
 
 [完整变更记录](https://github.com/reactnativecn/react-native-update/compare/v10.58.1...v10.59.0)
 

@@ -4,7 +4,7 @@
  * search and serve.
  *
  * The index ships as a static asset of this site
- * (https://pushy.react-native.cn/mcp-docs-index.json) and is fetched by the
+ * (https://pushy.reactnative.cn/mcp-docs-index.json) and is fetched by the
  * update server at runtime, so publishing documentation is a deploy of this
  * site alone. The server keeps a compiled-in copy as its fallback, which is
  * what a self-hosted or offline deployment runs on.
