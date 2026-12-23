@@ -3,7 +3,7 @@
   "product": "Pushy",
   "baseUrl": "https://pushy.reactnative.cn",
   "resourceScheme": "pushy-docs",
-  "sourceCommit": "48b06a6ce45eae6369c1c5deafb0ccf6a596434a",
+  "sourceCommit": "5a4da8c6587d772433b6466dcff6702720a7fc80",
   "documents": [
     {
       "slug": "analytics",
