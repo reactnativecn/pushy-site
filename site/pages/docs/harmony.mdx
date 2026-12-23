@@ -26,7 +26,7 @@ HarmonyOS NEXT（纯血鸿蒙）不再兼容 Android 应用，原生开发使用
 - **JS 侧**：npm 包 `@react-native-oh/react-native-harmony`，以及提供 `react-native bundle-harmony` 等命令的 `@react-native-oh/react-native-harmony-cli`；
 - **原生侧**：`harmony/` 目录下的鸿蒙工程，依赖 ohpm 包 `@rnoh/react-native-openharmony`，在 `RNApp` 组件中通过 `jsBundleProvider` 决定从哪里加载 JS bundle。
 
-运行时 `Platform.OS` 的值为 `'harmony'`，因此大部分业务代码可以与 iOS、Android 共用，只在必要处按平台分支。RNOH 的版本与 React Native 版本对应演进，具体支持情况请以 RNOH 官方仓库的发布说明为准。Pushy 仓库中的鸿蒙示例工程 [harmony_use_pushy](https://github.com/reactnativecn/react-native-update/tree/master/Example/harmony_use_pushy) 基于 React Native 0.82.1 与 RNOH 0.82.33，可作为参考。
+运行时 `Platform.OS` 的值为 `'harmony'`，因此大部分业务代码可以与 iOS、Android 共用，只在必要处按平台分支。RNOH 的版本与 React Native 版本对应演进，具体支持情况请以 RNOH 官方仓库的发布说明为准。Pushy 仓库中的鸿蒙示例工程 [harmony_use_pushy](https://github.com/reactnativecn/react-native-update/tree/master/Example/harmony_use_pushy) 已在 React Native 0.86.3 与 RNOH 0.86.2 上验证，可作为参考。
 
 ### 为什么鸿蒙应用更需要热更新
 
@@ -54,6 +54,42 @@ HarmonyOS NEXT（纯血鸿蒙）不再兼容 Android 应用，原生开发使用
 以下配置与[安装配置 - Harmony](/docs/getting-started#harmony)一节完全相同，这里逐项说明每一步的作用。
 
 <Steps>
+
+### 引入 RNOH 的 C++ 部分
+
+RNOH 有源码包和预编译包两种形式，`harmony/entry/src/main/cpp/CMakeLists.txt` 的写法不同。请按工程实际使用的包二选一，并放在 `add_library(rnoh_app ...)` 之前；已经能正常编译的工程无需改动这一步。
+
+**源码包**：从源码编译 RNOH 的 C++ 部分。
+
+```cmake
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@rnoh/react-native-openharmony/src/main/cpp")
+add_subdirectory("${RNOH_CPP_DIR}" ./rn)
+```
+
+**预编译包** `react_native_openharmony_release2.har`：随 npm 包 `@react-native-oh/react-native-harmony` 提供，C++ 与 ArkTS 均已编译，包内只有头文件和 `.so`，因此不能使用 `add_subdirectory`。
+
+```cmake
+set(RNOH_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../oh_modules/@rnoh/react-native-openharmony/include")
+include("${RNOH_CPP_DIR}/react-native-harmony.cmake")
+```
+
+使用预编译包时，还需要把 `@rnoh/react-native-openharmony` 依赖指向它：
+
+```json5
+// harmony/entry/oh-package.json5
+"dependencies": {
+  "@rnoh/react-native-openharmony": "file:../../node_modules/@react-native-oh/react-native-harmony/react_native_openharmony_release2.har",
+}
+
+// harmony/oh-package.json5
+"overrides": {
+  "@rnoh/react-native-openharmony": "file:../node_modules/@react-native-oh/react-native-harmony/react_native_openharmony_release2.har",
+}
+```
+
+:::warning
+RNOH 0.86.x 的源码包需要 HarmonyOS API 26 的 SDK 才能编译；`release2` 预编译包可以在 API 24 上构建，但其中的 C++ 库仅包含 `arm64-v8a` 架构。
+:::
 
 ### 编译 C++ 胶水代码
 
@@ -127,14 +163,14 @@ export default {
 
 ### 注册 ArkTS 侧 Package
 
-`harmony/entry/src/main/ets/RNPackagesFactory.ts`：
+`harmony/entry/src/main/ets/RNPackagesFactory.ets`：
 
 ```ts
 import type {
   RNPackageContext,
   RNPackage,
-} from "@rnoh/react-native-openharmony/ts";
-import { PushyPackage } from "pushy/ts";
+} from "@rnoh/react-native-openharmony";
+import { PushyPackage } from "pushy";
 
 export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [new PushyPackage(ctx)];
@@ -143,13 +179,15 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
 
 已有其他 RNPackage 时同样只需追加 `new PushyPackage(ctx)`。
 
+旧写法（`RNPackagesFactory.ts` 配合 `import { PushyPackage } from "pushy/ts"`）仍可使用，但已弃用。迁移时把文件扩展名改为 `.ets`，并按上面的示例修改两处 import，不要同时保留 `.ts` 与 `.ets` 两个同名文件。从 `pushy` 导入 `PushyPackage` 需要 `react-native-update` v10.39.0 及以上版本。
+
 ### 用 Pushy 加载 bundle
 
 在 `harmony/entry/src/main/ets/pages/Index.ets` 中，把 `PushyFileJSBundleProvider` 加入 `AnyJSBundleProvider` 的列表，放在内置 bundle 的 `ResourceJSBundleProvider` 之前：
 
 ```ts
 // ↓↓↓请注意不要少了这句import
-import { PushyFileJSBundleProvider } from 'pushy/src/main/ets/PushyFileJSBundleProvider';
+import { PushyFileJSBundleProvider } from 'pushy';
 // ↑↑↑
 
 // ... RNApp 的其他配置
@@ -166,6 +204,23 @@ jsBundleProvider: new TraceJSBundleProviderDecorator(
 ```
 
 完整的 `Index.ets` 示例见[安装配置](/docs/getting-started#harmony)。`AnyJSBundleProvider` 按顺序尝试：有已生效的热更新时由 `PushyFileJSBundleProvider` 加载热更新版本，否则回落到应用内置的 `bundle.harmony.js`。这也是热更新「重启后回滚」最常见的原因——如果没有正确接入这个 provider，下载的更新永远不会被加载。
+
+:::warning RNOH 0.72 请保留架构相关配置
+`enableCAPIArchitecture`、`enableNDKTextMeasuring`、`arkTsComponentNames` 和 `ENABLE_RN_INSTANCE_CLEAN_UP` 从 RNOH 0.77 起才失效，可以删除。RNOH 0.72 仍会读取它们，`RNApp` 中必须保留：
+
+```ts
+rnInstanceConfig: {
+  createRNPackages,
+  enableNDKTextMeasuring: true,
+  enableBackgroundExecutor: false,
+  enableCAPIArchitecture: true, // 默认为 false，缺少会退回 ArkTS 架构
+  arkTsComponentNames: [], // 必填
+},
+onSetUp: (rnInstance) => {
+  rnInstance.enableFeatureFlag('ENABLE_RN_INSTANCE_CLEAN_UP')
+},
+```
+:::
 
 内置 bundle 的文件名必须保持为 `bundle.harmony.js`：命令行工具打包、上传原生包解析内置 bundle、生成增量补丁时都按这个固定文件名匹配。
 
