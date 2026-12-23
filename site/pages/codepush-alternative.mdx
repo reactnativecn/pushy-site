@@ -79,7 +79,7 @@ Pushy（[`react-native-update`](https://github.com/reactnativecn/react-native-up
 
 业务组件代码无需重写，迁移只需在一个新的原生版本周期内完成以下四步：
 
-1. **移除 `react-native-code-push` 并接入 `react-native-update`**：将 iOS `CodePush.bundleURL()` 替换为 `RCTPushy.bundleURL()`，Android `CodePush.getJSBundleFile()` 替换为 `UpdateContext.getBundleUrl()`，根组件改用 `<UpdateProvider>` 包裹（可使用 [`react-native-update` AI Skill](/docs/skills) 自动完成改造）。
+1. **移除 `react-native-code-push` 并接入 `react-native-update`**：将 iOS `CodePush.bundleURL()` 替换为 `RCTPushy.bundleURL()`，Android `CodePush.getJSBundleFile()` 替换为 `UpdateContext.getBundleUrl()`，根组件改用 `<UpdateProvider>` 包裹（可[让 AI 编程工具自动完成改造](/docs/skills)）。
 2. **创建应用并上传上架原生包**：执行 `pushy createApp` 生成 `update.json`，打出 Release 包后运行 `pushy uploadIpa` / `pushy uploadApk` / `pushy uploadAab` 登记原生基准版本。
 3. **改造 CI 发布脚本**：用 `pushy bundle` 配合 [API Key](/docs/api-token) 替换原先的 `appcenter codepush release-react`。
 4. **扫码验证并按比例灰度放量**：用后台二维码真机验证无误后，从 10% 灰度逐步推至全量。

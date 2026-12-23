@@ -440,7 +440,7 @@ export default defineConfig({
           text: '快速入门',
           items: [
             { text: '产品简介', link: '/docs/intro' },
-            { text: '推荐：Skills 自动集成', link: '/docs/skills' },
+            { text: '推荐：用 AI 自动接入', link: '/docs/skills' },
             { text: '安装配置', link: '/docs/getting-started' },
             { text: '代码集成', link: '/docs/integration' },
             { text: '发布流程', link: '/docs/publish' },

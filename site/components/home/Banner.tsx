@@ -154,7 +154,7 @@ function Banner(_props: BannerProps) {
 							<span className="relative flex w-2 h-2">
 								<span className="pushy-live-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
 							</span>
-							<span>官方 Skill 已上线 · AI 一句话完成接入</span>
+							<span>支持 AI 自动接入 · 复制提示词即可开始</span>
 							<span className="text-blue-400 group-hover:translate-x-0.5 transition-transform duration-300">
 								→
 							</span>

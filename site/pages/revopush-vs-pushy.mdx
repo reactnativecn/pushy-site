@@ -29,7 +29,7 @@ import Footer from "../components/Footer";
 | 对比维度 | Revopush | Pushy（`react-native-update`） |
 | --- | --- | --- |
 | **客户端 SDK** | `react-native-code-push` 分支（MIT） | `react-native-update`（MIT，2016 年持续维护至今） |
-| **CodePush API 关系** | 保持原 API 不变 | 现代化 Hook / Provider API，附[逐行对照迁移指南](/docs/migrate-from-codepush)与 [AI 自动迁移 Skill](/docs/skills) |
+| **CodePush API 关系** | 保持原 API 不变 | 现代化 Hook / Provider API，附[逐行对照迁移指南](/docs/migrate-from-codepush)与 [AI 接入提示词](/docs/skills) |
 | **计费单位** | 月活更新用户（MAU）+ 出网流量（美元） | 每日更新检查总次数（人民币固定套餐，**CDN 流量全包**） |
 | **付费档位** | $25/月（5 万 MAU / 100 GB）、$100/月（30 万 MAU / 1 TB）、$250/月（50 万 MAU / 2 TB）、$500/月（100 万 MAU / 5 TB） | **¥960/年**（折 ¥80/月，1 万日查）、**¥2,400/年**（折 ¥200/月，10 万日查）、**¥7,200/年**（折 ¥600/月，100 万日查） |
 | **超额计费** | 每超出 1,000 MAU 收 $1，每超出 1 GB 流量收 $0.03 | **¥0 超额费**；当日超出检查限额后仅暂停返回新更新，次日零点自动恢复 |
@@ -59,7 +59,7 @@ import Footer from "../components/Footer";
 
 ### 从 CodePush 迁移到 Pushy 代码改动大吗？
 
-非常小。核心改动只有三处：替换原生侧一行 Bundle URL 入口、把根组件的 `codePush()` 高阶组件换成 `<UpdateProvider>`、将发布脚本中的 `release-react` 换成 `pushy bundle`。使用 [`react-native-update` AI Skill](/docs/skills) 通常几分钟即可自动完成代码替换，人工只需对照[迁移指南](/docs/migrate-from-codepush)校对一遍。
+非常小。核心改动只有三处：替换原生侧一行 Bundle URL 入口、把根组件的 `codePush()` 高阶组件换成 `<UpdateProvider>`、将发布脚本中的 `release-react` 换成 `pushy bundle`。可以用 [AI 接入提示词](/docs/skills)让 AI 编程工具完成代码替换，再对照[迁移指南](/docs/migrate-from-codepush)校对一遍。
 
 ### 老项目还在 React Native 0.72 / 0.74，能用哪一个？
 

@@ -5,7 +5,7 @@ const guides = [
 		tag: "迁移指南",
 		tagStyle: "text-sky-300 bg-sky-500/10 border-sky-400/20",
 		title: "从 CodePush 迁移到 Pushy",
-		desc: "App Center 停服后的完整替代路径：概念映射、CLI 命令替换与 AI Skill 自动改造。",
+		desc: "App Center 停服后的完整替代路径：概念映射、CLI 命令替换与 AI 辅助改造。",
 		href: "/docs/migrate-from-codepush",
 	},
 	{
