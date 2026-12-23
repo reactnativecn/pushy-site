@@ -26,18 +26,18 @@ Expo 官方仓库中的 [`custom-expo-updates-server`](https://github.com/expo/c
 
 ## 逐项能力对比
 
-| 对比维度           | 自建 Expo Updates 服务器                              | Pushy（`react-native-update`）                                                                         |
-| -------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| **客户端库**       | `expo-updates`（MIT）                              | `react-native-update`（MIT），Expo SDK 50+ 通过 `prebuild` 自动配置 Bundle URL                                |
-| **服务端建设与值班**   | 团队自行研发、部署、升级与 7×24 故障值守                          | 开箱即用全托管（或采购官方支持的私有化部署版本）                                                                             |
-| **发布命令**       | 围绕 `npx expo export` 自研上传与发布流水线                  | 一条 `pushy bundle` 命令，支持本地或任意 [CI/CD 流水线](https://pushy.reactnative.cn/docs/api-token.md)             |
-| **增量补丁体积**     | 公开协议未定义补丁下发，默认下发数 MB 完整 Bundle                   | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**（[基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)），首更即增量 |
-| **国内 CDN 网络**  | 自行采购云存储与国内 CDN、处理备案与缓存刷新                         | **国内阿里云 CDN + 海外 Cloudflare 智能分流**，流量全包                                                              |
-| **异常回滚与救砖**    | 需自行实现 `rollBackToEmbedded` 下发逻辑；仅首屏渲染前致命错误可客户端回退 | 启动崩溃自动回滚 + 后台一键改绑 + **原生冷启动强制启动（救砖）**                                                                |
-| **按比例灰度发布**    | 需自行开发设备分桶与状态管理                                   | 内置百分比稳定灰度，可与全量版本并存                                                                                   |
-| **可视化后台与报错监控** | 需自行开发                                            | 内置[版本漏斗分析](https://pushy.reactnative.cn/docs/analytics.md)与**免费 Sourcemap JS 报错还原**                  |
-| **支持平台**       | iOS、Android                                      | **iOS、Android、鸿蒙 HarmonyOS NEXT**                                                                    |
-| **综合成本**       | 云服务器 + 数据库 + CDN 流量费 + 前后端研发维护人力                 | 免费版起步；付费版 **¥960/年**起（专业版 ¥7,200/年含百万日查），¥0 流量超额费                                                    |
+| 对比维度 | 自建 Expo Updates 服务器 | Pushy（`react-native-update`） |
+| - | - | - |
+| **客户端库** | `expo-updates`（MIT） | `react-native-update`（MIT），Expo SDK 50+ 通过 `prebuild` 自动配置 Bundle URL |
+| **服务端建设与值班** | 团队自行研发、部署、升级与 7×24 故障值守 | 开箱即用全托管（或采购官方支持的私有化部署版本） |
+| **发布命令** | 围绕 `npx expo export` 自研上传与发布流水线 | 一条 `pushy bundle` 命令，支持本地或任意 [CI/CD 流水线](https://pushy.reactnative.cn/docs/api-token.md) |
+| **增量补丁体积** | 公开协议未定义补丁下发，默认下发数 MB 完整 Bundle | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**（[基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)），首更即增量 |
+| **国内 CDN 网络** | 自行采购云存储与国内 CDN、处理备案与缓存刷新 | **国内阿里云 CDN + 海外 Cloudflare 智能分流**，流量全包 |
+| **异常回滚与救砖** | 需自行实现 `rollBackToEmbedded` 下发逻辑；仅首屏渲染前致命错误可客户端回退 | 启动崩溃自动回滚 + 后台一键改绑 + **原生冷启动强制启动（救砖）** |
+| **按比例灰度发布** | 需自行开发设备分桶与状态管理 | 内置百分比稳定灰度，可与全量版本并存 |
+| **可视化后台与报错监控** | 需自行开发 | 内置[版本漏斗分析](https://pushy.reactnative.cn/docs/analytics.md)与**免费 Sourcemap JS 报错还原** |
+| **支持平台** | iOS、Android | **iOS、Android、鸿蒙 HarmonyOS NEXT** |
+| **综合成本** | 云服务器 + 数据库 + CDN 流量费 + 前后端研发维护人力 | 免费版起步；付费版 **¥960/年**起（专业版 ¥7,200/年含百万日查），¥0 流量超额费 |
 
 ## 把现有 Expo 项目切到 Pushy 只需四步
 
@@ -74,7 +74,6 @@ Expo 官方仓库中的 [`custom-expo-updates-server`](https://github.com/expo/c
 - [Expo（EAS Update）热更新价格详解与 Pushy 成本对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md)
 - [hot-updater vs Pushy](https://pushy.reactnative.cn/hot-updater-vs-pushy.md)
 - [Pushy 价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 

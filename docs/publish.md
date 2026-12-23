@@ -35,15 +35,15 @@ flowchart TD
 
 ## 发布命令速查表
 
-| 发布目标             | 执行命令                                                                                                      |
-| ---------------- | --------------------------------------------------------------------------------------------------------- |
-| 上传 iOS 原生基准包     | `pushy uploadIpa <file.ipa>`                                                                              |
-| 上传 Android 原生基准包 | `pushy uploadApk <file.apk>` 或 `pushy uploadAab <file.aab>`                                               |
-| 上传鸿蒙原生基准包        | `pushy uploadApp <file.app>`                                                                              |
-| 打包并发布热更新版本       | `pushy bundle --platform <ios\|android\|harmony>`                                                         |
-| 上传已生成的 `.ppk` 包  | `pushy publish <file.ppk> --platform <ios\|android\|harmony>`                                             |
-| 批量绑定原生版本范围       | `pushy update --platform <ios\|android\|harmony> --versionId <id> --packageVersionRange ">=1.0.0 <2.0.0"` |
-| 按 10% 设备灰度放量     | 在 `pushy bundle` 或 `pushy update` 后追加 `--rollout 10`                                                      |
+| 发布目标 | 执行命令 |
+| - | - |
+| 上传 iOS 原生基准包 | `pushy uploadIpa <file.ipa>` |
+| 上传 Android 原生基准包 | `pushy uploadApk <file.apk>` 或 `pushy uploadAab <file.aab>` |
+| 上传鸿蒙原生基准包 | `pushy uploadApp <file.app>` |
+| 打包并发布热更新版本 | `pushy bundle --platform <ios\|android\|harmony>` |
+| 上传已生成的 `.ppk` 包 | `pushy publish <file.ppk> --platform <ios\|android\|harmony>` |
+| 批量绑定原生版本范围 | `pushy update --platform <ios\|android\|harmony> --versionId <id> --packageVersionRange ">=1.0.0 <2.0.0"` |
+| 按 10% 设备灰度放量 | 在 `pushy bundle` 或 `pushy update` 后追加 `--rollout 10` |
 
 完整的命令参数见[命令行工具](https://pushy.reactnative.cn/docs/cli.md)，在流水线中无人值守执行见 [CI/CD 自动发布热更新](https://pushy.reactnative.cn/docs/cicd.md)。
 
@@ -130,7 +130,6 @@ $ pushy uploadApp harmony/build/outputs/default/harmony-default-unsigned.app
 ### 为什么重新打包后要先上传
 
 用户下载的热更新通常是基于原生包计算的差量补丁，只有设备上的原生包正是服务端登记的那一份，补丁才能打上。服务端靠编译时间戳和内容指纹来确认这一点：
-
 
 1补丁原理2身份核对3判定结果4如何避免
 

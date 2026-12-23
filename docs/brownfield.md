@@ -18,9 +18,10 @@
 
 ## 混编接入步骤
 
-
 ### 安装依赖
+
 在 React Native 项目根目录下运行：
+
 ```bash
 # 先全局安装命令行工具
 npm i -g react-native-update-cli
@@ -28,17 +29,23 @@ npm i -g react-native-update-cli
 # 然后在项目目录中安装热更新模块
 npm i react-native-update
 ```
+
 请确认 AAR 中包含了 `react-native-update` 的 Android 模块。如果自动 link 没有把它加入你的 library 模块，请手动添加：
+
 ```groovy
 dependencies {
     api project(":react-native-update")
 }
 ```
+
 :::warning
 如果 `PackageList(application).packages` 中已经包含 `UpdatePackage()`，请不要重复添加。
 :::
+
 ### 在 AAR 模块中注册 UpdatePackage
+
 JS 接口依赖 Android 原生模块。请在 AAR 模块创建 package 列表的位置确认已包含 `UpdatePackage`：
+
 ```kotlin
 import cn.reactnative.modules.update.UpdatePackage
 import com.facebook.react.PackageList
@@ -48,8 +55,11 @@ val packages = PackageList(application).packages.apply {
   add(UpdatePackage())
 }
 ```
+
 ### 新架构：配置 ReactHost
+
 对于 RN 0.82 及以上版本，或任何通过 `ReactHost`／`getDefaultReactHost` 初始化 React Native 的混编模块，请把 Pushy 提供的 bundle 路径传给 `jsBundleFilePath`：
+
 ```kotlin
 package com.yourapp.reactnativeapp
 
@@ -99,10 +109,15 @@ object ReactNativeHostManager {
   fun getReactHost(): ReactHost? = reactHost
 }
 ```
+
 `assets://index.android.bundle` 是尚未应用任何热更新时使用的内置 bundle，请改成 AAR 中实际打包的 bundle 文件名。
+
 ### 在宿主 Application 中暴露 ReactHost
+
 新架构下，热更新完成后调用 `switchVersion()` 或 `restartApp()` 重载 RN 运行时，Pushy 需要找到当前活动的 `ReactHost`。
+
 如果宿主 `Activity` 不是 `ReactActivity`，宿主 `Application` 也不是 `ReactApplication`，请在宿主 `Application` 中提供一个 public 的 `getReactHost()` 方法：
+
 ```kotlin
 import android.app.Application
 import com.facebook.react.ReactHost
@@ -119,12 +134,17 @@ class MainApplication : Application() {
   }
 }
 ```
+
 Pushy 会通过反射查找这个方法，宿主 `Application` 不需要实现 `ReactApplication`。
+
 :::warning
 仅传入 `jsBundleFilePath` 即可保证冷启动加载热更新版本；而要让新架构混编 App 在 `switchVersion()`／`restartApp()` 时可靠地立即重载运行时，还需要暴露 `getReactHost()`。
 :::
+
 ### 旧架构或自定义 ReactInstanceManager
+
 如果你的混编方案仍然手动创建 `ReactInstanceManager`，请在这里设置 bundle 路径：
+
 ```kotlin
 import cn.reactnative.modules.update.UpdateContext
 
@@ -141,9 +161,13 @@ val reactInstanceManager = ReactInstanceManager.builder()
 
 UpdateContext.setCustomInstanceManager(reactInstanceManager)
 ```
+
 `setCustomInstanceManager` 的说明见 [API 文档](https://pushy.reactnative.cn/docs/api.md#updatecontextsetcustominstancemanagerreactinstancemanager-instancemanager)。新架构 App 请优先使用上面的 `ReactHost` 方式。
+
 ### 包裹 JS 根组件
+
 JS 端与普通 React Native 应用相同（详见[代码集成](https://pushy.reactnative.cn/docs/integration.md)）：
+
 ```tsx
 import { Platform } from "react-native";
 import { Pushy, UpdateProvider } from "react-native-update";
@@ -164,12 +188,16 @@ export default function Root() {
   );
 }
 ```
+
 `update.json` 由 `pushy createApp` 或 `pushy selectApp` 生成，请参阅[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)中的「登录与创建应用」。
+
 ### 打包与发布
+
 1. 重新编译 React Native AAR，并确认宿主 App 引用的是新产物。
 2. 编译最终的宿主 APK／AAB。
 3. 使用 `pushy uploadApk` 或 `pushy uploadAab` 上传最终的宿主安装包（参阅[命令行工具](https://pushy.reactnative.cn/docs/cli.md)）。
 4. 发布热更新时，选择与最终宿主 App 的 `versionName` 和编译时间戳一致的原生包版本（参阅[发布热更新](https://pushy.reactnative.cn/docs/publish.md)）。
+
 :::info
 Pushy 只更新 JS bundle 和 JS 引用的静态资源。新增原生模块、修改 Kotlin／Java 代码、修改 Manifest 或 `.so` 等原生改动，仍需重新发布 AAR 和宿主 App。
 :::

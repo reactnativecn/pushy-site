@@ -10,12 +10,12 @@ Pushy（npm 包名 [`react-native-update`](https://www.npmjs.com/package/react-n
 
 在规划发布流程前，必须明确热更新的技术边界——所有判断只看一条标准：**这次改动是否需要重新编译原生工程**。
 
-| 可直接通过热更新下发                                 | 必须重新编译并上架原生包                                                         |
-| ------------------------------------------ | -------------------------------------------------------------------- |
-| JavaScript / TypeScript 业务逻辑、页面与样式变更       | `ios/`、`android/`、`harmony/` 目录下的任何原生代码与工程配置修改                       |
-| 新增、升级或移除**纯 JS** 第三方依赖包                    | 新增、移除或升级**包含原生代码**的第三方库（如相机、蓝牙、地图 SDK）                               |
+| 可直接通过热更新下发 | 必须重新编译并上架原生包 |
+| - | - |
+| JavaScript / TypeScript 业务逻辑、页面与样式变更 | `ios/`、`android/`、`harmony/` 目录下的任何原生代码与工程配置修改 |
+| 新增、升级或移除**纯 JS** 第三方依赖包 | 新增、移除或升级**包含原生代码**的第三方库（如相机、蓝牙、地图 SDK） |
 | 通过 JS `import` 或 `require()` 引用的图片、字体等静态资源 | 修改应用权限声明（`Info.plist`、`AndroidManifest.xml`、`module.json5`）、应用图标或启动屏 |
-| 开关控制、活动页改版、线上异常紧急修复                        | 升级 React Native 核心版本、Expo SDK 版本或切换 Hermes 字节码版本                     |
+| 开关控制、活动页改版、线上异常紧急修复 | 升级 React Native 核心版本、Expo SDK 版本或切换 Hermes 字节码版本 |
 
 :::info 静态资源协议说明
 热更新后的图片等资源在本地会通过 `file://` 协议加载，React Native 官方 `<Image>` 组件原生支持；若使用自定义原生组件读取资源，请确认其兼容 `file://` 路径。
@@ -40,11 +40,11 @@ Pushy（npm 包名 [`react-native-update`](https://www.npmjs.com/package/react-n
 
 Pushy 在构建期与差分期同时解决了这两个问题：**以同应用历史字节码为基准固定字符串 ID**，并在差分前执行**可逆的 HBC 结构感知变换**。在基于 React Native 0.86（Hermes HBC v98，内置字节码约 3.5 MB）的[公开基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)中，实测包体积对比如下：
 
-| 真实迭代场景          | 全量更新（gzip） | 传统二进制增量（bsdiff） | Pushy 增量（Hermes 专项优化）         |
-| --------------- | ---------- | --------------- | ----------------------------- |
-| 修改一行文案          | 1.5 MB     | 93.7 KB         | **3.4 KB**（比 bsdiff 小 28 倍）   |
-| 新增小型功能（约 60 行）  | 1.5 MB     | 411.6 KB        | **50.2 KB**（比 bsdiff 小 8.2 倍） |
-| 新增中等功能（约 300 行） | 1.6 MB     | 551.6 KB        | **97.8 KB**（比 bsdiff 小 5.6 倍） |
+| 真实迭代场景 | 全量更新（gzip） | 传统二进制增量（bsdiff） | Pushy 增量（Hermes 专项优化） |
+| - | - | - | - |
+| 修改一行文案 | 1.5 MB | 93.7 KB | **3.4 KB**（比 bsdiff 小 28 倍） |
+| 新增小型功能（约 60 行） | 1.5 MB | 411.6 KB | **50.2 KB**（比 bsdiff 小 8.2 倍） |
+| 新增中等功能（约 300 行） | 1.6 MB | 551.6 KB | **97.8 KB**（比 bsdiff 小 5.6 倍） |
 
 更重要的是，由于 Pushy 登记了原生安装包本身，**新版本上架后的第一次紧急热修复同样只需下载几 KB 的补丁**，无需先让用户拉取一次完整 Bundle。
 
@@ -73,15 +73,15 @@ Pushy 在构建期与差分期同时解决了这两个问题：**以同应用历
 
 自微软 App Center CodePush 于 2025 年 3 月底正式停服后，当前主流替代路线对比如下：
 
-| 维度             | Pushy（`react-native-update`）        | Expo EAS Update                             | 自建 `code-push-server`      | `hot-updater`（开源自建）             |
-| -------------- | ----------------------------------- | ------------------------------------------- | -------------------------- | ------------------------------- |
-| **服务形态**       | 全托管（支持私有化部署定制）                      | Expo 官方全托管                                  | 自行运维 API / DB / 存储 / CDN   | 在自有云账号部署存储与边缘函数                 |
-| **维护与新架构**     | 持续活跃维护，全面支持 RN 0.82+ 新架构            | 活跃维护，支持新架构                                  | **官方已归档只读，不支持新架构**         | 社区活跃维护，支持新架构                    |
-| **增量包体积**      | **Hermes 结构感知差量（一行改 3.4 KB）**，首更即增量 | SDK 55+ 支持 bsdiff（首更需 SDK 58+ 配合 EAS Build） | 传统文件比对，Hermes 下体积较大        | Hermes 默认使用普通 bsdiff（约 93.7 KB） |
-| **国内网络体验**     | **国内阿里云 CDN + 海外 Cloudflare 智能分流**  | 海外边缘节点，国内直连较慢                               | 取决于自购 CDN 与备案情况            | 取决于自建云厂商（Cloudflare 国内波动大）      |
-| **计费模式**       | 免费版起步；付费版 ¥960/年起，**CDN 流量全包无超额账单** | 按月活更新用户（MAU）+ 边缘带宽超额计费（美元）                  | 云服务器、数据库、存储与 CDN 流量成本 + 人力 | 云基础设施与出网流量费 + 团队值班运维人力          |
-| **支持平台**       | **iOS、Android、鸿蒙 HarmonyOS NEXT**   | iOS、Android                                 | iOS、Android                | iOS、Android                     |
-| **内置 JS 报错还原** | **免费内置 Sourcemap 还原**               | 需另接 Sentry 等第三方服务                           | 无                          | 无                               |
+| 维度 | Pushy（`react-native-update`） | Expo EAS Update | 自建 `code-push-server` | `hot-updater`（开源自建） |
+| - | - | - | - | - |
+| **服务形态** | 全托管（支持私有化部署定制） | Expo 官方全托管 | 自行运维 API / DB / 存储 / CDN | 在自有云账号部署存储与边缘函数 |
+| **维护与新架构** | 持续活跃维护，全面支持 RN 0.82+ 新架构 | 活跃维护，支持新架构 | **官方已归档只读，不支持新架构** | 社区活跃维护，支持新架构 |
+| **增量包体积** | **Hermes 结构感知差量（一行改 3.4 KB）**，首更即增量 | SDK 55+ 支持 bsdiff（首更需 SDK 58+ 配合 EAS Build） | 传统文件比对，Hermes 下体积较大 | Hermes 默认使用普通 bsdiff（约 93.7 KB） |
+| **国内网络体验** | **国内阿里云 CDN + 海外 Cloudflare 智能分流** | 海外边缘节点，国内直连较慢 | 取决于自购 CDN 与备案情况 | 取决于自建云厂商（Cloudflare 国内波动大） |
+| **计费模式** | 免费版起步；付费版 ¥960/年起，**CDN 流量全包无超额账单** | 按月活更新用户（MAU）+ 边缘带宽超额计费（美元） | 云服务器、数据库、存储与 CDN 流量成本 + 人力 | 云基础设施与出网流量费 + 团队值班运维人力 |
+| **支持平台** | **iOS、Android、鸿蒙 HarmonyOS NEXT** | iOS、Android | iOS、Android | iOS、Android |
+| **内置 JS 报错还原** | **免费内置 Sourcemap 还原** | 需另接 Sentry 等第三方服务 | 无 | 无 |
 
 想针对特定方案做深入对比，可继续阅读：
 
@@ -108,8 +108,7 @@ Pushy 海外请求自动分流至 Cloudflare 全球节点，可直接满足大�
 
 ### 现在如何快速上手接入？
 
-最快的方式是先阅读 [安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)，让 Claude Code、Cursor 等 AI 编程工具自动完成依赖与原生入口改造；也可以直接按 [安装配置](https://pushy.reactnative.cn/docs/getting-started.md) → [代码集成](https://pushy.reactnative.cn/docs/integration.md) → [发布流程](https://pushy.reactnative.cn/docs/publish.md) 逐步接入，新注册账号自动赠送 7 天专业版试用。
-
+最快的方式是[复制 AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 Claude Code、Cursor 等 AI 编程工具完成依赖与原生入口改造；也可以直接按 [安装配置](https://pushy.reactnative.cn/docs/getting-started.md) → [代码集成](https://pushy.reactnative.cn/docs/integration.md) → [发布流程](https://pushy.reactnative.cn/docs/publish.md) 逐步接入，新注册账号自动赠送 7 天专业版试用。
 
 ### 联系我们
 

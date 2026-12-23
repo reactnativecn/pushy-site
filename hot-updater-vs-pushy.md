@@ -13,20 +13,20 @@
 
 ## 核心能力逐项对比
 
-| 对比维度            | hot-updater                                                               | Pushy（`react-native-update`）                                                                                                                                     |
-| --------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **部署模式**        | **纯自托管**：通过 CLI 在你自己的 Cloudflare、Supabase、Firebase、AWS 等云账号中开通存储、数据库与边缘函数 | **全托管开箱即用**（含国内外高速 CDN）；亦提供按需报价的商业私有化部署版本                                                                                                                        |
-| **开源协议**        | MIT（服务端与控制台在对第三方提供托管服务时附加署名条款）                                            | 客户端 SDK（MIT）、CLI（BSD-3-Clause）与管理后台前端开源                                                                                                                          |
-| **软件与云费用**      | 软件免费；你自行向云厂商支付对象存储、数据库、函数计算与 CDN 出网流量费                                    | 提供免费版；付费版 **¥960/年**起（专业版 ¥7,200/年含 100 万次日查），**CDN 流量全包无超额账单**                                                                                                  |
-| **Hermes 增量算法** | 对变更的 Hermes bundle 默认使用普通 bsdiff（其余变更文件全量下载）                              | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**，普通 bsdiff 则需 93.7 KB（[公开基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)）                                            |
-| **中国大陆网络体验**    | 取决于所选云厂商；默认的 Cloudflare / Supabase / Firebase 在国内直连普遍存在延迟高或连通率波动问题        | **国内阿里云高速 CDN + 海外 Cloudflare 智能分流**，无需自行折腾域名备案与跨境加速                                                                                                             |
-| **崩溃自动回滚与救砖**   | 支持首屏渲染前崩溃自动回滚                                                             | 启动崩溃自动回滚 + **原生冷启动独立检测与强制启动（救砖）**                                                                                                                                |
-| **灰度发布**        | 支持（百分比、分群、Channel）                                                        | 支持（按设备 UUID 稳定百分比灰度，可与全量版本并存）                                                                                                                                    |
-| **支持平台**        | iOS、Android                                                               | **iOS、Android、鸿蒙 HarmonyOS NEXT**                                                                                                                                |
-| **Expo 兼容**     | 支持（通过 prebuild，不支持 Expo Go）                                               | 支持（Expo SDK 50+ prebuild 自动配置双端 Bundle URL）                                                                                                                      |
-| **CodePush 迁移** | 自有 API，需重写接入层                                                             | 自有 API，提供完整的 [CodePush API 与命令逐一对照指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md) 及 [AI 自动迁移 Skill](https://pushy.reactnative.cn/docs/skills.md) |
-| **JS 报错源码还原**   | 未内置                                                                       | **免费内置**，自动使用归档 Sourcemap 还原压缩堆栈                                                                                                                                 |
-| **线上故障谁来值班**    | 你自己的研发/运维团队                                                               | Pushy 团队（付费版另配专人技术支持）                                                                                                                                            |
+| 对比维度 | hot-updater | Pushy（`react-native-update`） |
+| - | - | - |
+| **部署模式** | **纯自托管**：通过 CLI 在你自己的 Cloudflare、Supabase、Firebase、AWS 等云账号中开通存储、数据库与边缘函数 | **全托管开箱即用**（含国内外高速 CDN）；亦提供按需报价的商业私有化部署版本 |
+| **开源协议** | MIT（服务端与控制台在对第三方提供托管服务时附加署名条款） | 客户端 SDK（MIT）、CLI（BSD-3-Clause）与管理后台前端开源 |
+| **软件与云费用** | 软件免费；你自行向云厂商支付对象存储、数据库、函数计算与 CDN 出网流量费 | 提供免费版；付费版 **¥960/年**起（专业版 ¥7,200/年含 100 万次日查），**CDN 流量全包无超额账单** |
+| **Hermes 增量算法** | 对变更的 Hermes bundle 默认使用普通 bsdiff（其余变更文件全量下载） | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**，普通 bsdiff 则需 93.7 KB（[公开基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)） |
+| **中国大陆网络体验** | 取决于所选云厂商；默认的 Cloudflare / Supabase / Firebase 在国内直连普遍存在延迟高或连通率波动问题 | **国内阿里云高速 CDN + 海外 Cloudflare 智能分流**，无需自行折腾域名备案与跨境加速 |
+| **崩溃自动回滚与救砖** | 支持首屏渲染前崩溃自动回滚 | 启动崩溃自动回滚 + **原生冷启动独立检测与强制启动（救砖）** |
+| **灰度发布** | 支持（百分比、分群、Channel） | 支持（按设备 UUID 稳定百分比灰度，可与全量版本并存） |
+| **支持平台** | iOS、Android | **iOS、Android、鸿蒙 HarmonyOS NEXT** |
+| **Expo 兼容** | 支持（通过 prebuild，不支持 Expo Go） | 支持（Expo SDK 50+ prebuild 自动配置双端 Bundle URL） |
+| **CodePush 迁移** | 自有 API，需重写接入层 | 自有 API，提供完整的 [CodePush API 与命令逐一对照指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md) 及 [AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md) |
+| **JS 报错源码还原** | 未内置 | **免费内置**，自动使用归档 Sourcemap 还原压缩堆栈 |
+| **线上故障谁来值班** | 你自己的研发/运维团队 | Pushy 团队（付费版另配专人技术支持） |
 
 ## “免费开源自建”背后的真实成本账
 
@@ -78,7 +78,6 @@ Pushy 的客户端 SDK `react-native-update`（MIT）、命令行工具 `react-n
 - [自建 Expo Updates 服务器 vs Pushy](https://pushy.reactnative.cn/expo-updates-self-hosted-vs-pushy.md)
 - [Revopush vs Pushy](https://pushy.reactnative.cn/revopush-vs-pushy.md) · [Stallion vs Pushy](https://pushy.reactnative.cn/stallion-vs-pushy.md)
 - [Pushy 产品简介与实测数据](https://pushy.reactnative.cn/docs/intro.md) · [价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 

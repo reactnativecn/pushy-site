@@ -2,7 +2,7 @@
 
 
 
-[官方 Skill 已上线 · AI 一句话完成接入→](/docs/skills)HarmonyOS 已支持
+[支持 AI 自动接入 · 复制提示词即可开始→](/docs/skills)HarmonyOS 已支持
 
 # React Native 热更新服务发布，
 就该这么快。
@@ -217,7 +217,7 @@ Scenarios & Migration
 
 ### 从 CodePush 迁移到 Pushy
 
-App Center 停服后的完整替代路径：概念映射、CLI 命令替换与 AI Skill 自动改造。
+App Center 停服后的完整替代路径：概念映射、CLI 命令替换与 AI 辅助改造。
 
 阅读指南→](/docs/migrate-from-codepush)[Expo 生态
 

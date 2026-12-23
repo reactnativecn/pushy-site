@@ -9,7 +9,7 @@
 安装配置完成后，确定应用编译顺利通过，下面我们来进行代码集成。
 
 :::tip 推荐做法
-优先使用 [安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md) 让 AI 自动完成 `UpdateProvider` 包裹、客户端初始化与常见策略配置。本页保留为手动接入参考，也适合用来校对 AI 生成的改动。
+优先[用 AI 自动接入](https://pushy.reactnative.cn/docs/skills.md)，让 AI 完成 `UpdateProvider` 包裹、客户端初始化与常见策略配置。本页保留为手动接入参考，也适合用来校对 AI 生成的改动。
 :::
 
 ## 获取 appKey

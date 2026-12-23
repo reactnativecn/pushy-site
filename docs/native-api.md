@@ -28,15 +28,15 @@ Pushy 提供 Android、iOS 和 HarmonyOS 原生宿主接口，支持**原生配�
 
 Android 使用 `JSONObject`，iOS 使用字典，HarmonyOS 使用导出的 `PushyConfiguration`。三端字段相同：
 
-| 字段               | 类型／默认值     | 含义                                                                     |
-| ---------------- | ---------- | ---------------------------------------------------------------------- |
-| `appKey`         | 必填字符串      | 当前平台对应的应用 appKey，不是管理端 API Token                                       |
-| `endpoints`      | 可选字符串数组    | 检查服务的基础地址；省略时使用 Pushy 内置服务地址                                           |
-| `queryUrls`      | 可选字符串数组    | 服务地址发现列表的 URL。使用内置服务时有内置默认值；显式指定 `endpoints` 后，省略此字段意味着空列表，不会偷偷回退到公共服务 |
-| `afterDownload`  | 默认 `none`  | `none` 表示普通下载不主动激活；`setNeedUpdate` 表示下载成功后设置为下次启动使用。两者都不会立即重载 RN       |
-| `disabled`       | 默认 `false` | 同时禁用原生自动检查和主动检查，不影响 JS 自己的检查策略                                         |
-| `packageVersion` | 可选字符串      | 覆盖请求中的原生包版本；通常应省略，让 SDK 读取实际安装包版本                                      |
-| `rnu`、`rn`       | 可选字符串      | SDK／RN 版本诊断信息；不是首次原生检查的必填项                                             |
+| 字段 | 类型／默认值 | 含义 |
+| - | - | - |
+| `appKey` | 必填字符串 | 当前平台对应的应用 appKey，不是管理端 API Token |
+| `endpoints` | 可选字符串数组 | 检查服务的基础地址；省略时使用 Pushy 内置服务地址 |
+| `queryUrls` | 可选字符串数组 | 服务地址发现列表的 URL。使用内置服务时有内置默认值；显式指定 `endpoints` 后，省略此字段意味着空列表，不会偷偷回退到公共服务 |
+| `afterDownload` | 默认 `none` | `none` 表示普通下载不主动激活；`setNeedUpdate` 表示下载成功后设置为下次启动使用。两者都不会立即重载 RN |
+| `disabled` | 默认 `false` | 同时禁用原生自动检查和主动检查，不影响 JS 自己的检查策略 |
+| `packageVersion` | 可选字符串 | 覆盖请求中的原生包版本；通常应省略，让 SDK 读取实际安装包版本 |
+| `rnu`、`rn` | 可选字符串 | SDK／RN 版本诊断信息；不是首次原生检查的必填项 |
 
 最小配置只需要 `appKey`。要让正常下载的更新在下次启动生效，还应显式设置 `afterDownload: 'setNeedUpdate'`。服务端 `forceBoot` 和已有崩溃救援规则继续生效，因此 `none` 不是关闭所有救援激活的开关。
 
@@ -59,7 +59,6 @@ PushyRuntime.prepareBundle(Context context,
 
 ### 原生配置
 
-
 **Kotlin**
 
 ```kotlin
@@ -79,7 +78,6 @@ PushyRuntime.configure(applicationContext, options) { error ->
     // 配置已完成。继续应用原有的 RN 启动流程，不要在这里重复解析 bundle。
 }
 ```
-
 
 **Java**
 
@@ -106,11 +104,9 @@ try {
 }
 ```
 
-
 ### 主动检查
 
 以下代码放在另一个业务入口，必须在配置成功且 bundle 已正常解析后执行，不要与上面的异步配置并排立即调用：
-
 
 **Kotlin**
 
@@ -135,7 +131,6 @@ PushyRuntime.prepareBundle(applicationContext) { result ->
 }
 ```
 
-
 **Java**
 
 ```java
@@ -150,7 +145,6 @@ PushyRuntime.prepareBundle(getApplicationContext(), result -> {
 });
 ```
 
-
 `BundlePreparationResult` 是不可变对象。检查可能持续一段时间，回调更新页面前仍应检查页面是否已经销毁。
 
 ## iOS
@@ -158,7 +152,6 @@ PushyRuntime.prepareBundle(getApplicationContext(), result -> {
 公开类方法不要求创建 `RCTPushy` 实例或获取 Bridge。配置与检查完成回调均在**主队列**执行。使用 Swift 时，在已有的 Objective-C bridging header 中引入 `RCTPushy.h`，Swift 方法名为 `configure(_:completion:)` 和 `prepareBundle(completion:)`。
 
 ### 原生配置
-
 
 **Objective-C**
 
@@ -177,7 +170,6 @@ PushyRuntime.prepareBundle(getApplicationContext(), result -> {
 }];
 ```
 
-
 **Swift**
 
 ```swift
@@ -193,11 +185,9 @@ RCTPushy.configure([
 })
 ```
 
-
 ### 主动检查
 
 本次启动的正常 bundle 解析完成后，再从业务入口主动检查：
-
 
 **Objective-C**
 
@@ -212,7 +202,6 @@ RCTPushy.configure([
 }];
 ```
 
-
 **Swift**
 
 ```swift
@@ -223,7 +212,6 @@ RCTPushy.prepareBundle(completion: { result in
     print("Pushy: \(status), activated=\(activated), reason=\(reason)")
 })
 ```
-
 
 completion 可以传 `nil`，但启动需要等待配置完成时应提供回调，不要依赖延迟几秒来猜测是否成功。页面相关的回调按生命周期使用弱引用。
 
@@ -290,13 +278,13 @@ export const pushyClient = new Pushy({
 
 三端检查结果字段一致：`status`、`reason`、`hash`、`activated`。`hash` 在本轮没有准备好更新时为空字符串；`activated: true` 表示本轮已选定下次启动版本，**不表示当前 RN 页面已更新**。
 
-| `status`     | 含义                                      |
-| ------------ | --------------------------------------- |
-| `skipped`    | 未完成启动解析、未配置、被禁用或调试构建等原因使检查跳过            |
-| `noUpdate`   | 获得有效响应，但原生规则判定没有可执行热更新；不等于服务器完全没有其他版本   |
+| `status` | 含义 |
+| - | - |
+| `skipped` | 未完成启动解析、未配置、被禁用或调试构建等原因使检查跳过 |
+| `noUpdate` | 获得有效响应，但原生规则判定没有可执行热更新；不等于服务器完全没有其他版本 |
 | `downloaded` | 更新已在本地准备好，也可能复用了已有完整下载；继续查看 `activated` |
-| `failed`     | 检查、下载、配置读取或提交失败；不要提示“已是最新版本”            |
-| `cancelled`  | 配置已变更或恢复内置包使这轮结果失效                      |
+| `failed` | 检查、下载、配置读取或提交失败；不要提示“已是最新版本” |
+| `cancelled` | 配置已变更或恢复内置包使这轮结果失效 |
 
 常见 `reason` 包括 `not_initialized`、`not_configured`、`disabled`、`debug`、`invalid_config`、`check_failed`、`download_failed`、`commit_failed`、`internal_error`、`reset` 和 `config_changed`。Android 等待被中断时还可能返回 `interrupted`；iOS 等待超时返回 `timeout`（v10.60.0+）。业务先按 `status` 分支，再用 `reason` 提示或诊断。
 

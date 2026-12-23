@@ -13,20 +13,20 @@
 
 ## 逐项对比一览
 
-| 对比维度                  | Revopush                                                                                         | Pushy（`react-native-update`）                                                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **客户端 SDK**           | `react-native-code-push` 分支（MIT）                                                                 | `react-native-update`（MIT，2016 年持续维护至今）                                                                                                                       |
-| **CodePush API 关系**   | 保持原 API 不变                                                                                       | 现代化 Hook / Provider API，附[逐行对照迁移指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)与 [AI 自动迁移 Skill](https://pushy.reactnative.cn/docs/skills.md) |
-| **计费单位**              | 月活更新用户（MAU）+ 出网流量（美元）                                                                            | 每日更新检查总次数（人民币固定套餐，**CDN 流量全包**）                                                                                                                               |
-| **付费档位**              | $25/月（5 万 MAU / 100 GB）、$100/月（30 万 MAU / 1 TB）、$250/月（50 万 MAU / 2 TB）、$500/月（100 万 MAU / 5 TB） | **¥960/年**（折 ¥80/月，1 万日查）、**¥2,400/年**（折 ¥200/月，10 万日查）、**¥7,200/年**（折 ¥600/月，100 万日查）                                                                        |
-| **超额计费**              | 每超出 1,000 MAU 收 $1，每超出 1 GB 流量收 $0.03                                                            | **¥0 超额费**；当日超出检查限额后仅暂停返回新更新，次日零点自动恢复                                                                                                                         |
-| **增量更新能力**            | 字节级 bundle diff（Revopush 2.0，要求 RN 0.76+，需按商店包上传基准）                                              | **Hermes 字节码结构感知差量**：一行代码修复仅 **3.4 KB**（[公开基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)）                                                             |
-| **中国大陆网络与结算**         | 海外节点、美元信用卡结算                                                                                     | **国内阿里云 CDN + 海外 Cloudflare**；支持支付宝、对公转账与国内增值税发票                                                                                                              |
-| **React Native 版本支持** | 仅支持 **0.76 及以上**                                                                                 | 同时支持旧架构老版本（低至 0.60 乃至更早）与 **RN 0.82+ 新架构**                                                                                                                    |
-| **支持平台**              | iOS、Android                                                                                      | **iOS、Android、鸿蒙 HarmonyOS NEXT**                                                                                                                             |
-| **Expo 支持**           | SDK 52+（通过 config plugin + prebuild）                                                             | **SDK 50+**（通过 prebuild 自动配置双端 Bundle URL）                                                                                                                    |
-| **崩溃回滚与救砖**           | 沿用 CodePush 模型：未调用 `notifyAppReady()` 则回滚                                                        | 默认启动后自动标记成功，启动崩溃自动回滚 + **原生冷启动强制启动（救砖）**                                                                                                                      |
-| **JS 报错监控**           | 需对接外部 Sentry                                                                                     | **免费内置**，自动通过归档 Sourcemap 还原源码行                                                                                                                               |
+| 对比维度 | Revopush | Pushy（`react-native-update`） |
+| - | - | - |
+| **客户端 SDK** | `react-native-code-push` 分支（MIT） | `react-native-update`（MIT，2016 年持续维护至今） |
+| **CodePush API 关系** | 保持原 API 不变 | 现代化 Hook / Provider API，附[逐行对照迁移指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)与 [AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md) |
+| **计费单位** | 月活更新用户（MAU）+ 出网流量（美元） | 每日更新检查总次数（人民币固定套餐，**CDN 流量全包**） |
+| **付费档位** | $25/月（5 万 MAU / 100 GB）、$100/月（30 万 MAU / 1 TB）、$250/月（50 万 MAU / 2 TB）、$500/月（100 万 MAU / 5 TB） | **¥960/年**（折 ¥80/月，1 万日查）、**¥2,400/年**（折 ¥200/月，10 万日查）、**¥7,200/年**（折 ¥600/月，100 万日查） |
+| **超额计费** | 每超出 1,000 MAU 收 $1，每超出 1 GB 流量收 $0.03 | **¥0 超额费**；当日超出检查限额后仅暂停返回新更新，次日零点自动恢复 |
+| **增量更新能力** | 字节级 bundle diff（Revopush 2.0，要求 RN 0.76+，需按商店包上传基准） | **Hermes 字节码结构感知差量**：一行代码修复仅 **3.4 KB**（[公开基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)） |
+| **中国大陆网络与结算** | 海外节点、美元信用卡结算 | **国内阿里云 CDN + 海外 Cloudflare**；支持支付宝、对公转账与国内增值税发票 |
+| **React Native 版本支持** | 仅支持 **0.76 及以上** | 同时支持旧架构老版本（低至 0.60 乃至更早）与 **RN 0.82+ 新架构** |
+| **支持平台** | iOS、Android | **iOS、Android、鸿蒙 HarmonyOS NEXT** |
+| **Expo 支持** | SDK 52+（通过 config plugin + prebuild） | **SDK 50+**（通过 prebuild 自动配置双端 Bundle URL） |
+| **崩溃回滚与救砖** | 沿用 CodePush 模型：未调用 `notifyAppReady()` 则回滚 | 默认启动后自动标记成功，启动崩溃自动回滚 + **原生冷启动强制启动（救砖）** |
+| **JS 报错监控** | 需对接外部 Sentry | **免费内置**，自动通过归档 Sourcemap 还原源码行 |
 
 ## 同等业务规模下的费用对比
 
@@ -46,7 +46,7 @@
 
 ### 从 CodePush 迁移到 Pushy 代码改动大吗？
 
-非常小。核心改动只有三处：替换原生侧一行 Bundle URL 入口、把根组件的 `codePush()` 高阶组件换成 `<UpdateProvider>`、将发布脚本中的 `release-react` 换成 `pushy bundle`。使用 [`react-native-update` AI Skill](https://pushy.reactnative.cn/docs/skills.md) 通常几分钟即可自动完成代码替换，人工只需对照[迁移指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)校对一遍。
+非常小。核心改动只有三处：替换原生侧一行 Bundle URL 入口、把根组件的 `codePush()` 高阶组件换成 `<UpdateProvider>`、将发布脚本中的 `release-react` 换成 `pushy bundle`。可以用 [AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)让 AI 编程工具完成代码替换，再对照[迁移指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)校对一遍。
 
 ### 老项目还在 React Native 0.72 / 0.74，能用哪一个？
 
@@ -62,7 +62,6 @@ Revopush 文档仅覆盖 iOS 与 Android。Pushy 原生支持 iOS、Android 以�
 - [从 CodePush 迁移到 Pushy 完整指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)
 - [Stallion vs Pushy](https://pushy.reactnative.cn/stallion-vs-pushy.md) · [hot-updater vs Pushy](https://pushy.reactnative.cn/hot-updater-vs-pushy.md)
 - [Pushy 价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 

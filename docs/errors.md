@@ -11,6 +11,7 @@
 在管理后台的[版本健康度](https://pushy-admin.reactnative.cn/#/version-health)页面选择应用，页面底部即是「JavaScript 报错」列表，点击任意一条打开详情：
 
 ![错误详情](/static/image/error-detail.b887d196ed.png)
+
 详情里包含：
 
 - **调用堆栈**：已还原到 `src/demo-crash.ts:18:17` 这样的原始位置与函数名，右上角标注还原了多少帧（`已还原 3 / 3 个堆栈帧`）

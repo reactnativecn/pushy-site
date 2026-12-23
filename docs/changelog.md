@@ -2,9 +2,29 @@
 
 # 更新日志
 
-本页由 [GitHub Releases](https://github.com/reactnativecn/react-native-update/releases) 自动生成，列出最近的 22 个版本。更早的版本请查看 GitHub Releases。
+本页由 [GitHub Releases](https://github.com/reactnativecn/react-native-update/releases) 自动生成，列出最近的 23 个版本。更早的版本请查看 GitHub Releases。
 
 升级原生依赖后需要重新打包并上传原生包，参见[发布热更新](https://pushy.reactnative.cn/docs/publish.md)。
+
+## v10.63.1
+
+发布于 2026-12-14
+
+### 修复
+
+- **更新服务器较慢或无法访问时（例如在海外），减少多余请求。**
+  - 备用端点列表（`queryUrls`，默认托管在 gitee 和 jsDelivr）现在只在所有 `main` 端点都失败后才拉取。之前第一个端点失败或超时就会拉取。
+  - 每次检查最多拉取一次列表，不再每轮失败后重复拉取。
+
+### 行为变化
+
+- **连续失败后暂停切回前台的检查。** 从连续第二次检查失败起，切回前台时的自动检查依次暂停 1、5、30 分钟，被暂停的检查会让 `afterCheckUpdate` 收到 `skipped`。启动检查和手动调用 `checkUpdate()` 不受影响，任意一次检查成功即结束暂停。
+
+如果不希望访问备用列表的域名，可将 `server.queryUrls` 设为 `[]`。
+
+这次只改了 JavaScript，应用使用这个 SDK 版本后可通过热更新生效，不需要重新打原生包，也不需要改服务端或 CLI。
+
+[完整变更](https://github.com/reactnativecn/react-native-update/compare/v10.63.0...v10.63.1)
 
 ## v10.63.0
 

@@ -35,7 +35,7 @@ Microsoft App Center（含 CodePush）已于 2025 年 3 月 31 日停止服务�
 
 完整的概念、命令与 API 对照见[从 CodePush 迁移](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)。
 
-如果使用支持 Skills 的 AI 编程工具，可以先[安装 react-native-update Skill](https://pushy.reactnative.cn/docs/skills.md)，让 AI 自动完成大部分改动。
+如果使用 AI 编程工具，可以复制[AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 AI 完成大部分改动。
 
 ***
 
@@ -226,13 +226,13 @@ Microsoft App Center（含 CodePush）已于 2025 年 3 月 31 日停止服务�
 
 可以的。请对照[价格表](https://pushy.reactnative.cn/pricing.md)，将对应版本的款项转账至：
 
-| 公司名称  | 武汉青罗网络科技有限公司     |
-| ----- | ---------------- |
-| 账号    | 8888888048825564 |
-| 开户行名称 | 浙江网商银行           |
-| 开户地区  | 浙江省杭州市           |
-| 支行名称  | 浙江网商银行股份有限公司     |
-| 联行号   | 323331000001     |
+| 公司名称 | 武汉青罗网络科技有限公司 |
+| - | - |
+| 账号 | 8888888048825564 |
+| 开户行名称 | 浙江网商银行 |
+| 开户地区 | 浙江省杭州市 |
+| 支行名称 | 浙江网商银行股份有限公司 |
+| 联行号 | 323331000001 |
 
 转账完成后请截图发送至 [hi@charmlot.com](mailto:hi@charmlot.com) ，并写明注册邮箱，我们将在一个工作日内开通对应服务。
 
@@ -257,10 +257,10 @@ Microsoft App Center（含 CodePush）已于 2025 年 3 月 31 日停止服务�
 当前价格如下表：
 
 | 服务版本 | 日均总热更查询次数 | 价格（元/年） |
-| ---- | --------- | ------- |
-| VIP1 | 1000 万次   | 30000   |
-| VIP2 | 5000 万次   | 60000   |
-| VIP3 | 1 亿次      | 120000  |
-| VIP4 | 1 亿次以上    | 请联系客服   |
+| - | - | - |
+| VIP1 | 1000 万次 | 30000 |
+| VIP2 | 5000 万次 | 60000 |
+| VIP3 | 1 亿次 | 120000 |
+| VIP4 | 1 亿次以上 | 请联系客服 |
 
 具体试用和对接请联系 QQ 客服 34731408

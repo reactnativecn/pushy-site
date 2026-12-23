@@ -6,8 +6,8 @@ Pushy（npm 包 `react-native-update`）第一方支持鸿蒙：同一套 React 
 
 本页把鸿蒙相关的内容集中在一处，按「背景 → 原生配置 → 代码集成 → 发布原生基准包 → 发布热更新 → 原生侧接口 → 常见问题」的顺序组织。各步骤的权威说明仍以[安装配置](https://pushy.reactnative.cn/docs/getting-started.md#harmony)、[代码集成](https://pushy.reactnative.cn/docs/integration.md)和[发布热更新](https://pushy.reactnative.cn/docs/publish.md#harmony)为准，本页与之保持一致，并补充鸿蒙特有的注意事项。
 
-:::tip 推荐优先使用 Skill 自动接入
-如果你使用支持 Skills 的 AI 编程工具，可以先完成[安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)，让 AI 根据工程自动完成依赖安装和原生配置，再用本页作为校对清单。
+:::tip 推荐优先用 AI 自动接入
+如果你使用 AI 编程工具，可以先[复制 AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 AI 根据工程完成依赖安装和原生配置，再用本页作为校对清单。
 :::
 
 ## React Native 如何运行在鸿蒙上
@@ -46,17 +46,22 @@ HarmonyOS NEXT（纯血鸿蒙）不再兼容 Android 应用，原生开发使用
 
 以下配置与[安装配置 - Harmony](https://pushy.reactnative.cn/docs/getting-started.md#harmony)一节完全相同，这里逐项说明每一步的作用。
 
-
 ### 编译 C++ 胶水代码
+
 在 `harmony/entry/src/main/cpp/CMakeLists.txt` 中，`add_library(rnoh_app ...)` 之后增加：
+
 ```cmake
 set(PUSHY_CPP_DIR "${NODE_MODULES}/react-native-update/harmony/pushy/src/main/cpp")
 target_include_directories(rnoh_app PRIVATE "${PUSHY_CPP_DIR}")
 target_sources(rnoh_app PRIVATE "${PUSHY_CPP_DIR}/PushyTurboModule.cpp")
 ```
+
 Pushy 的 RNOH TurboModule 胶水代码直接编译进 `rnoh_app`，负责补丁合成的原生库则由 `pushy.har` 提供。
+
 ### 注册 C++ 侧 Package
+
 在 `harmony/entry/src/main/cpp/PackageProvider.cpp` 中加入 `PushyPackage`：
+
 ```cpp
 #include "RNOH/PackageProvider.h"
 #include "PushyPackage.h"
@@ -68,17 +73,25 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+
 如果工程里已有其他 Package，把 `std::make_shared<PushyPackage>(ctx)` 追加到返回列表中即可。
+
 ### 添加 har 依赖
+
 在 `harmony/entry/oh-package.json5` 中增加：
+
 ```json5
 "dependencies": {
   "pushy": "file:../../node_modules/react-native-update/harmony/pushy.har",
 }
 ```
+
 依赖名 `pushy` 会在后面的 ArkTS 代码和 hvigor 插件中用到。如果你改成了其他名字，后续 import 路径要一并修改。
+
 ### 注册 hvigor 插件
+
 在 `harmony/hvigor/hvigor-config.json5` 中增加：
+
 ```json5
 {
   dependencies: {
@@ -86,7 +99,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
   },
 }
 ```
+
 然后在 `harmony/entry/hvigorfile.ts` 中启用插件：
+
 ```ts
 import {hapTasks} from '@ohos/hvigor-ohos-plugin';
 import {reactNativeUpdatePlugin} from 'pushy/hvigor-plugin';
@@ -98,9 +113,13 @@ export default {
   ] /* Custom plugin to extend the functionality of Hvigor. */,
 };
 ```
+
 这个插件在构建时向 `entry/src/main/resources/rawfile/meta.json` 写入编译时间戳 `pushy_build_time` 和 `AppScope/app.json5` 中的 `versionName`，服务端靠它们识别原生包。它只在 `assemble` 类构建（包括 DevEco 的 Build 与 Run）时执行，IDE 同步和 `clean` 不会改写该文件；**debug 构建写入的时间戳固定为 `0`**，只有 release 构建才会写入真实时间，这一点在[发布原生基准包](#发布原生基准包)时很关键。插件应放在模块级的 `entry/hvigorfile.ts` 中，而不是工程根目录的 hvigorfile。
+
 ### 注册 ArkTS 侧 Package
+
 `harmony/entry/src/main/ets/RNPackagesFactory.ts`：
+
 ```ts
 import type {
   RNPackageContext,
@@ -112,9 +131,13 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [new PushyPackage(ctx)];
 }
 ```
+
 已有其他 RNPackage 时同样只需追加 `new PushyPackage(ctx)`。
+
 ### 用 Pushy 加载 bundle
+
 在 `harmony/entry/src/main/ets/pages/Index.ets` 中，把 `PushyFileJSBundleProvider` 加入 `AnyJSBundleProvider` 的列表，放在内置 bundle 的 `ResourceJSBundleProvider` 之前：
+
 ```ts
 // ↓↓↓请注意不要少了这句import
 import { PushyFileJSBundleProvider } from 'pushy/src/main/ets/PushyFileJSBundleProvider';
@@ -132,7 +155,9 @@ jsBundleProvider: new TraceJSBundleProviderDecorator(
   ]),
   this.rnohCoreContext.logger),
 ```
+
 完整的 `Index.ets` 示例见[安装配置](https://pushy.reactnative.cn/docs/getting-started.md#harmony)。`AnyJSBundleProvider` 按顺序尝试：有已生效的热更新时由 `PushyFileJSBundleProvider` 加载热更新版本，否则回落到应用内置的 `bundle.harmony.js`。这也是热更新「重启后回滚」最常见的原因——如果没有正确接入这个 provider，下载的更新永远不会被加载。
+
 内置 bundle 的文件名必须保持为 `bundle.harmony.js`：命令行工具打包、上传原生包解析内置 bundle、生成增量补丁时都按这个固定文件名匹配。
 
 ## 代码集成
@@ -183,22 +208,32 @@ $ pushy selectApp --platform harmony
 
 热更新的增量补丁是基于用户设备上的原生包计算的，所以每个对外分发的鸿蒙原生包都要先上传到 Pushy 登记。流程与[发布热更新 - Harmony](https://pushy.reactnative.cn/docs/publish.md#harmony)一致：
 
-
 ### 生成内置 bundle
+
 在项目根目录执行：
+
 ```bash
 $ pushy bundle --platform harmony --no-interactive
 ```
+
 鸿蒙平台下，命令行会调用 `react-native bundle-harmony` 打包，除生成 ppk 外，还会把 `bundle.harmony.js` 复制到 `harmony/entry/src/main/resources/rawfile/`，把图片等资源复制到同目录的 `assets/` 下（sourcemap 不会复制进去），这样接下来编译的原生包就内置了最新的 JS。`--no-interactive` 表示打包后不询问是否发布，适合只为原生包准备内置 bundle 的场景。示例工程的 `npm run build` 就是这条命令。
+
 ### 以 release 模式编译 .app
+
 在 DevEco Studio 中通过 Build => Build Hap(s)/App(s) => Build App(s) 编译，产物位于 `harmony/build/outputs/default/harmony-default-unsigned.app`（实际文件名随工程名与签名配置变化）。
+
 请确认构建模式为 **release**。前面提到 hvigor 插件在 debug 构建中写入的编译时间戳为 `0`，这样的包上传时会因为取不到编译时间戳而失败。
+
 ### 上传 .app
+
 ```bash
 $ pushy uploadApp harmony/build/outputs/default/harmony-default-unsigned.app
 ```
+
 `AppScope/app.json5` 中的 `versionName` 会被记录为原生版本号 `packageVersion`。上传前可以用 `pushy parseApp <app文件>` 查看命令行从包中解析出的版本号与编译时间戳。`.app` 内部嵌套的 hap 会被自动解析，不需要单独上传 hap。
+
 ### 分发同一个包
+
 之后向华为应用市场提交，或用 `hdc` 安装到设备测试的，都必须是**刚才上传的这一个包**。如果修改了原生代码或配置需要重新打包，请先修改 `versionName`，再重新编译并 `uploadApp`。否则同版本号、不同编译时间戳的包会[无法获取热更新](https://pushy.reactnative.cn/docs/faq.md#%E7%83%AD%E6%9B%B4%E6%96%B0%E6%8A%A5%E9%94%99%E7%83%AD%E6%9B%B4%E6%96%B0%E5%B7%B2%E6%9A%82%E5%81%9C%E5%8E%9F%E5%9B%A0%E7%BC%96%E8%AF%91%E6%97%B6%E9%97%B4%E6%88%B3%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%AE%B0%E5%BD%95%E4%B8%8D%E4%B8%80%E8%87%B4)。原理可参考[为什么重新打包后要先上传](https://pushy.reactnative.cn/docs/publish.md#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%87%8D%E6%96%B0%E6%89%93%E5%8C%85%E5%90%8E%E8%A6%81%E5%85%88%E4%B8%8A%E4%BC%A0)。
 
 ## 发布热更新

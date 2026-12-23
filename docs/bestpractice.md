@@ -27,6 +27,7 @@
 - 若因特殊原因仍在使用低于 `v2.20.0` 的旧版 CLI，对于同一份 Archive（其版本号、编译时间和内置 Bundle 已固定），可用不同选项多次导出 `.ipa`，选择体积最小的一份上传作为热更基准包：
 
 ![bitcode](/static/image/exportipa.91920cd4bf.png)
+
 ### Android 原生包优化(apk)
 
 - **优先升级 CLI**：使用新版 CLI（建议 `>= 2.29.4`）上传 APK 或 AAB 时，`.so` 动态库与 `.dex` 代码均已自动剔除，无需仅为了满足 Pushy 上传配额而手动拆分 ABI 上传。
@@ -89,6 +90,7 @@ $ npm run package:android:release
 自 v10.11.2 版本开始，可以使用以下两种快捷扫码方案来测试热更，而无需提前进行绑定：
 
 ![testqrcode](/static/image/testqrcode.24c22c1ebe.png)
+
 - 首先请添加测试用的 [DeepLink](https://pushy.reactnative.cn/docs/getting-started.md#%E6%B7%BB%E5%8A%A0%E6%B5%8B%E8%AF%95%E7%94%A8%E7%9A%84-deep-link) 功能
 
 先参考上述链接在原生端添加启用测试用的 [DeepLink](https://pushy.reactnative.cn/docs/getting-started.md#%E6%B7%BB%E5%8A%A0%E6%B5%8B%E8%AF%95%E7%94%A8%E7%9A%84-deep-link)，重新打包。JS 代码中无需任何改动，只需在上述界面中勾选“使用 Deep Link”，填入您应用的协议名，例如"pushy://"，然后使用系统相机或系统内置的扫一扫功能扫码（注意不能使用微信扫码），即可自动调起应用并触发更新。

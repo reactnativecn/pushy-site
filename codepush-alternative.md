@@ -8,12 +8,12 @@
 
 ## CodePush 退役现状核查
 
-| 项目                                                                                        | 当前状态                                                     |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Visual Studio App Center（含托管版 CodePush）                                                   | **2025 年 3 月 31 日已正式关停**，API 与控制台均不可用                    |
-| [`microsoft/react-native-code-push`](https://github.com/microsoft/react-native-code-push) | 2025 年 5 月归档只读（Archived），npm 最后一版停留在 `9.0.1`             |
-| [`microsoft/code-push-server`](https://github.com/microsoft/code-push-server)             | 以 MIT 协议放出后随即归档只读，微软官方不提供任何维护、Issue 处理或安全补丁              |
-| React Native 新架构（0.82+）兼容性                                                                | `react-native-code-push` **不支持**；升级 RN 0.82+ 必须更换客户端 SDK |
+| 项目 | 当前状态 |
+| - | - |
+| Visual Studio App Center（含托管版 CodePush） | **2025 年 3 月 31 日已正式关停**，API 与控制台均不可用 |
+| [`microsoft/react-native-code-push`](https://github.com/microsoft/react-native-code-push) | 2025 年 5 月归档只读（Archived），npm 最后一版停留在 `9.0.1` |
+| [`microsoft/code-push-server`](https://github.com/microsoft/code-push-server) | 以 MIT 协议放出后随即归档只读，微软官方不提供任何维护、Issue 处理或安全补丁 |
+| React Native 新架构（0.82+）兼容性 | `react-native-code-push` **不支持**；升级 RN 0.82+ 必须更换客户端 SDK |
 
 ## 停服后的四条替代路线
 
@@ -48,25 +48,25 @@ Pushy（[`react-native-update`](https://github.com/reactnativecn/react-native-up
 
 ## 核心能力与成本全景对比
 
-| 对比维度             | Pushy（`react-native-update`）                 | 自建 `code-push-server`      | Expo EAS Update            | Revopush                     |
-| ---------------- | -------------------------------------------- | -------------------------- | -------------------------- | ---------------------------- |
-| **维护状态**         | **活跃维护（2016 至今）**                            | 已归档，停止维护                   | 活跃维护                       | 活跃维护                         |
-| **RN 0.82+ 新架构** | **支持（含旧架构兼容）**                               | 不支持                        | 支持                         | 支持（需 RN 0.76+）               |
-| **计费可预期性**       | **固定套餐，¥0 流量与超额费**                           | 云主机 + 数据库 + CDN 流量自付       | 按 MAU + 带宽超额计费             | 按 MAU + 带宽超额计费               |
-| **付费起步档**        | **¥960/年**（折合 ¥80/月，1 万次日查）                  | 自购云资源 + 运维人力               | $19/月（限 3,000 MAU）         | $25/月（限 50,000 MAU / 100 GB） |
-| **百万级规模档**       | **¥7,200/年**（折合 ¥600/月，100 万次日查）             | 随下载带宽线性上涨                  | $199/月基础费（仅含 5 万 MAU，超出另计） | $500/月（100 万 MAU / 5 TB）     |
-| **Hermes 增量体积**  | **3.4–98 KB（HBC 结构感知差量）**                    | 较大（无字节码结构优化）               | SDK 55+ 支持普通 bsdiff        | RN 0.76+ 字节级 diff            |
-| **中国大陆 CDN**     | **阿里云高速 CDN（内置全包）**                          | 需自行备案配置国内 CDN              | 海外节点，国内较慢                  | 海外节点                         |
-| **崩溃回滚与救砖**      | **启动崩溃自动回滚 + 原生冷启动救砖**                       | 依赖 `notifyAppReady` 回滚，无救砖 | 首屏渲染前异常回退                  | 沿用 `notifyAppReady` 模型       |
-| **JS 报错源码还原**    | **免费内置 Sourcemap 还原**                        | 无                          | 需另购 Sentry 等服务             | 需对接 Sentry                   |
-| **鸿蒙 HarmonyOS** | **第一方支持**                                    | 不支持                        | 不支持                        | 不支持                          |
-| **私有化 / 海外合规**   | 支持大客户定制；海外独立主体可选 [Cresc](https://cresc.dev/) | 自行维护                       | 绑定 EAS 云服务                 | 企业定制                         |
+| 对比维度 | Pushy（`react-native-update`） | 自建 `code-push-server` | Expo EAS Update | Revopush |
+| - | - | - | - | - |
+| **维护状态** | **活跃维护（2016 至今）** | 已归档，停止维护 | 活跃维护 | 活跃维护 |
+| **RN 0.82+ 新架构** | **支持（含旧架构兼容）** | 不支持 | 支持 | 支持（需 RN 0.76+） |
+| **计费可预期性** | **固定套餐，¥0 流量与超额费** | 云主机 + 数据库 + CDN 流量自付 | 按 MAU + 带宽超额计费 | 按 MAU + 带宽超额计费 |
+| **付费起步档** | **¥960/年**（折合 ¥80/月，1 万次日查） | 自购云资源 + 运维人力 | $19/月（限 3,000 MAU） | $25/月（限 50,000 MAU / 100 GB） |
+| **百万级规模档** | **¥7,200/年**（折合 ¥600/月，100 万次日查） | 随下载带宽线性上涨 | $199/月基础费（仅含 5 万 MAU，超出另计） | $500/月（100 万 MAU / 5 TB） |
+| **Hermes 增量体积** | **3.4–98 KB（HBC 结构感知差量）** | 较大（无字节码结构优化） | SDK 55+ 支持普通 bsdiff | RN 0.76+ 字节级 diff |
+| **中国大陆 CDN** | **阿里云高速 CDN（内置全包）** | 需自行备案配置国内 CDN | 海外节点，国内较慢 | 海外节点 |
+| **崩溃回滚与救砖** | **启动崩溃自动回滚 + 原生冷启动救砖** | 依赖 `notifyAppReady` 回滚，无救砖 | 首屏渲染前异常回退 | 沿用 `notifyAppReady` 模型 |
+| **JS 报错源码还原** | **免费内置 Sourcemap 还原** | 无 | 需另购 Sentry 等服务 | 需对接 Sentry |
+| **鸿蒙 HarmonyOS** | **第一方支持** | 不支持 | 不支持 | 不支持 |
+| **私有化 / 海外合规** | 支持大客户定制；海外独立主体可选 [Cresc](https://cresc.dev/) | 自行维护 | 绑定 EAS 云服务 | 企业定制 |
 
 ## 从 CodePush 迁移到 Pushy 需要几步？
 
 业务组件代码无需重写，迁移只需在一个新的原生版本周期内完成以下四步：
 
-1. **移除 `react-native-code-push` 并接入 `react-native-update`**：将 iOS `CodePush.bundleURL()` 替换为 `RCTPushy.bundleURL()`，Android `CodePush.getJSBundleFile()` 替换为 `UpdateContext.getBundleUrl()`，根组件改用 `<UpdateProvider>` 包裹（可使用 [`react-native-update` AI Skill](https://pushy.reactnative.cn/docs/skills.md) 自动完成改造）。
+1. **移除 `react-native-code-push` 并接入 `react-native-update`**：将 iOS `CodePush.bundleURL()` 替换为 `RCTPushy.bundleURL()`，Android `CodePush.getJSBundleFile()` 替换为 `UpdateContext.getBundleUrl()`，根组件改用 `<UpdateProvider>` 包裹（可[让 AI 编程工具自动完成改造](https://pushy.reactnative.cn/docs/skills.md)）。
 2. **创建应用并上传上架原生包**：执行 `pushy createApp` 生成 `update.json`，打出 Release 包后运行 `pushy uploadIpa` / `pushy uploadApk` / `pushy uploadAab` 登记原生基准版本。
 3. **改造 CI 发布脚本**：用 `pushy bundle` 配合 [API Key](https://pushy.reactnative.cn/docs/api-token.md) 替换原先的 `appcenter codepush release-react`。
 4. **扫码验证并按比例灰度放量**：用后台二维码真机验证无误后，从 10% 灰度逐步推至全量。
@@ -98,7 +98,6 @@ Pushy 客户端、CLI 与管理前端均已在 GitHub 开源。如需在内网�
 - [Expo（EAS Update）价格与 Pushy 成本对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md)
 - [hot-updater vs Pushy](https://pushy.reactnative.cn/hot-updater-vs-pushy.md) · [Revopush vs Pushy](https://pushy.reactnative.cn/revopush-vs-pushy.md) · [Stallion vs Pushy](https://pushy.reactnative.cn/stallion-vs-pushy.md)
 - [Pushy 价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 

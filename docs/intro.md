@@ -5,18 +5,17 @@
 Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造的热更新服务，由 React Native 中文网自 2016 年起研发并持续运营。它让 JS 代码和图片等资源的修改无需重新提交应用商店审核即可下发到用户手机：增量包通常只有几十 KB，国内走阿里云 CDN、海外走 Cloudflare 分发，新版本启动崩溃会自动回滚。Pushy 支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与 React Native 新架构，客户端和命令行工具完全开源，提供免费版，可直接替代已于 2025 年 3 月 31 日停服的 Microsoft CodePush（App Center）。
 
 [![npm version](https://badge.fury.io/js/react-native-update.svg)](https://www.npmjs.com/package/react-native-update)
+
 :::info
 **现已全面支持鸿蒙系统以及 React Native 新架构！**
 :::
 
 我们致力于为全球 React Native 开发者提供最快速、最稳定、最经济的热更新体验。
 
-
-[reactnativecn/react-native-updatePushy 的核心代码在 GitHub 上完全开源。如果它帮到了你，欢迎点个 Star，这是对我们持续维护最好的鼓励。
-](https://github.com/reactnativecn/react-native-update)[Star](https://github.com/reactnativecn/react-native-update)
+[reactnativecn/react-native-updatePushy 的核心代码在 GitHub 上完全开源。如果它帮到了你，欢迎点个 Star，这是对我们持续维护最好的鼓励。](https://github.com/reactnativecn/react-native-update)[Star](https://github.com/reactnativecn/react-native-update)
 
 :::tip 推荐接入方式
-如果你正在使用支持 Skills 的 AI 编程工具，推荐优先阅读 [安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)，先安装 `react-native-update` Skill，再让 AI 根据你的项目结构自动完成大部分接入改动。手动文档更适合混编项目、monorepo 或需要逐项校对的场景。
+如果你正在使用 AI 编程工具，推荐先看[用 AI 自动接入](https://pushy.reactnative.cn/docs/skills.md)，复制提示词，让 AI 根据你的项目结构完成大部分接入改动。手动文档更适合混编项目、monorepo 或需要逐项校对的场景。
 :::
 
 ## 🚀 为什么选择 Pushy？
@@ -26,7 +25,7 @@ Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造�
 - **🎯 超小更新包**：基于 bsdiff/hdiff 算法的增量更新，通常只需**几十至几百 KB**，安装后的第一次热更新就基于安装包内置的 bundle 计算差量；针对 Hermes 字节码的**独家深度优化**更可把一行文案的热修复压到 **3.4 KB**——比全量更新省 99.8% 的流量（见下方实测数据）
 - **⚡️ 极速分发**：国内用户使用阿里云高速 CDN，国外用户智能分流至 Cloudflare，在各地区都使用覆盖率最好的 CDN 服务商，更新成功率高达 **99.9%+**
 - **🛡️ 安全可靠**：内置崩溃回滚机制，出现问题自动回退，确保应用稳定运行
-- **🌐 全平台覆盖**：完美支持 <span style={{whiteSpace: 'nowrap'}}><AppleOutlined style={{fontSize: '16px', color: '#555', marginRight: '6px'}} /> **iOS**</span> <span style={{whiteSpace: 'nowrap'}}><AndroidOutlined style={{fontSize: '16px', color: '#3DDC84', marginRight: '6px'}} /> **Android**</span>, 且业内独家第一方支持 <span style={{whiteSpace: 'nowrap'}}><HarmonyOSOutlined style={{fontSize: '16px', color: '#000', marginRight: '6px'}} /> **鸿蒙（HarmonyOS）**</span>
+- **🌐 全平台覆盖**：完美支持  **iOS**  **Android**, 且业内独家第一方支持  **鸿蒙（HarmonyOS）**
 - **🔍 深耕 React Native 生态**：
   - ✅ **Expo** - 无缝集成
   - ✅ **新架构** - 第一时间跟进支持
@@ -46,11 +45,11 @@ Hermes 字节码在两个层面上都对通用二进制 diff 极不友好，Push
 
 在真实 React Native 0.86 应用上的实测结果（Hermes HBC v98，剥离调试信息后字节码约 3.5 MB，[评测代码与数据完全公开可复现](https://github.com/sunnylqm/hbc-diff-benchmark)）：
 
-| 迭代场景            | 全量更新   | 传统增量（bsdiff） | Pushy 增量（Hermes 专项优化） |
-| --------------- | ------ | ------------ | --------------------- |
-| 修改一行文案          | 1.5 MB | 93.7 KB      | **3.4 KB**（小 28 倍）    |
-| 新增小功能（约 60 行）   | 1.5 MB | 411.6 KB     | **50.2 KB**（小 8.2 倍）  |
-| 新增中等功能（约 300 行） | 1.6 MB | 551.6 KB     | **97.8 KB**（小 5.6 倍）  |
+| 迭代场景 | 全量更新 | 传统增量（bsdiff） | Pushy 增量（Hermes 专项优化） |
+| - | - | - | - |
+| 修改一行文案 | 1.5 MB | 93.7 KB | **3.4 KB**（小 28 倍） |
+| 新增小功能（约 60 行） | 1.5 MB | 411.6 KB | **50.2 KB**（小 8.2 倍） |
+| 新增中等功能（约 300 行） | 1.6 MB | 551.6 KB | **97.8 KB**（小 5.6 倍） |
 
 - 一行文案的热修复只需下发 **3.4 KB**——比全量更新少 **99.8%**，比传统 bsdiff 增量**小 28 倍**
 - **改动越小、收益越大**——恰好是热修复中最高频的场景
@@ -61,13 +60,13 @@ Hermes 字节码在两个层面上都对通用二进制 diff 极不友好，Push
 
 相比同类服务，Pushy 不仅功能更强大，价格也更亲民：
 
-| 对比项      | Pushy                                           | EAS Update                                                                              |
-| -------- | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
-| **起步价**  | ¥80/月（年付 ¥960）                                  | \~¥136/月（$19 + 超额计费）                                                                    |
-| **流量计费** | 不单独计费                                           | 超出需额外付费                                                                                 |
+| 对比项 | Pushy | EAS Update |
+| - | - | - |
+| **起步价** | ¥80/月（年付 ¥960） | \~¥136/月（$19 + 超额计费） |
+| **流量计费** | 不单独计费 | 超出需额外付费 |
 | **增量更新** | hdiff 差量并针对 Hermes 字节码专项优化，首次热更新即基于内置 bundle 计算 | SDK 55 起支持 bsdiff 增量（56 起默认开启），补丁不够小时仍下发完整 bundle；基于内置 bundle 的增量需 SDK 58+ 配合 EAS Build |
-| **国内速度** | ⭐⭐⭐⭐⭐ 极快                                        | ⭐⭐ 较慢                                                                                   |
-| **鸿蒙支持** | ✅ 支持                                            | ❌ 不支持                                                                                   |
+| **国内速度** | ⭐⭐⭐⭐⭐ 极快 | ⭐⭐ 较慢 |
+| **鸿蒙支持** | ✅ 支持 | ❌ 不支持 |
 
 更完整的月活与流量账单测算可参考 [Expo（EAS Update）热更新价格与 Pushy 成本对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md)。
 
@@ -106,7 +105,7 @@ const pushyClient = new Pushy({ appKey });
 
 推荐按下面的顺序完成接入：
 
-1. **[安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)** - 推荐先让 AI 自动完成接入改造
+1. **[用 AI 自动接入](https://pushy.reactnative.cn/docs/skills.md)** - 推荐先让 AI 完成接入改造
 2. **[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)** - 补齐依赖与原生侧配置
 3. **[代码集成](https://pushy.reactnative.cn/docs/integration.md)** - 校对或手动定制 `UpdateProvider` 接入
 4. **[发布更新](https://pushy.reactnative.cn/docs/publish.md)** - 一条命令推送新版本

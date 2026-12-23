@@ -11,14 +11,14 @@
 
 我们假设你已经拥有了开发 React Native 应用的一切环境，包括`Node.js`、`Xcode`、`Android SDK`等等。
 
-:::tip 推荐优先使用 Skill 自动接入
-如果你正在使用支持 Skills 的 AI 编程工具，建议先完成 [安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)，再让 AI 根据当前工程自动执行依赖安装、原生配置检查与接入改造。本页保留手动步骤，适合定制工程、混编项目或作为 AI 产出校对清单。
+:::tip 推荐优先用 AI 自动接入
+如果你正在使用 AI 编程工具，建议先[复制 AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 AI 根据当前工程完成依赖安装、原生配置检查与接入改造。本页保留手动步骤，适合定制工程、混编项目或作为 AI 产出校对清单。
 :::
 
 ## 安装与原生配置步骤
 
-
 ### 安装
+
 在你的项目根目录下运行以下命令（如果你使用 yarn 等其他包管理器，请自行替换命令）：
 
 **React Native**
@@ -34,7 +34,6 @@ npm i react-native-update
 cd ios && pod install
 
 ```
-
 
 **Expo**
 
@@ -52,6 +51,7 @@ npx expo prebuild
 cd ios && pod install
 
 ```
+
 :::warning
 注意：如果使用
 expo，请不要同时安装`expo-updates`，否则会导致热更新功能冲突。另外，expo 51
@@ -62,30 +62,38 @@ expo 版本。
 :::info
 如果下载极慢或者显示网络失败，请设置使用淘宝镜像 `npx nrm use taobao`
 :::
+
 :::warning
 注意请不要混用`npm/yarn/pnpm`等包管理器及对应的`lock`文件，团队成员请坚持使用同一包管理器，且仅保留统一格式的`lock`文件
 :::
+
 :::info
 请记得，任意在 ios 和 android 目录下的修改，一定要重新编译（使用 npx
 react-native run-ios 或 run-android 命令编译，或在 Xcode/Android Studio
 中重新编译）才能生效。
 :::
+
 ### 手动 link
+
 如果 RN 版本 >= 0.60 则不需要此手动 link 步骤。
+
 :::warning
 注意：如果是混编 RN
 项目，或monorepo，或任何其他自定义的情况，由于自定义的配置可能不完整或不适应RN的目录结构，导致自动
 link 的功能可能不能正常工作。此时即便 RN 版本 >= 0.60，你可能也需要执行手动
 link 操作。
 :::
+
 #### iOS
 
 RN \< 0.60且使用CocoaPods（推荐）
 
 1. 在 ios/Podfile 中添加
+
 ```
 pod 'react-native-update', path: '../node_modules/react-native-update'
 ```
+
 2. 在项目的 ios 目录下运行`pod install`
 3. 重新编译
 
@@ -96,12 +104,14 @@ RN \< 0.60且不使用CocoaPods
 3. 在 XCode 中的 project navigator 里,选中你的工程,在 `Build Phases` ➜ `Link Binary With Libraries` 中添加 `libRCTPushy.a`、`libz.tbd`、`libbz2.1.0.tbd`
 4. 继续在`Build Settings`里搜索`Header Search Path`，添加`$(SRCROOT)/../node_modules/react-native-update/ios`，勾选`recursive`。
 5. 在`Build Phases`添加一个`New Run Script Phase`运行脚本，内容如下
+
 ```
 #!/bin/bash
 set -x
 DEST="../node_modules/react-native-update/ios/"
 date +%s > "$DEST/pushy_build_time.txt"
 ```
+
 7. 尝试编译一下，顺利的话就会在`../node_modules/react-native-update/ios/`文件夹下面生成一个`pushy_build_time.txt`文件。然后在`Copy Bundle Resources`里把生成的`pushy_build_time.txt`文件添加进去。
 
 #### Android
@@ -122,14 +132,19 @@ RN \< 0.60 或其他不能自动 link 的情况
    ```
 
 3. 打开`android/app/src/main/java/[...]/MainApplication.java`,
+
 - 在文件开头增加 `import cn.reactnative.modules.update.UpdatePackage;`
 - 在`getPackages()` 方法中增加 `new UpdatePackage()`(注意上一行可能要增加一个逗号)
 
 ### 配置 Bundle URL
+
 如果你使用 `expo` 50 或更高版本，且 `react-native-update` >= 10.28.2，则可以自动配置 bundle url，请直接去往[下一个步骤](#添加测试用的-deep-link)。
 如果你没有使用 `expo`，或 `expo` 版本低于 50，则需要按以下步骤手动配置。
+
 #### iOS
+
 在提供 `bundleURL` 的文件中增加如下代码。RN 0.88 起，新建项目的 iOS 模板改用 UIScene 生命周期（使用 iOS 27 SDK 构建的应用必须采用），React Native 的启动入口和 `bundleURL` 方法从 `AppDelegate.swift` 移到了 `SceneDelegate.swift`；更早的版本则在 `AppDelegate.mm`、`AppDelegate.m` 或 `AppDelegate.swift` 中（不同 RN 版本可能后缀名不同）。不论在哪个文件里，需要修改的都是同一个 `bundleURL` 方法。
+
 :::warning
 注意：如果你是混编原生的项目，务必注意**不能直接指定 bundleURL 来初始化**
 rootView，需要先使用`initWithDelegate`方法来初始化
@@ -159,8 +174,8 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
   }
 }
 ```
-从 RN 0.87 或更早版本升级到 0.88 时，如果按 [Upgrade Helper](https://react-native-community.github.io/upgrade-helper/?from=0.87.1\&to=0.88.0) 把启动入口迁移到 `SceneDelegate`，记得把原先 `AppDelegate`（或 `ReactNativeDelegate`）中的 `RCTPushy.bundleURL()` 一并搬过来，否则 Release 包会一直加载安装包内置的 bundle，热更新不会生效。Objective-C 项目的写法可参考 [示例工程](https://github.com/reactnativecn/react-native-update/blob/master/Example/testHotUpdate/ios/AwesomeProject/AppDelegate.mm)。
 
+从 RN 0.87 或更早版本升级到 0.88 时，如果按 [Upgrade Helper](https://react-native-community.github.io/upgrade-helper/?from=0.87.1\&to=0.88.0) 把启动入口迁移到 `SceneDelegate`，记得把原先 `AppDelegate`（或 `ReactNativeDelegate`）中的 `RCTPushy.bundleURL()` 一并搬过来，否则 Release 包会一直加载安装包内置的 bundle，热更新不会生效。Objective-C 项目的写法可参考 [示例工程](https://github.com/reactnativecn/react-native-update/blob/master/Example/testHotUpdate/ios/AwesomeProject/AppDelegate.mm)。
 
 **Objective-C**
 
@@ -203,7 +218,6 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
 
 ```
 
-
 **Swift（RN 0.87 或以下，AppDelegate）**
 
 ```swift
@@ -231,6 +245,7 @@ class AppDelegate: RCTAppDelegate {
 ```
 
 #### Android
+
 在 MainApplication 中增加如下代码（如果是混编原生的项目或其他原因没有使用 ReactApplication，请[使用此 api 集成](https://pushy.reactnative.cn/docs/api.md#updatecontextsetcustominstancemanagerreactinstancemanager-instancemanager))：
 
 **Kotlin（RN 0.82 或以上）**
@@ -264,7 +279,6 @@ class MainApplication : Application(), ReactApplication {
 
 ```
 
-
 **Kotlin（RN 0.81 或以下）**
 
 ```kotlin
@@ -289,7 +303,6 @@ class MainApplication : Application(), ReactApplication {
       }
 }
 ```
-
 
 **Java**
 
@@ -323,14 +336,19 @@ public class MainApplication extends Application implements ReactApplication {
 run-ios 或 run-android 命令编译，或在 Xcode/Android Studio
 中重新编译）才能生效。
 :::
+
 #### Harmony
+
 在 `harmony/entry/src/main/cpp/CMakeLists.txt` 中，`add_library(rnoh_app ...)` 之后增加如下配置即可：
+
 ```cmake
 set(PUSHY_CPP_DIR "${NODE_MODULES}/react-native-update/harmony/pushy/src/main/cpp")
 target_include_directories(rnoh_app PRIVATE "${PUSHY_CPP_DIR}")
 target_sources(rnoh_app PRIVATE "${PUSHY_CPP_DIR}/PushyTurboModule.cpp")
 ```
+
 在 `harmony/entry/src/main/cpp/PackageProvider.cpp` 中增加如下依赖：
+
 ```cpp
 #include "RNOH/PackageProvider.h"
 #include "PushyPackage.h"
@@ -342,13 +360,17 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+
 在 `harmony/entry/oh-package.json5` 中增加如下依赖：
+
 ```json5
 "dependencies": {
   "pushy": "file:../../node_modules/react-native-update/harmony/pushy.har",
 }
 ```
+
 在 `harmony/hvigor/hvigor-config.json5` 中增加如下配置：
+
 ```json5
 {
   dependencies: {
@@ -356,7 +378,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
   },
 }
 ```
+
 在 `harmony/entry/hvigorfile.ts` 中增加如下配置：
+
 ```ts
 import {hapTasks} from '@ohos/hvigor-ohos-plugin';
 import {reactNativeUpdatePlugin} from 'pushy/hvigor-plugin';
@@ -368,7 +392,9 @@ export default {
   ] /* Custom plugin to extend the functionality of Hvigor. */,
 };
 ```
+
 在 `harmony/entry/src/main/ets/RNPackagesFactory.ts` 代码如下：
+
 ```ts
 import type {
   RNPackageContext,
@@ -380,7 +406,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [new PushyPackage(ctx)];
 }
 ```
+
 在 `harmony/entry/src/main/ets/pages/Index.ets` 中增加如下代码：
+
 ```ts
 // ... 其它代码
 
@@ -432,10 +460,13 @@ struct Index {
   }
 }
 ```
+
 :::info
 请记得，任意在 `ios`、`android` 或 `harmony` 目录下的修改，都需要重新编译后才能生效。
 :::
+
 ### 覆盖 android 的 onCreate
+
 如果你有安装 `react-native-screens` (使用 `react-navigation` 一般都会要求安装)，则安卓端在热更后重启可能会白屏。此时需要在 Android 的 `MainActivity` 中设置 `RNScreensFragmentFactory`，以确保 Fragment 恢复流程一致，避免崩溃。注意不要把这段覆盖写在 `MainActivityDelegate` 里，而是直接放在 `MainActivity` 中。
 更多说明可以参考 `react-native-screens` 的 [readme](https://github.com/software-mansion/react-native-screens?tab=readme-ov-file#android)
 
@@ -458,7 +489,6 @@ class MainActivity : ReactActivity() {
 }
 ```
 
-
 **Java**
 
 ```java
@@ -480,11 +510,13 @@ public class MainActivity extends ReactActivity {
 ```
 
 ### 添加测试用的 Deep Link
+
 此步骤可以极其便利的在和用户完全一致的环境中安全地测试热更新，无需额外的设备注册步骤，也不影响现有的热更新流程。
 
 **Android**
 
 在 `android/app/src/main/AndroidManifest.xml` 中添加如下代码：
+
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <application>
@@ -516,15 +548,14 @@ public class MainActivity extends ReactActivity {
 </manifest>
 ```
 
-
 **iOS**
 
 请参考 [React Native 的文档](https://reactnative.cn/docs/next/linking#%E5%90%AF%E7%94%A8-deep-links)
 
-
 **Harmony**
 
 在 `harmony/entry/src/main/module.json5` 中，给 `EntryAbility` 的 `skills` 增加一项（注意和原有的 `action.system.home` 是不同的一项）：
+
 ```json5
 {
   "module": {
@@ -554,17 +585,27 @@ public class MainActivity extends ReactActivity {
   }
 }
 ```
+
 RNOH 的 `RNAbility` 会把启动时的 `want.uri` 和之后 `onNewWant` 收到的链接转交给 RN 的 `Linking`，`UpdateProvider` 会自动解析，JS 代码无需改动。如果你的 `EntryAbility` 没有继承 `RNAbility`，需要自行把 `want.uri` 作为 `launchURI` 传给 `RNInstancesCoordinator`，并在 `onNewWant` 中转发给它。
+
 如果系统扫一扫无法拉起应用，也可以在应用内自带的扫码功能中调用 [parseTestQrCode](https://pushy.reactnative.cn/docs/api.md#function-parsetestqrcodeqrcode-string)。
 
 ***
+
 在完成上述配置并编译，并且日后上传了热更包，在后台能看到热更版本之后，你就可以将鼠标移到网页后台的二维码图标上，如下图所示：
-<img alt="Deep Link二维码" src={image0} />
+
+![Deep Link二维码](/static/image/deeplinkqrcode.e4a16cb983.jpg)
+
 勾选`使用 Deep Link`选项，在后面的输入框中填入你自定义的协议名，在二维码刷新后，即可在设备上直接使用系统相机或扫码功能（注意不能使用微信扫码）来扫描，即可自动触发热更检查功能。
+
 第一次扫码后可能只是触发服务器任务队列，会弹出提示 10 秒后重新扫码，此时会获得热更包，触发内置或自定义的更新策略。
+
 注意如果你使用自定义的更新策略，请务必从`useUpdate()`中获取`updateInfo`，而不要依赖`checkUpdate`方法的返回值，否则扫码不会有后续动作。
+
 ### 禁用 android 的 crunch 优化
+
 android 会在生成 apk 时自动对 png 图片进行压缩，此操作既耗时又影响增量补丁的生成。为了保证补丁能正常生成，您需要在`android/app/build.gradle`中关闭此操作：
+
 ```groovy
 // 在 android/app/build.gradle 文件中
 
@@ -583,8 +624,11 @@ android {
 }
 
 ```
+
 ### 禁用 aab 包的资源分割（如果你需要在 Google Play 上架）
+
 如果你需要打 aab 包以在 Google Play 上架，且 react-native-update 版本 低于 10.36.0，则需要禁用 aab 包的资源分割。若已升级到 10.36.0+ 版本，则不需要此设置。
+
 ```groovy
 // 在 android/app/build.gradle 文件中
 
@@ -600,15 +644,21 @@ android {
 }
 
 ```
+
 ### 登录与创建应用
+
 首先请在 [https://pushy-admin.reactnative.cn](https://pushy-admin.reactnative.cn) 注册帐号，然后在你的项目根目录下运行以下命令：
+
 ```bash
 $ pushy login
 email: <输入你的注册邮箱>
 password: <输入你的密码>
 ```
+
 这会在项目文件夹下创建一个`.update`文件，注意不要把这个文件上传到 Git 等 CVS 系统上。你可以在`.gitignore`末尾增加一行`.update`来忽略这个文件。
+
 登录之后可以创建应用。注意 iOS 平台、安卓平台、鸿蒙平台需要分别创建：
+
 ```bash
 $ pushy createApp --platform ios
 App Name: <输入应用名字>
@@ -617,10 +667,13 @@ App Name: <输入应用名字>
 $ pushy createApp --platform harmony
 App Name: <输入应用名字>
 ```
+
 :::info
 应用的名字可以相同，这没有关系。
 :::
+
 如果你已经在网页端或者其它地方创建过应用，也可以直接选择应用：
+
 ```bash
 $ pushy selectApp --platform ios
 1) 鱼多多(ios)
@@ -629,7 +682,9 @@ $ pushy selectApp --platform ios
 Total 2 ios apps
 Enter appId: <输入应用前面的编号>
 ```
+
 选择或者创建过应用后，你将可以在文件夹下看到`update.json`文件，其内容类似如下形式：
+
 ```bash
 {
     "ios": {
@@ -646,5 +701,7 @@ Enter appId: <输入应用前面的编号>
     }
 }
 ```
+
 你可以安全的把`update.json`上传到 Git 等 CVS 系统上，与你的团队共享这个文件，它不包含任何敏感信息。当然，他们在使用任何功能之前，都必须首先输入`pushy login`进行登录。
+
 至此应用的创建/选择就已经成功了。下一步，你需要给代码添加相应的功能，请参阅[代码集成](https://pushy.reactnative.cn/docs/integration.md)。

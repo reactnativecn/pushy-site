@@ -562,8 +562,9 @@ const ok = await pushyClient.resetToPackagedBundle();
 注意如果你使用自定义的[更新策略（updateStrategy）](https://pushy.reactnative.cn/docs/integration.md#updatestrategy%E6%9B%B4%E6%96%B0%E5%BA%94%E7%94%A8%E7%AD%96%E7%95%A5)，请务必从 `useUpdate()` 中获取 `updateInfo` ，而不要依赖 checkUpdate 方法的返回值，否则扫码不会有后续动作。
 
 ![testqrcode](/static/image/testqrcode.24c22c1ebe.png)
-注意使用此方法，上述界面中的"使用 Deep Link"选项 **请不要
-** 勾选。
+
+注意使用此方法，上述界面中的"使用 Deep Link"选项 **请不要** 勾选。
+
 代码示例：
 
 ```js

@@ -6,7 +6,7 @@ url: https://pushy.reactnative.cn/index.md
 
 
 
-[官方 Skill 已上线 · AI 一句话完成接入→](/docs/skills)HarmonyOS 已支持
+[支持 AI 自动接入 · 复制提示词即可开始→](/docs/skills)HarmonyOS 已支持
 
 # React Native 热更新服务发布，
 就该这么快。
@@ -221,7 +221,7 @@ Scenarios & Migration
 
 ### 从 CodePush 迁移到 Pushy
 
-App Center 停服后的完整替代路径：概念映射、CLI 命令替换与 AI Skill 自动改造。
+App Center 停服后的完整替代路径：概念映射、CLI 命令替换与 AI 辅助改造。
 
 阅读指南→](/docs/migrate-from-codepush)[Expo 生态
 
@@ -325,12 +325,12 @@ url: https://pushy.reactnative.cn/codepush-alternative.md
 
 ## CodePush 退役现状核查
 
-| 项目                                                                                        | 当前状态                                                     |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Visual Studio App Center（含托管版 CodePush）                                                   | **2025 年 3 月 31 日已正式关停**，API 与控制台均不可用                    |
-| [`microsoft/react-native-code-push`](https://github.com/microsoft/react-native-code-push) | 2025 年 5 月归档只读（Archived），npm 最后一版停留在 `9.0.1`             |
-| [`microsoft/code-push-server`](https://github.com/microsoft/code-push-server)             | 以 MIT 协议放出后随即归档只读，微软官方不提供任何维护、Issue 处理或安全补丁              |
-| React Native 新架构（0.82+）兼容性                                                                | `react-native-code-push` **不支持**；升级 RN 0.82+ 必须更换客户端 SDK |
+| 项目 | 当前状态 |
+| - | - |
+| Visual Studio App Center（含托管版 CodePush） | **2025 年 3 月 31 日已正式关停**，API 与控制台均不可用 |
+| [`microsoft/react-native-code-push`](https://github.com/microsoft/react-native-code-push) | 2025 年 5 月归档只读（Archived），npm 最后一版停留在 `9.0.1` |
+| [`microsoft/code-push-server`](https://github.com/microsoft/code-push-server) | 以 MIT 协议放出后随即归档只读，微软官方不提供任何维护、Issue 处理或安全补丁 |
+| React Native 新架构（0.82+）兼容性 | `react-native-code-push` **不支持**；升级 RN 0.82+ 必须更换客户端 SDK |
 
 ## 停服后的四条替代路线
 
@@ -365,25 +365,25 @@ Pushy（[`react-native-update`](https://github.com/reactnativecn/react-native-up
 
 ## 核心能力与成本全景对比
 
-| 对比维度             | Pushy（`react-native-update`）                 | 自建 `code-push-server`      | Expo EAS Update            | Revopush                     |
-| ---------------- | -------------------------------------------- | -------------------------- | -------------------------- | ---------------------------- |
-| **维护状态**         | **活跃维护（2016 至今）**                            | 已归档，停止维护                   | 活跃维护                       | 活跃维护                         |
-| **RN 0.82+ 新架构** | **支持（含旧架构兼容）**                               | 不支持                        | 支持                         | 支持（需 RN 0.76+）               |
-| **计费可预期性**       | **固定套餐，¥0 流量与超额费**                           | 云主机 + 数据库 + CDN 流量自付       | 按 MAU + 带宽超额计费             | 按 MAU + 带宽超额计费               |
-| **付费起步档**        | **¥960/年**（折合 ¥80/月，1 万次日查）                  | 自购云资源 + 运维人力               | $19/月（限 3,000 MAU）         | $25/月（限 50,000 MAU / 100 GB） |
-| **百万级规模档**       | **¥7,200/年**（折合 ¥600/月，100 万次日查）             | 随下载带宽线性上涨                  | $199/月基础费（仅含 5 万 MAU，超出另计） | $500/月（100 万 MAU / 5 TB）     |
-| **Hermes 增量体积**  | **3.4–98 KB（HBC 结构感知差量）**                    | 较大（无字节码结构优化）               | SDK 55+ 支持普通 bsdiff        | RN 0.76+ 字节级 diff            |
-| **中国大陆 CDN**     | **阿里云高速 CDN（内置全包）**                          | 需自行备案配置国内 CDN              | 海外节点，国内较慢                  | 海外节点                         |
-| **崩溃回滚与救砖**      | **启动崩溃自动回滚 + 原生冷启动救砖**                       | 依赖 `notifyAppReady` 回滚，无救砖 | 首屏渲染前异常回退                  | 沿用 `notifyAppReady` 模型       |
-| **JS 报错源码还原**    | **免费内置 Sourcemap 还原**                        | 无                          | 需另购 Sentry 等服务             | 需对接 Sentry                   |
-| **鸿蒙 HarmonyOS** | **第一方支持**                                    | 不支持                        | 不支持                        | 不支持                          |
-| **私有化 / 海外合规**   | 支持大客户定制；海外独立主体可选 [Cresc](https://cresc.dev/) | 自行维护                       | 绑定 EAS 云服务                 | 企业定制                         |
+| 对比维度 | Pushy（`react-native-update`） | 自建 `code-push-server` | Expo EAS Update | Revopush |
+| - | - | - | - | - |
+| **维护状态** | **活跃维护（2016 至今）** | 已归档，停止维护 | 活跃维护 | 活跃维护 |
+| **RN 0.82+ 新架构** | **支持（含旧架构兼容）** | 不支持 | 支持 | 支持（需 RN 0.76+） |
+| **计费可预期性** | **固定套餐，¥0 流量与超额费** | 云主机 + 数据库 + CDN 流量自付 | 按 MAU + 带宽超额计费 | 按 MAU + 带宽超额计费 |
+| **付费起步档** | **¥960/年**（折合 ¥80/月，1 万次日查） | 自购云资源 + 运维人力 | $19/月（限 3,000 MAU） | $25/月（限 50,000 MAU / 100 GB） |
+| **百万级规模档** | **¥7,200/年**（折合 ¥600/月，100 万次日查） | 随下载带宽线性上涨 | $199/月基础费（仅含 5 万 MAU，超出另计） | $500/月（100 万 MAU / 5 TB） |
+| **Hermes 增量体积** | **3.4–98 KB（HBC 结构感知差量）** | 较大（无字节码结构优化） | SDK 55+ 支持普通 bsdiff | RN 0.76+ 字节级 diff |
+| **中国大陆 CDN** | **阿里云高速 CDN（内置全包）** | 需自行备案配置国内 CDN | 海外节点，国内较慢 | 海外节点 |
+| **崩溃回滚与救砖** | **启动崩溃自动回滚 + 原生冷启动救砖** | 依赖 `notifyAppReady` 回滚，无救砖 | 首屏渲染前异常回退 | 沿用 `notifyAppReady` 模型 |
+| **JS 报错源码还原** | **免费内置 Sourcemap 还原** | 无 | 需另购 Sentry 等服务 | 需对接 Sentry |
+| **鸿蒙 HarmonyOS** | **第一方支持** | 不支持 | 不支持 | 不支持 |
+| **私有化 / 海外合规** | 支持大客户定制；海外独立主体可选 [Cresc](https://cresc.dev/) | 自行维护 | 绑定 EAS 云服务 | 企业定制 |
 
 ## 从 CodePush 迁移到 Pushy 需要几步？
 
 业务组件代码无需重写，迁移只需在一个新的原生版本周期内完成以下四步：
 
-1. **移除 `react-native-code-push` 并接入 `react-native-update`**：将 iOS `CodePush.bundleURL()` 替换为 `RCTPushy.bundleURL()`，Android `CodePush.getJSBundleFile()` 替换为 `UpdateContext.getBundleUrl()`，根组件改用 `<UpdateProvider>` 包裹（可使用 [`react-native-update` AI Skill](https://pushy.reactnative.cn/docs/skills.md) 自动完成改造）。
+1. **移除 `react-native-code-push` 并接入 `react-native-update`**：将 iOS `CodePush.bundleURL()` 替换为 `RCTPushy.bundleURL()`，Android `CodePush.getJSBundleFile()` 替换为 `UpdateContext.getBundleUrl()`，根组件改用 `<UpdateProvider>` 包裹（可[让 AI 编程工具自动完成改造](https://pushy.reactnative.cn/docs/skills.md)）。
 2. **创建应用并上传上架原生包**：执行 `pushy createApp` 生成 `update.json`，打出 Release 包后运行 `pushy uploadIpa` / `pushy uploadApk` / `pushy uploadAab` 登记原生基准版本。
 3. **改造 CI 发布脚本**：用 `pushy bundle` 配合 [API Key](https://pushy.reactnative.cn/docs/api-token.md) 替换原先的 `appcenter codepush release-react`。
 4. **扫码验证并按比例灰度放量**：用后台二维码真机验证无误后，从 10% 灰度逐步推至全量。
@@ -415,7 +415,6 @@ Pushy 客户端、CLI 与管理前端均已在 GitHub 开源。如需在内网�
 - [Expo（EAS Update）价格与 Pushy 成本对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md)
 - [hot-updater vs Pushy](https://pushy.reactnative.cn/hot-updater-vs-pushy.md) · [Revopush vs Pushy](https://pushy.reactnative.cn/revopush-vs-pushy.md) · [Stallion vs Pushy](https://pushy.reactnative.cn/stallion-vs-pushy.md)
 - [Pushy 价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 
@@ -481,12 +480,12 @@ Expo 官方云服务付费套餐起步价为 **$19/月（Starter）**&#x548C; **
 
 ## Expo（EAS Update）官方套餐一览
 
-| 套餐             | 基础月费         | 包含热更新 MAU             | 包含边缘带宽  | 包含 EAS Build 构建抵扣金              |
-| -------------- | ------------ | --------------------- | ------- | ------------------------------- |
-| **Free**       | $0           | 1,000（不可超额使用）         | 100 GiB | 无（含 Android / iOS 各 15 次低优先级构建） |
-| **Starter**    | $19 + 超额使用费  | 3,000                 | 100 GiB | $45                             |
-| **Production** | $199 + 超额使用费 | 50,000                | 1 TiB   | $225                            |
-| **Enterprise** | 商务定制         | 从第 1 个 MAU 起按协议优惠单价计费 | 40 TiB  | $1,000                          |
+| 套餐 | 基础月费 | 包含热更新 MAU | 包含边缘带宽 | 包含 EAS Build 构建抵扣金 |
+| - | - | - | - | - |
+| **Free** | $0 | 1,000（不可超额使用） | 100 GiB | 无（含 Android / iOS 各 15 次低优先级构建） |
+| **Starter** | $19 + 超额使用费 | 3,000 | 100 GiB | $45 |
+| **Production** | $199 + 超额使用费 | 50,000 | 1 TiB | $225 |
+| **Enterprise** | 商务定制 | 从第 1 个 MAU 起按协议优惠单价计费 | 40 TiB | $1,000 |
 
 需要客观说明的是：Expo SDK 本身免费开源，上述费用针对 Expo 云平台（同时涵盖云端打包 EAS Build、商店提交 EAS Submit 与工作流），套餐内赠送的构建抵扣金可抵扣云端编译费用。而 Pushy 专注于热更新分发与监控，若你重度依赖 EAS Build 云端编译，对比总成本时可将构建抵扣金一并纳入考量（注：**保留 EAS Build 打包的同时，完全可以单独把热更新切换到 Pushy**，两者互不冲突）。
 
@@ -494,25 +493,25 @@ Expo 官方云服务付费套餐起步价为 **$19/月（Starter）**&#x548C; **
 
 当当月下载过至少一次热更新的独立设备数（Update MAU）或 CDN 流量超出套餐内含额度后，Starter 与 Production 套餐按以下阶梯单价自动累加账单：
 
-| 计费项                             | Starter / Production 超额单价 |
-| ------------------------------- | ------------------------- |
-| 热更新 MAU（200,000 以内超出部分）         | **$0.005 / 设备 / 月**       |
-| 热更新 MAU（200,001 – 500,000 部分）   | **$0.00375 / 设备 / 月**     |
-| 热更新 MAU（500,001 – 1,000,000 部分） | **$0.0034 / 设备 / 月**      |
-| 全球边缘带宽（超出免费额度部分）                | **$0.10 / GiB**           |
-| 热更新存储空间（超出额度部分）                 | **$0.05 / GiB**           |
+| 计费项 | Starter / Production 超额单价 |
+| - | - |
+| 热更新 MAU（200,000 以内超出部分） | **$0.005 / 设备 / 月** |
+| 热更新 MAU（200,001 – 500,000 部分） | **$0.00375 / 设备 / 月** |
+| 热更新 MAU（500,001 – 1,000,000 部分） | **$0.0034 / 设备 / 月** |
+| 全球边缘带宽（超出免费额度部分） | **$0.10 / GiB** |
+| 热更新存储空间（超出额度部分） | **$0.05 / GiB** |
 
 每多支付 1 个超额 MAU，Expo 会同步附赠 40 MiB 的带宽额度。同一自然月内，一台设备无论下载 1 次还是 10 次热更新都只记作 1 个 MAU；当月未下载任何热更新的设备不计入 MAU。
 
 ## Pushy 套餐一览
 
-| 套餐               | 年付价格（折合月均）                                       | 按月购买价  | 每日更新检查总配额       | 单热更包上限 | CDN 流量与超额费                        |
-| ---------------- | ------------------------------------------------ | ------ | --------------- | ------ | --------------------------------- |
-| **免费版**          | ¥0                                               | ¥0     | 1,000 次/天       | 3 MB   | **全包，¥0 超额费**                     |
-| **标准版**          | **¥960/年**（¥80/月）                                | ¥120/月 | 10,000 次/天      | 15 MB  | **全包，¥0 超额费**（年付另赠 $30 AI Token）  |
-| **高级版**          | **¥2,400/年**（¥200/月）                             | ¥300/月 | 100,000 次/天     | 50 MB  | **全包，¥0 超额费**（年付另赠 $100 AI Token） |
-| **专业版**          | **¥7,200/年**（¥600/月）                             | ¥900/月 | 1,000,000 次/天   | 200 MB | **全包，¥0 超额费**（年付另赠 $360 AI Token） |
-| **加购 / 大客户 VIP** | 高级版起可按 ¥100/月/10万次日查加购；VIP1（1,000 万次/天）¥30,000/年 | —      | 100 万 – 1 亿次+/天 | 200 MB | **全包，¥0 超额费**                     |
+| 套餐 | 年付价格（折合月均） | 按月购买价 | 每日更新检查总配额 | 单热更包上限 | CDN 流量与超额费 |
+| - | - | - | - | - | - |
+| **免费版** | ¥0 | ¥0 | 1,000 次/天 | 3 MB | **全包，¥0 超额费** |
+| **标准版** | **¥960/年**（¥80/月） | ¥120/月 | 10,000 次/天 | 15 MB | **全包，¥0 超额费**（年付另赠 $30 AI Token） |
+| **高级版** | **¥2,400/年**（¥200/月） | ¥300/月 | 100,000 次/天 | 50 MB | **全包，¥0 超额费**（年付另赠 $100 AI Token） |
+| **专业版** | **¥7,200/年**（¥600/月） | ¥900/月 | 1,000,000 次/天 | 200 MB | **全包，¥0 超额费**（年付另赠 $360 AI Token） |
+| **加购 / 大客户 VIP** | 高级版起可按 ¥100/月/10万次日查加购；VIP1（1,000 万次/天）¥30,000/年 | — | 100 万 – 1 亿次+/天 | 200 MB | **全包，¥0 超额费** |
 
 完整应用数与原生包配额详见 [Pushy 价格页](https://pushy.reactnative.cn/pricing.md)。
 
@@ -522,11 +521,11 @@ Expo 官方云服务付费套餐起步价为 **$19/月（Starter）**&#x548C; **
 
 以下测算假设当月活跃用户至少收到一次热更新、Expo 带宽未超套餐赠送上限，Pushy 按年付折算月均成本：
 
-| 月活跃更新用户规模      | Expo（EAS Update）月费                                                                | Pushy 匹配档位与月均成本                                                             | 成本差异             |
-| -------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------- |
-| **10,000 月活**  | Starter：$19 + 7,000 × $0.005 = **$54/月**（约 ¥389）                                  | **高级版 ¥200/月**（10 万次日查，相当于每用户每天可打开 10 次；若配置仅冷启动检查且日查 ≤ 1 万次，**标准版仅 ¥80/月**） | **节省 49% – 79%** |
-| **100,000 月活** | Production：$199 + 50,000 × $0.005 = **$449/月**（约 ¥3,233）                          | **专业版 ¥600/月**（100 万次日查，支持 10 万用户日均 10 次检查）                                 | **节省约 81%**      |
-| **500,000 月活** | Production：$199 + 150,000 × $0.005 + 300,000 × $0.00375 = **$2,074/月**（约 ¥14,933） | **VIP1 ¥2,500/月**（¥30,000/年，1,000 万次日查，支持 50 万用户日均 20 次检查）                  | **节省约 83%**      |
+| 月活跃更新用户规模 | Expo（EAS Update）月费 | Pushy 匹配档位与月均成本 | 成本差异 |
+| - | - | - | - |
+| **10,000 月活** | Starter：$19 + 7,000 × $0.005 = **$54/月**（约 ¥389） | **高级版 ¥200/月**（10 万次日查，相当于每用户每天可打开 10 次；若配置仅冷启动检查且日查 ≤ 1 万次，**标准版仅 ¥80/月**） | **节省 49% – 79%** |
+| **100,000 月活** | Production：$199 + 50,000 × $0.005 = **$449/月**（约 ¥3,233） | **专业版 ¥600/月**（100 万次日查，支持 10 万用户日均 10 次检查） | **节省约 81%** |
+| **500,000 月活** | Production：$199 + 150,000 × $0.005 + 300,000 × $0.00375 = **$2,074/月**（约 ¥14,933） | **VIP1 ¥2,500/月**（¥30,000/年，1,000 万次日查，支持 50 万用户日均 20 次检查） | **节省约 83%** |
 
 如果发版频繁或包体较大，Expo 账单还会叠加带宽超额费。以 Expo 官方计费文档自己给出的 Starter 套餐算例为例：**10,000 名用户在一个月内接收 20 次各 5 MiB 的全量更新**：
 
@@ -576,7 +575,6 @@ Expo 框架与客户端 SDK 完全免费开源。收费的是 Expo 官方托管�
 - [自建 Expo Updates 服务器 vs Pushy](https://pushy.reactnative.cn/expo-updates-self-hosted-vs-pushy.md)
 - [CodePush 停服替代方案对比](https://pushy.reactnative.cn/codepush-alternative.md)
 - [Pushy 价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 
@@ -660,18 +658,18 @@ Expo 官方仓库中的 [`custom-expo-updates-server`](https://github.com/expo/c
 
 ## 逐项能力对比
 
-| 对比维度           | 自建 Expo Updates 服务器                              | Pushy（`react-native-update`）                                                                         |
-| -------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| **客户端库**       | `expo-updates`（MIT）                              | `react-native-update`（MIT），Expo SDK 50+ 通过 `prebuild` 自动配置 Bundle URL                                |
-| **服务端建设与值班**   | 团队自行研发、部署、升级与 7×24 故障值守                          | 开箱即用全托管（或采购官方支持的私有化部署版本）                                                                             |
-| **发布命令**       | 围绕 `npx expo export` 自研上传与发布流水线                  | 一条 `pushy bundle` 命令，支持本地或任意 [CI/CD 流水线](https://pushy.reactnative.cn/docs/api-token.md)             |
-| **增量补丁体积**     | 公开协议未定义补丁下发，默认下发数 MB 完整 Bundle                   | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**（[基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)），首更即增量 |
-| **国内 CDN 网络**  | 自行采购云存储与国内 CDN、处理备案与缓存刷新                         | **国内阿里云 CDN + 海外 Cloudflare 智能分流**，流量全包                                                              |
-| **异常回滚与救砖**    | 需自行实现 `rollBackToEmbedded` 下发逻辑；仅首屏渲染前致命错误可客户端回退 | 启动崩溃自动回滚 + 后台一键改绑 + **原生冷启动强制启动（救砖）**                                                                |
-| **按比例灰度发布**    | 需自行开发设备分桶与状态管理                                   | 内置百分比稳定灰度，可与全量版本并存                                                                                   |
-| **可视化后台与报错监控** | 需自行开发                                            | 内置[版本漏斗分析](https://pushy.reactnative.cn/docs/analytics.md)与**免费 Sourcemap JS 报错还原**                  |
-| **支持平台**       | iOS、Android                                      | **iOS、Android、鸿蒙 HarmonyOS NEXT**                                                                    |
-| **综合成本**       | 云服务器 + 数据库 + CDN 流量费 + 前后端研发维护人力                 | 免费版起步；付费版 **¥960/年**起（专业版 ¥7,200/年含百万日查），¥0 流量超额费                                                    |
+| 对比维度 | 自建 Expo Updates 服务器 | Pushy（`react-native-update`） |
+| - | - | - |
+| **客户端库** | `expo-updates`（MIT） | `react-native-update`（MIT），Expo SDK 50+ 通过 `prebuild` 自动配置 Bundle URL |
+| **服务端建设与值班** | 团队自行研发、部署、升级与 7×24 故障值守 | 开箱即用全托管（或采购官方支持的私有化部署版本） |
+| **发布命令** | 围绕 `npx expo export` 自研上传与发布流水线 | 一条 `pushy bundle` 命令，支持本地或任意 [CI/CD 流水线](https://pushy.reactnative.cn/docs/api-token.md) |
+| **增量补丁体积** | 公开协议未定义补丁下发，默认下发数 MB 完整 Bundle | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**（[基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)），首更即增量 |
+| **国内 CDN 网络** | 自行采购云存储与国内 CDN、处理备案与缓存刷新 | **国内阿里云 CDN + 海外 Cloudflare 智能分流**，流量全包 |
+| **异常回滚与救砖** | 需自行实现 `rollBackToEmbedded` 下发逻辑；仅首屏渲染前致命错误可客户端回退 | 启动崩溃自动回滚 + 后台一键改绑 + **原生冷启动强制启动（救砖）** |
+| **按比例灰度发布** | 需自行开发设备分桶与状态管理 | 内置百分比稳定灰度，可与全量版本并存 |
+| **可视化后台与报错监控** | 需自行开发 | 内置[版本漏斗分析](https://pushy.reactnative.cn/docs/analytics.md)与**免费 Sourcemap JS 报错还原** |
+| **支持平台** | iOS、Android | **iOS、Android、鸿蒙 HarmonyOS NEXT** |
+| **综合成本** | 云服务器 + 数据库 + CDN 流量费 + 前后端研发维护人力 | 免费版起步；付费版 **¥960/年**起（专业版 ¥7,200/年含百万日查），¥0 流量超额费 |
 
 ## 把现有 Expo 项目切到 Pushy 只需四步
 
@@ -708,7 +706,6 @@ Expo 官方仓库中的 [`custom-expo-updates-server`](https://github.com/expo/c
 - [Expo（EAS Update）热更新价格详解与 Pushy 成本对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md)
 - [hot-updater vs Pushy](https://pushy.reactnative.cn/hot-updater-vs-pushy.md)
 - [Pushy 价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 
@@ -779,20 +776,20 @@ url: https://pushy.reactnative.cn/hot-updater-vs-pushy.md
 
 ## 核心能力逐项对比
 
-| 对比维度            | hot-updater                                                               | Pushy（`react-native-update`）                                                                                                                                     |
-| --------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **部署模式**        | **纯自托管**：通过 CLI 在你自己的 Cloudflare、Supabase、Firebase、AWS 等云账号中开通存储、数据库与边缘函数 | **全托管开箱即用**（含国内外高速 CDN）；亦提供按需报价的商业私有化部署版本                                                                                                                        |
-| **开源协议**        | MIT（服务端与控制台在对第三方提供托管服务时附加署名条款）                                            | 客户端 SDK（MIT）、CLI（BSD-3-Clause）与管理后台前端开源                                                                                                                          |
-| **软件与云费用**      | 软件免费；你自行向云厂商支付对象存储、数据库、函数计算与 CDN 出网流量费                                    | 提供免费版；付费版 **¥960/年**起（专业版 ¥7,200/年含 100 万次日查），**CDN 流量全包无超额账单**                                                                                                  |
-| **Hermes 增量算法** | 对变更的 Hermes bundle 默认使用普通 bsdiff（其余变更文件全量下载）                              | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**，普通 bsdiff 则需 93.7 KB（[公开基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)）                                            |
-| **中国大陆网络体验**    | 取决于所选云厂商；默认的 Cloudflare / Supabase / Firebase 在国内直连普遍存在延迟高或连通率波动问题        | **国内阿里云高速 CDN + 海外 Cloudflare 智能分流**，无需自行折腾域名备案与跨境加速                                                                                                             |
-| **崩溃自动回滚与救砖**   | 支持首屏渲染前崩溃自动回滚                                                             | 启动崩溃自动回滚 + **原生冷启动独立检测与强制启动（救砖）**                                                                                                                                |
-| **灰度发布**        | 支持（百分比、分群、Channel）                                                        | 支持（按设备 UUID 稳定百分比灰度，可与全量版本并存）                                                                                                                                    |
-| **支持平台**        | iOS、Android                                                               | **iOS、Android、鸿蒙 HarmonyOS NEXT**                                                                                                                                |
-| **Expo 兼容**     | 支持（通过 prebuild，不支持 Expo Go）                                               | 支持（Expo SDK 50+ prebuild 自动配置双端 Bundle URL）                                                                                                                      |
-| **CodePush 迁移** | 自有 API，需重写接入层                                                             | 自有 API，提供完整的 [CodePush API 与命令逐一对照指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md) 及 [AI 自动迁移 Skill](https://pushy.reactnative.cn/docs/skills.md) |
-| **JS 报错源码还原**   | 未内置                                                                       | **免费内置**，自动使用归档 Sourcemap 还原压缩堆栈                                                                                                                                 |
-| **线上故障谁来值班**    | 你自己的研发/运维团队                                                               | Pushy 团队（付费版另配专人技术支持）                                                                                                                                            |
+| 对比维度 | hot-updater | Pushy（`react-native-update`） |
+| - | - | - |
+| **部署模式** | **纯自托管**：通过 CLI 在你自己的 Cloudflare、Supabase、Firebase、AWS 等云账号中开通存储、数据库与边缘函数 | **全托管开箱即用**（含国内外高速 CDN）；亦提供按需报价的商业私有化部署版本 |
+| **开源协议** | MIT（服务端与控制台在对第三方提供托管服务时附加署名条款） | 客户端 SDK（MIT）、CLI（BSD-3-Clause）与管理后台前端开源 |
+| **软件与云费用** | 软件免费；你自行向云厂商支付对象存储、数据库、函数计算与 CDN 出网流量费 | 提供免费版；付费版 **¥960/年**起（专业版 ¥7,200/年含 100 万次日查），**CDN 流量全包无超额账单** |
+| **Hermes 增量算法** | 对变更的 Hermes bundle 默认使用普通 bsdiff（其余变更文件全量下载） | **Hermes 字节码结构感知差量**：改一行代码仅 **3.4 KB**，普通 bsdiff 则需 93.7 KB（[公开基准实测](https://github.com/sunnylqm/hbc-diff-benchmark)） |
+| **中国大陆网络体验** | 取决于所选云厂商；默认的 Cloudflare / Supabase / Firebase 在国内直连普遍存在延迟高或连通率波动问题 | **国内阿里云高速 CDN + 海外 Cloudflare 智能分流**，无需自行折腾域名备案与跨境加速 |
+| **崩溃自动回滚与救砖** | 支持首屏渲染前崩溃自动回滚 | 启动崩溃自动回滚 + **原生冷启动独立检测与强制启动（救砖）** |
+| **灰度发布** | 支持（百分比、分群、Channel） | 支持（按设备 UUID 稳定百分比灰度，可与全量版本并存） |
+| **支持平台** | iOS、Android | **iOS、Android、鸿蒙 HarmonyOS NEXT** |
+| **Expo 兼容** | 支持（通过 prebuild，不支持 Expo Go） | 支持（Expo SDK 50+ prebuild 自动配置双端 Bundle URL） |
+| **CodePush 迁移** | 自有 API，需重写接入层 | 自有 API，提供完整的 [CodePush API 与命令逐一对照指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md) 及 [AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md) |
+| **JS 报错源码还原** | 未内置 | **免费内置**，自动使用归档 Sourcemap 还原压缩堆栈 |
+| **线上故障谁来值班** | 你自己的研发/运维团队 | Pushy 团队（付费版另配专人技术支持） |
 
 ## “免费开源自建”背后的真实成本账
 
@@ -844,7 +841,6 @@ Pushy 的客户端 SDK `react-native-update`（MIT）、命令行工具 `react-n
 - [自建 Expo Updates 服务器 vs Pushy](https://pushy.reactnative.cn/expo-updates-self-hosted-vs-pushy.md)
 - [Revopush vs Pushy](https://pushy.reactnative.cn/revopush-vs-pushy.md) · [Stallion vs Pushy](https://pushy.reactnative.cn/stallion-vs-pushy.md)
 - [Pushy 产品简介与实测数据](https://pushy.reactnative.cn/docs/intro.md) · [价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 
@@ -912,12 +908,12 @@ Pushy（npm 包名 [`react-native-update`](https://www.npmjs.com/package/react-n
 
 在规划发布流程前，必须明确热更新的技术边界——所有判断只看一条标准：**这次改动是否需要重新编译原生工程**。
 
-| 可直接通过热更新下发                                 | 必须重新编译并上架原生包                                                         |
-| ------------------------------------------ | -------------------------------------------------------------------- |
-| JavaScript / TypeScript 业务逻辑、页面与样式变更       | `ios/`、`android/`、`harmony/` 目录下的任何原生代码与工程配置修改                       |
-| 新增、升级或移除**纯 JS** 第三方依赖包                    | 新增、移除或升级**包含原生代码**的第三方库（如相机、蓝牙、地图 SDK）                               |
+| 可直接通过热更新下发 | 必须重新编译并上架原生包 |
+| - | - |
+| JavaScript / TypeScript 业务逻辑、页面与样式变更 | `ios/`、`android/`、`harmony/` 目录下的任何原生代码与工程配置修改 |
+| 新增、升级或移除**纯 JS** 第三方依赖包 | 新增、移除或升级**包含原生代码**的第三方库（如相机、蓝牙、地图 SDK） |
 | 通过 JS `import` 或 `require()` 引用的图片、字体等静态资源 | 修改应用权限声明（`Info.plist`、`AndroidManifest.xml`、`module.json5`）、应用图标或启动屏 |
-| 开关控制、活动页改版、线上异常紧急修复                        | 升级 React Native 核心版本、Expo SDK 版本或切换 Hermes 字节码版本                     |
+| 开关控制、活动页改版、线上异常紧急修复 | 升级 React Native 核心版本、Expo SDK 版本或切换 Hermes 字节码版本 |
 
 :::info 静态资源协议说明
 热更新后的图片等资源在本地会通过 `file://` 协议加载，React Native 官方 `<Image>` 组件原生支持；若使用自定义原生组件读取资源，请确认其兼容 `file://` 路径。
@@ -942,11 +938,11 @@ Pushy（npm 包名 [`react-native-update`](https://www.npmjs.com/package/react-n
 
 Pushy 在构建期与差分期同时解决了这两个问题：**以同应用历史字节码为基准固定字符串 ID**，并在差分前执行**可逆的 HBC 结构感知变换**。在基于 React Native 0.86（Hermes HBC v98，内置字节码约 3.5 MB）的[公开基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)中，实测包体积对比如下：
 
-| 真实迭代场景          | 全量更新（gzip） | 传统二进制增量（bsdiff） | Pushy 增量（Hermes 专项优化）         |
-| --------------- | ---------- | --------------- | ----------------------------- |
-| 修改一行文案          | 1.5 MB     | 93.7 KB         | **3.4 KB**（比 bsdiff 小 28 倍）   |
-| 新增小型功能（约 60 行）  | 1.5 MB     | 411.6 KB        | **50.2 KB**（比 bsdiff 小 8.2 倍） |
-| 新增中等功能（约 300 行） | 1.6 MB     | 551.6 KB        | **97.8 KB**（比 bsdiff 小 5.6 倍） |
+| 真实迭代场景 | 全量更新（gzip） | 传统二进制增量（bsdiff） | Pushy 增量（Hermes 专项优化） |
+| - | - | - | - |
+| 修改一行文案 | 1.5 MB | 93.7 KB | **3.4 KB**（比 bsdiff 小 28 倍） |
+| 新增小型功能（约 60 行） | 1.5 MB | 411.6 KB | **50.2 KB**（比 bsdiff 小 8.2 倍） |
+| 新增中等功能（约 300 行） | 1.6 MB | 551.6 KB | **97.8 KB**（比 bsdiff 小 5.6 倍） |
 
 更重要的是，由于 Pushy 登记了原生安装包本身，**新版本上架后的第一次紧急热修复同样只需下载几 KB 的补丁**，无需先让用户拉取一次完整 Bundle。
 
@@ -975,15 +971,15 @@ Pushy 在构建期与差分期同时解决了这两个问题：**以同应用历
 
 自微软 App Center CodePush 于 2025 年 3 月底正式停服后，当前主流替代路线对比如下：
 
-| 维度             | Pushy（`react-native-update`）        | Expo EAS Update                             | 自建 `code-push-server`      | `hot-updater`（开源自建）             |
-| -------------- | ----------------------------------- | ------------------------------------------- | -------------------------- | ------------------------------- |
-| **服务形态**       | 全托管（支持私有化部署定制）                      | Expo 官方全托管                                  | 自行运维 API / DB / 存储 / CDN   | 在自有云账号部署存储与边缘函数                 |
-| **维护与新架构**     | 持续活跃维护，全面支持 RN 0.82+ 新架构            | 活跃维护，支持新架构                                  | **官方已归档只读，不支持新架构**         | 社区活跃维护，支持新架构                    |
-| **增量包体积**      | **Hermes 结构感知差量（一行改 3.4 KB）**，首更即增量 | SDK 55+ 支持 bsdiff（首更需 SDK 58+ 配合 EAS Build） | 传统文件比对，Hermes 下体积较大        | Hermes 默认使用普通 bsdiff（约 93.7 KB） |
-| **国内网络体验**     | **国内阿里云 CDN + 海外 Cloudflare 智能分流**  | 海外边缘节点，国内直连较慢                               | 取决于自购 CDN 与备案情况            | 取决于自建云厂商（Cloudflare 国内波动大）      |
-| **计费模式**       | 免费版起步；付费版 ¥960/年起，**CDN 流量全包无超额账单** | 按月活更新用户（MAU）+ 边缘带宽超额计费（美元）                  | 云服务器、数据库、存储与 CDN 流量成本 + 人力 | 云基础设施与出网流量费 + 团队值班运维人力          |
-| **支持平台**       | **iOS、Android、鸿蒙 HarmonyOS NEXT**   | iOS、Android                                 | iOS、Android                | iOS、Android                     |
-| **内置 JS 报错还原** | **免费内置 Sourcemap 还原**               | 需另接 Sentry 等第三方服务                           | 无                          | 无                               |
+| 维度 | Pushy（`react-native-update`） | Expo EAS Update | 自建 `code-push-server` | `hot-updater`（开源自建） |
+| - | - | - | - | - |
+| **服务形态** | 全托管（支持私有化部署定制） | Expo 官方全托管 | 自行运维 API / DB / 存储 / CDN | 在自有云账号部署存储与边缘函数 |
+| **维护与新架构** | 持续活跃维护，全面支持 RN 0.82+ 新架构 | 活跃维护，支持新架构 | **官方已归档只读，不支持新架构** | 社区活跃维护，支持新架构 |
+| **增量包体积** | **Hermes 结构感知差量（一行改 3.4 KB）**，首更即增量 | SDK 55+ 支持 bsdiff（首更需 SDK 58+ 配合 EAS Build） | 传统文件比对，Hermes 下体积较大 | Hermes 默认使用普通 bsdiff（约 93.7 KB） |
+| **国内网络体验** | **国内阿里云 CDN + 海外 Cloudflare 智能分流** | 海外边缘节点，国内直连较慢 | 取决于自购 CDN 与备案情况 | 取决于自建云厂商（Cloudflare 国内波动大） |
+| **计费模式** | 免费版起步；付费版 ¥960/年起，**CDN 流量全包无超额账单** | 按月活更新用户（MAU）+ 边缘带宽超额计费（美元） | 云服务器、数据库、存储与 CDN 流量成本 + 人力 | 云基础设施与出网流量费 + 团队值班运维人力 |
+| **支持平台** | **iOS、Android、鸿蒙 HarmonyOS NEXT** | iOS、Android | iOS、Android | iOS、Android |
+| **内置 JS 报错还原** | **免费内置 Sourcemap 还原** | 需另接 Sentry 等第三方服务 | 无 | 无 |
 
 想针对特定方案做深入对比，可继续阅读：
 
@@ -1010,8 +1006,7 @@ Pushy 海外请求自动分流至 Cloudflare 全球节点，可直接满足大�
 
 ### 现在如何快速上手接入？
 
-最快的方式是先阅读 [安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)，让 Claude Code、Cursor 等 AI 编程工具自动完成依赖与原生入口改造；也可以直接按 [安装配置](https://pushy.reactnative.cn/docs/getting-started.md) → [代码集成](https://pushy.reactnative.cn/docs/integration.md) → [发布流程](https://pushy.reactnative.cn/docs/publish.md) 逐步接入，新注册账号自动赠送 7 天专业版试用。
-
+最快的方式是[复制 AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 Claude Code、Cursor 等 AI 编程工具完成依赖与原生入口改造；也可以直接按 [安装配置](https://pushy.reactnative.cn/docs/getting-started.md) → [代码集成](https://pushy.reactnative.cn/docs/integration.md) → [发布流程](https://pushy.reactnative.cn/docs/publish.md) 逐步接入，新注册账号自动赠送 7 天专业版试用。
 
 ### 联系我们
 
@@ -1082,20 +1077,20 @@ url: https://pushy.reactnative.cn/revopush-vs-pushy.md
 
 ## 逐项对比一览
 
-| 对比维度                  | Revopush                                                                                         | Pushy（`react-native-update`）                                                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **客户端 SDK**           | `react-native-code-push` 分支（MIT）                                                                 | `react-native-update`（MIT，2016 年持续维护至今）                                                                                                                       |
-| **CodePush API 关系**   | 保持原 API 不变                                                                                       | 现代化 Hook / Provider API，附[逐行对照迁移指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)与 [AI 自动迁移 Skill](https://pushy.reactnative.cn/docs/skills.md) |
-| **计费单位**              | 月活更新用户（MAU）+ 出网流量（美元）                                                                            | 每日更新检查总次数（人民币固定套餐，**CDN 流量全包**）                                                                                                                               |
-| **付费档位**              | $25/月（5 万 MAU / 100 GB）、$100/月（30 万 MAU / 1 TB）、$250/月（50 万 MAU / 2 TB）、$500/月（100 万 MAU / 5 TB） | **¥960/年**（折 ¥80/月，1 万日查）、**¥2,400/年**（折 ¥200/月，10 万日查）、**¥7,200/年**（折 ¥600/月，100 万日查）                                                                        |
-| **超额计费**              | 每超出 1,000 MAU 收 $1，每超出 1 GB 流量收 $0.03                                                            | **¥0 超额费**；当日超出检查限额后仅暂停返回新更新，次日零点自动恢复                                                                                                                         |
-| **增量更新能力**            | 字节级 bundle diff（Revopush 2.0，要求 RN 0.76+，需按商店包上传基准）                                              | **Hermes 字节码结构感知差量**：一行代码修复仅 **3.4 KB**（[公开基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)）                                                             |
-| **中国大陆网络与结算**         | 海外节点、美元信用卡结算                                                                                     | **国内阿里云 CDN + 海外 Cloudflare**；支持支付宝、对公转账与国内增值税发票                                                                                                              |
-| **React Native 版本支持** | 仅支持 **0.76 及以上**                                                                                 | 同时支持旧架构老版本（低至 0.60 乃至更早）与 **RN 0.82+ 新架构**                                                                                                                    |
-| **支持平台**              | iOS、Android                                                                                      | **iOS、Android、鸿蒙 HarmonyOS NEXT**                                                                                                                             |
-| **Expo 支持**           | SDK 52+（通过 config plugin + prebuild）                                                             | **SDK 50+**（通过 prebuild 自动配置双端 Bundle URL）                                                                                                                    |
-| **崩溃回滚与救砖**           | 沿用 CodePush 模型：未调用 `notifyAppReady()` 则回滚                                                        | 默认启动后自动标记成功，启动崩溃自动回滚 + **原生冷启动强制启动（救砖）**                                                                                                                      |
-| **JS 报错监控**           | 需对接外部 Sentry                                                                                     | **免费内置**，自动通过归档 Sourcemap 还原源码行                                                                                                                               |
+| 对比维度 | Revopush | Pushy（`react-native-update`） |
+| - | - | - |
+| **客户端 SDK** | `react-native-code-push` 分支（MIT） | `react-native-update`（MIT，2016 年持续维护至今） |
+| **CodePush API 关系** | 保持原 API 不变 | 现代化 Hook / Provider API，附[逐行对照迁移指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)与 [AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md) |
+| **计费单位** | 月活更新用户（MAU）+ 出网流量（美元） | 每日更新检查总次数（人民币固定套餐，**CDN 流量全包**） |
+| **付费档位** | $25/月（5 万 MAU / 100 GB）、$100/月（30 万 MAU / 1 TB）、$250/月（50 万 MAU / 2 TB）、$500/月（100 万 MAU / 5 TB） | **¥960/年**（折 ¥80/月，1 万日查）、**¥2,400/年**（折 ¥200/月，10 万日查）、**¥7,200/年**（折 ¥600/月，100 万日查） |
+| **超额计费** | 每超出 1,000 MAU 收 $1，每超出 1 GB 流量收 $0.03 | **¥0 超额费**；当日超出检查限额后仅暂停返回新更新，次日零点自动恢复 |
+| **增量更新能力** | 字节级 bundle diff（Revopush 2.0，要求 RN 0.76+，需按商店包上传基准） | **Hermes 字节码结构感知差量**：一行代码修复仅 **3.4 KB**（[公开基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)） |
+| **中国大陆网络与结算** | 海外节点、美元信用卡结算 | **国内阿里云 CDN + 海外 Cloudflare**；支持支付宝、对公转账与国内增值税发票 |
+| **React Native 版本支持** | 仅支持 **0.76 及以上** | 同时支持旧架构老版本（低至 0.60 乃至更早）与 **RN 0.82+ 新架构** |
+| **支持平台** | iOS、Android | **iOS、Android、鸿蒙 HarmonyOS NEXT** |
+| **Expo 支持** | SDK 52+（通过 config plugin + prebuild） | **SDK 50+**（通过 prebuild 自动配置双端 Bundle URL） |
+| **崩溃回滚与救砖** | 沿用 CodePush 模型：未调用 `notifyAppReady()` 则回滚 | 默认启动后自动标记成功，启动崩溃自动回滚 + **原生冷启动强制启动（救砖）** |
+| **JS 报错监控** | 需对接外部 Sentry | **免费内置**，自动通过归档 Sourcemap 还原源码行 |
 
 ## 同等业务规模下的费用对比
 
@@ -1115,7 +1110,7 @@ url: https://pushy.reactnative.cn/revopush-vs-pushy.md
 
 ### 从 CodePush 迁移到 Pushy 代码改动大吗？
 
-非常小。核心改动只有三处：替换原生侧一行 Bundle URL 入口、把根组件的 `codePush()` 高阶组件换成 `<UpdateProvider>`、将发布脚本中的 `release-react` 换成 `pushy bundle`。使用 [`react-native-update` AI Skill](https://pushy.reactnative.cn/docs/skills.md) 通常几分钟即可自动完成代码替换，人工只需对照[迁移指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)校对一遍。
+非常小。核心改动只有三处：替换原生侧一行 Bundle URL 入口、把根组件的 `codePush()` 高阶组件换成 `<UpdateProvider>`、将发布脚本中的 `release-react` 换成 `pushy bundle`。可以用 [AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)让 AI 编程工具完成代码替换，再对照[迁移指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)校对一遍。
 
 ### 老项目还在 React Native 0.72 / 0.74，能用哪一个？
 
@@ -1131,7 +1126,6 @@ Revopush 文档仅覆盖 iOS 与 Android。Pushy 原生支持 iOS、Android 以�
 - [从 CodePush 迁移到 Pushy 完整指南](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)
 - [Stallion vs Pushy](https://pushy.reactnative.cn/stallion-vs-pushy.md) · [hot-updater vs Pushy](https://pushy.reactnative.cn/hot-updater-vs-pushy.md)
 - [Pushy 价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 
@@ -1202,20 +1196,20 @@ url: https://pushy.reactnative.cn/stallion-vs-pushy.md
 
 ## 核心能力逐项对比
 
-| 对比维度          | Stallion                                                          | Pushy（`react-native-update`）                                                                                           |
-| ------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **客户端 SDK**   | `react-native-stallion`（MIT）                                      | `react-native-update`（MIT）                                                                                             |
-| **计费模型**      | 月活跃用户（MAU）+ 上传/下载带宽（美元）                                           | 每日更新检查总次数（人民币固定套餐，**CDN 流量全包**）                                                                                        |
-| **免费档额度**     | 10,000 MAU，每月 50 GB 下载流量（不可超额）                                    | 1,000 次日检查，最多 3 个应用，**CDN 流量不限**                                                                                       |
-| **付费档位**      | 单一 Pro 档：$64/月（年付折 $51/月），含 10 万 MAU 与 2 TB 流量；企业版与私有化定制报价        | 阶梯更细：**标准版 ¥960/年（¥80/月）**、**高级版 ¥2,400/年（¥200/月）**、**专业版 ¥7,200/年（¥600/月，100 万次日查）**；支持私有化部署定制                        |
-| **超额费用**      | Pro 档允许超额使用（公开页面未列明超额单价）                                          | **¥0 超额费**；超日查限额仅暂停返回新更新，次日零点恢复                                                                                        |
-| **差量补丁范围**    | 仅在 Stallion 热更版本之间按需生成差量：**商店安装包内置的初始 bundle 不做差量，且新基线首个请求下发完整包** | **针对每个已上传的原生安装包预计算 Hermes 结构感知差量**：商店发版后的第一次热修复同样只需 **3.4 KB**（[基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)） |
-| **国内网络与财务**   | 海外节点、美元结算                                                         | **国内阿里云 CDN + 海外 Cloudflare**；支持支付宝、对公转账与国内增值税发票                                                                       |
-| **架构与 RN 版本** | 仅支持 RN 0.76 及以上                                                   | 同时支持旧架构存量版本与 **RN 0.82+ 新架构**                                                                                          |
-| **支持平台**      | iOS、Android                                                       | **iOS、Android、鸿蒙 HarmonyOS NEXT**                                                                                      |
-| **Expo 兼容**   | SDK 52+（通过 plugin）                                                | **SDK 50+**（通过 prebuild 自动接管双端 Bundle URL）                                                                             |
-| **崩溃回滚与救砖**   | 支持启动防崩溃循环回滚                                                       | 启动崩溃自动回滚 + **原生冷启动强制启动（救砖）**                                                                                           |
-| **JS 报错监控**   | 未提供内置源码还原                                                         | **免费内置**，自动通过归档 Sourcemap 还原报错源码行                                                                                      |
+| 对比维度 | Stallion | Pushy（`react-native-update`） |
+| - | - | - |
+| **客户端 SDK** | `react-native-stallion`（MIT） | `react-native-update`（MIT） |
+| **计费模型** | 月活跃用户（MAU）+ 上传/下载带宽（美元） | 每日更新检查总次数（人民币固定套餐，**CDN 流量全包**） |
+| **免费档额度** | 10,000 MAU，每月 50 GB 下载流量（不可超额） | 1,000 次日检查，最多 3 个应用，**CDN 流量不限** |
+| **付费档位** | 单一 Pro 档：$64/月（年付折 $51/月），含 10 万 MAU 与 2 TB 流量；企业版与私有化定制报价 | 阶梯更细：**标准版 ¥960/年（¥80/月）**、**高级版 ¥2,400/年（¥200/月）**、**专业版 ¥7,200/年（¥600/月，100 万次日查）**；支持私有化部署定制 |
+| **超额费用** | Pro 档允许超额使用（公开页面未列明超额单价） | **¥0 超额费**；超日查限额仅暂停返回新更新，次日零点恢复 |
+| **差量补丁范围** | 仅在 Stallion 热更版本之间按需生成差量：**商店安装包内置的初始 bundle 不做差量，且新基线首个请求下发完整包** | **针对每个已上传的原生安装包预计算 Hermes 结构感知差量**：商店发版后的第一次热修复同样只需 **3.4 KB**（[基准测试](https://github.com/sunnylqm/hbc-diff-benchmark)） |
+| **国内网络与财务** | 海外节点、美元结算 | **国内阿里云 CDN + 海外 Cloudflare**；支持支付宝、对公转账与国内增值税发票 |
+| **架构与 RN 版本** | 仅支持 RN 0.76 及以上 | 同时支持旧架构存量版本与 **RN 0.82+ 新架构** |
+| **支持平台** | iOS、Android | **iOS、Android、鸿蒙 HarmonyOS NEXT** |
+| **Expo 兼容** | SDK 52+（通过 plugin） | **SDK 50+**（通过 prebuild 自动接管双端 Bundle URL） |
+| **崩溃回滚与救砖** | 支持启动防崩溃循环回滚 | 启动崩溃自动回滚 + **原生冷启动强制启动（救砖）** |
+| **JS 报错监控** | 未提供内置源码还原 | **免费内置**，自动通过归档 Sourcemap 还原报错源码行 |
 
 ## 最关键的技术细节：商店发版后的“第一次热修复”
 
@@ -1255,7 +1249,6 @@ Stallion 目前仅支持 iOS 和 Android。Pushy 第一方支持 iOS、Android �
 - [Revopush vs Pushy](https://pushy.reactnative.cn/revopush-vs-pushy.md) · [hot-updater vs Pushy](https://pushy.reactnative.cn/hot-updater-vs-pushy.md)
 - [Expo（EAS Update）价格与 Pushy 成本对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md)
 - [Pushy 价格方案](https://pushy.reactnative.cn/pricing.md)
-
 
 ### 联系我们
 
@@ -1318,18 +1311,17 @@ url: https://pushy.reactnative.cn/docs/intro.md
 Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造的热更新服务，由 React Native 中文网自 2016 年起研发并持续运营。它让 JS 代码和图片等资源的修改无需重新提交应用商店审核即可下发到用户手机：增量包通常只有几十 KB，国内走阿里云 CDN、海外走 Cloudflare 分发，新版本启动崩溃会自动回滚。Pushy 支持 iOS、Android 和鸿蒙（HarmonyOS），兼容 Expo、Hermes 与 React Native 新架构，客户端和命令行工具完全开源，提供免费版，可直接替代已于 2025 年 3 月 31 日停服的 Microsoft CodePush（App Center）。
 
 [![npm version](https://badge.fury.io/js/react-native-update.svg)](https://www.npmjs.com/package/react-native-update)
+
 :::info
 **现已全面支持鸿蒙系统以及 React Native 新架构！**
 :::
 
 我们致力于为全球 React Native 开发者提供最快速、最稳定、最经济的热更新体验。
 
-
-[reactnativecn/react-native-updatePushy 的核心代码在 GitHub 上完全开源。如果它帮到了你，欢迎点个 Star，这是对我们持续维护最好的鼓励。
-](https://github.com/reactnativecn/react-native-update)[Star](https://github.com/reactnativecn/react-native-update)
+[reactnativecn/react-native-updatePushy 的核心代码在 GitHub 上完全开源。如果它帮到了你，欢迎点个 Star，这是对我们持续维护最好的鼓励。](https://github.com/reactnativecn/react-native-update)[Star](https://github.com/reactnativecn/react-native-update)
 
 :::tip 推荐接入方式
-如果你正在使用支持 Skills 的 AI 编程工具，推荐优先阅读 [安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)，先安装 `react-native-update` Skill，再让 AI 根据你的项目结构自动完成大部分接入改动。手动文档更适合混编项目、monorepo 或需要逐项校对的场景。
+如果你正在使用 AI 编程工具，推荐先看[用 AI 自动接入](https://pushy.reactnative.cn/docs/skills.md)，复制提示词，让 AI 根据你的项目结构完成大部分接入改动。手动文档更适合混编项目、monorepo 或需要逐项校对的场景。
 :::
 
 ## 🚀 为什么选择 Pushy？
@@ -1339,7 +1331,7 @@ Pushy（npm 包名 `react-native-update`）是专为 React Native 应用打造�
 - **🎯 超小更新包**：基于 bsdiff/hdiff 算法的增量更新，通常只需**几十至几百 KB**，安装后的第一次热更新就基于安装包内置的 bundle 计算差量；针对 Hermes 字节码的**独家深度优化**更可把一行文案的热修复压到 **3.4 KB**——比全量更新省 99.8% 的流量（见下方实测数据）
 - **⚡️ 极速分发**：国内用户使用阿里云高速 CDN，国外用户智能分流至 Cloudflare，在各地区都使用覆盖率最好的 CDN 服务商，更新成功率高达 **99.9%+**
 - **🛡️ 安全可靠**：内置崩溃回滚机制，出现问题自动回退，确保应用稳定运行
-- **🌐 全平台覆盖**：完美支持 <span style={{whiteSpace: 'nowrap'}}><AppleOutlined style={{fontSize: '16px', color: '#555', marginRight: '6px'}} /> **iOS**</span> <span style={{whiteSpace: 'nowrap'}}><AndroidOutlined style={{fontSize: '16px', color: '#3DDC84', marginRight: '6px'}} /> **Android**</span>, 且业内独家第一方支持 <span style={{whiteSpace: 'nowrap'}}><HarmonyOSOutlined style={{fontSize: '16px', color: '#000', marginRight: '6px'}} /> **鸿蒙（HarmonyOS）**</span>
+- **🌐 全平台覆盖**：完美支持  **iOS**  **Android**, 且业内独家第一方支持  **鸿蒙（HarmonyOS）**
 - **🔍 深耕 React Native 生态**：
   - ✅ **Expo** - 无缝集成
   - ✅ **新架构** - 第一时间跟进支持
@@ -1359,11 +1351,11 @@ Hermes 字节码在两个层面上都对通用二进制 diff 极不友好，Push
 
 在真实 React Native 0.86 应用上的实测结果（Hermes HBC v98，剥离调试信息后字节码约 3.5 MB，[评测代码与数据完全公开可复现](https://github.com/sunnylqm/hbc-diff-benchmark)）：
 
-| 迭代场景            | 全量更新   | 传统增量（bsdiff） | Pushy 增量（Hermes 专项优化） |
-| --------------- | ------ | ------------ | --------------------- |
-| 修改一行文案          | 1.5 MB | 93.7 KB      | **3.4 KB**（小 28 倍）    |
-| 新增小功能（约 60 行）   | 1.5 MB | 411.6 KB     | **50.2 KB**（小 8.2 倍）  |
-| 新增中等功能（约 300 行） | 1.6 MB | 551.6 KB     | **97.8 KB**（小 5.6 倍）  |
+| 迭代场景 | 全量更新 | 传统增量（bsdiff） | Pushy 增量（Hermes 专项优化） |
+| - | - | - | - |
+| 修改一行文案 | 1.5 MB | 93.7 KB | **3.4 KB**（小 28 倍） |
+| 新增小功能（约 60 行） | 1.5 MB | 411.6 KB | **50.2 KB**（小 8.2 倍） |
+| 新增中等功能（约 300 行） | 1.6 MB | 551.6 KB | **97.8 KB**（小 5.6 倍） |
 
 - 一行文案的热修复只需下发 **3.4 KB**——比全量更新少 **99.8%**，比传统 bsdiff 增量**小 28 倍**
 - **改动越小、收益越大**——恰好是热修复中最高频的场景
@@ -1374,13 +1366,13 @@ Hermes 字节码在两个层面上都对通用二进制 diff 极不友好，Push
 
 相比同类服务，Pushy 不仅功能更强大，价格也更亲民：
 
-| 对比项      | Pushy                                           | EAS Update                                                                              |
-| -------- | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
-| **起步价**  | ¥80/月（年付 ¥960）                                  | \~¥136/月（$19 + 超额计费）                                                                    |
-| **流量计费** | 不单独计费                                           | 超出需额外付费                                                                                 |
+| 对比项 | Pushy | EAS Update |
+| - | - | - |
+| **起步价** | ¥80/月（年付 ¥960） | \~¥136/月（$19 + 超额计费） |
+| **流量计费** | 不单独计费 | 超出需额外付费 |
 | **增量更新** | hdiff 差量并针对 Hermes 字节码专项优化，首次热更新即基于内置 bundle 计算 | SDK 55 起支持 bsdiff 增量（56 起默认开启），补丁不够小时仍下发完整 bundle；基于内置 bundle 的增量需 SDK 58+ 配合 EAS Build |
-| **国内速度** | ⭐⭐⭐⭐⭐ 极快                                        | ⭐⭐ 较慢                                                                                   |
-| **鸿蒙支持** | ✅ 支持                                            | ❌ 不支持                                                                                   |
+| **国内速度** | ⭐⭐⭐⭐⭐ 极快 | ⭐⭐ 较慢 |
+| **鸿蒙支持** | ✅ 支持 | ❌ 不支持 |
 
 更完整的月活与流量账单测算可参考 [Expo（EAS Update）热更新价格与 Pushy 成本对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md)。
 
@@ -1419,7 +1411,7 @@ const pushyClient = new Pushy({ appKey });
 
 推荐按下面的顺序完成接入：
 
-1. **[安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)** - 推荐先让 AI 自动完成接入改造
+1. **[用 AI 自动接入](https://pushy.reactnative.cn/docs/skills.md)** - 推荐先让 AI 完成接入改造
 2. **[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)** - 补齐依赖与原生侧配置
 3. **[代码集成](https://pushy.reactnative.cn/docs/integration.md)** - 校对或手动定制 `UpdateProvider` 接入
 4. **[发布更新](https://pushy.reactnative.cn/docs/publish.md)** - 一条命令推送新版本
@@ -1442,82 +1434,75 @@ url: https://pushy.reactnative.cn/docs/skills.md
 
 > For AI agents: the complete documentation index is available at https://pushy.reactnative.cn/llms.txt, the full documentation bundle is available at https://pushy.reactnative.cn/llms-full.txt.
 
-# 推荐：先安装 Skill，再让 AI 自动集成
+# 用 AI 接入 React Native 热更新
 
-首次接入 Pushy 时，推荐先安装 `react-native-update` Skill，再让支持 Skills 的 AI 编程工具根据你的项目结构自动完成大部分集成改动。只有当工程结构特殊、需要精细控制，或者想逐项校对生成代码时，再回到后续手动文档。
+首次接入 Pushy 时，可以让 Claude Code、Cursor、Codex 等 AI 编程工具完成大部分改动：把下面的提示词发给它，它会读取本站的最新文档，再按你的工程结构修改代码。不需要安装任何插件。
 
-:::tip AI 模型服务
-本站同时提供 [AI 模型转发服务](https://36k.ai/model-plaza)：提供纯正官方 GPT 和 Claude 最前沿模型，价格实惠、服务稳定、绝不掺水、数据安全。
-:::
+## 使用步骤
 
-## Skill 信息
+1. 在 AI 编程工具中打开 React Native / Expo 项目的根目录。
+2. 复制下面的提示词发给 AI。
+3. 用[校对清单](#校对清单)检查改动，再打 Release 包验证。
 
-- Skill 名称：`react-native-update`
-- 源仓库：`reactnativecn/react-native-update-skill`
+## 接入提示词
 
-## 推荐工作流
+```text
+请在当前 React Native 项目中接入 Pushy 热更新（npm 包 react-native-update）。
 
-1. 安装 `react-native-update` Skill。
-2. 在 AI 工具中打开你的 React Native / Expo 项目根目录。
-3. 直接提出接入需求，让 AI 根据现有工程自动改造。
-4. 用 [安装配置](https://pushy.reactnative.cn/docs/getting-started.md) 和 [代码集成](https://pushy.reactnative.cn/docs/integration.md) 作为校对基线。
+先阅读以下文档，以文档为准，不要凭记忆写 API：
+- 安装配置：https://pushy.reactnative.cn/docs/getting-started.md
+- 代码集成：https://pushy.reactnative.cn/docs/integration.md
+- 发布流程：https://pushy.reactnative.cn/docs/publish.md
+按项目情况再读：
+- Expo：https://pushy.reactnative.cn/docs/expo.md
+- 鸿蒙：https://pushy.reactnative.cn/docs/harmony.md
+- 混编原生项目：https://pushy.reactnative.cn/docs/brownfield.md
+- 从 CodePush 迁移：https://pushy.reactnative.cn/docs/migrate-from-codepush.md
+读不到文档时先告诉我，不要猜。
 
-## 安装（推荐优先）
+要求：
+1. 先检查 React Native / Expo 版本、包管理器、目标平台和原生入口文件，再列出要改的文件。
+2. 只做接入所需的最小改动，保留现有的导航、状态管理和目录结构。
+3. 使用 pushy 命令和 Pushy 客户端，不要混用国际版的 cresc 命令或 Cresc 客户端。
+4. 在组件外创建唯一的 Pushy 客户端，全应用只挂载一个 UpdateProvider；不要在渲染 UpdateProvider 的同一个组件里调用 useUpdate()。
+5. 原生入口只在 Release 构建中改用热更新的 bundle 地址，保留 Debug 行为。React Native 0.88 及以上的 iOS 模板，bundleURL() 在 SceneDelegate 中，不在 AppDelegate 中。
+6. 如果项目装有 expo-updates 或 react-native-code-push，先告诉我冲突和移除方案，等我确认后再移除。
+7. 登录、创建应用、上传原生包和发布热更新由我来执行，请给出命令，不要索要账号密码。
 
-安装到当前环境支持的所有 Agent：
-
-```bash
-npx skills add reactnativecn/react-native-update-skill --skill react-native-update -a '*'
+完成后请列出：改了哪些文件、哪些改动需要重新打原生包、我接下来要执行的命令，以及没能验证的部分。
 ```
 
-仅安装到 Claude Code：
+## 其他场景的提示词
+
+接入完成后，可以继续这样提：
+
+- **自定义更新界面**：“阅读 [https://pushy.reactnative.cn/docs/integration.md](https://pushy.reactnative.cn/docs/integration.md) 和 [https://pushy.reactnative.cn/docs/api.md](https://pushy.reactnative.cn/docs/api.md) ，关闭默认弹窗，用 `useUpdate()` 实现带下载进度的更新界面。”
+- **排查热更新不生效**：“阅读 [https://pushy.reactnative.cn/docs/troubleshooting.md](https://pushy.reactnative.cn/docs/troubleshooting.md) ，检查当前工程为什么在 Release 包中没有应用热更新，先给出原因再改代码。”
+- **接入 CI/CD**：“阅读 [https://pushy.reactnative.cn/docs/cicd.md](https://pushy.reactnative.cn/docs/cicd.md) ，为当前仓库添加发布热更新的流水线，密钥只从环境变量读取。”
+
+如果要让 AI 查询线上的发布状态、灰度比例或某台设备为什么没收到更新，请使用 [MCP 服务](https://pushy.reactnative.cn/docs/mcp.md)。
+
+## 校对清单
+
+- `update.json` 中有每个目标平台的 `appKey`，并已提交到仓库；`.update` 含登录信息，不能提交。
+- iOS 的 Release 分支返回 `RCTPushy.bundleURL()`，Android 使用 `UpdateContext.getBundleUrl(...)`。
+- 全应用只有一个 `Pushy` 客户端和一个 `UpdateProvider`。
+- Expo 项目没有同时安装 `expo-updates`。
+- 修改原生代码后重新打包，并把实际分发的安装包上传为原生基线。
+- 在 Release 包中完成一次检查、下载和切换；Debug 模式不能验证应用热更新。
+
+## 何时直接看手动文档
+
+工程是混编原生项目、monorepo 或目录高度定制，或者原生构建本身已经报错时，建议直接按[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)和[代码集成](https://pushy.reactnative.cn/docs/integration.md)逐步操作。
+
+## 已安装 react-native-update Skill 的用户
+
+`react-native-update` Skill 已停止维护，内容不再随 SDK 更新。建议卸载，改用上面的提示词：
 
 ```bash
-npx skills add reactnativecn/react-native-update-skill --skill react-native-update -a claude-code
+npx skills remove react-native-update
 ```
 
-## 更新 Skill
-
-```bash
-npx skills check
-npx skills update
-```
-
-## 可以直接这样对 AI 说
-
-安装后，可以直接向 AI 助手提出接入需求，例如：
-
-- 在 Expo 项目中接入 `react-native-update`
-- 在 class 组件根节点中完成接入改造
-- 保留当前导航和状态管理结构，自动包裹 `UpdateProvider`
-- 配置白名单灰度发布策略
-- 排查“热更新未生效”问题
-
-## Skill 可自动协助的内容
-
-- RN CLI / Expo 接入流程
-- `update.json` 与 `appKey` 配置检查
-- iOS / Android 关键改动提示
-- 更新策略建议（`checkStrategy` / `updateStrategy`）
-- 常见冲突排查（如 `expo-updates`）
-- class 组件与白名单示例
-
-## 何时改用手动文档
-
-- 工程是混编原生项目、monorepo 或目录结构高度定制
-- 自动 link 或原生构建本身已经异常，需要逐项定位
-- 团队希望将 AI 生成结果与手动基线逐行比对
-
-## 相关链接
-
-- ClawHub 页面（可选）：
-  <a href="https://clawhub.ai/skills/react-native-update" target="_blank" rel="noopener noreferrer">
-    [https://clawhub.ai/skills/react-native-update](https://clawhub.ai/skills/react-native-update)
-  </a>
-
-
-[reactnativecn/react-native-update-skillSkill 已在 GitHub 开源，欢迎提 Issue 或 PR 一起完善；用得顺手的话，也请点个 Star 支持一下。
-](https://github.com/reactnativecn/react-native-update-skill)[Star](https://github.com/reactnativecn/react-native-update-skill)
 
 
 ---
@@ -1537,14 +1522,14 @@ url: https://pushy.reactnative.cn/docs/getting-started.md
 
 我们假设你已经拥有了开发 React Native 应用的一切环境，包括`Node.js`、`Xcode`、`Android SDK`等等。
 
-:::tip 推荐优先使用 Skill 自动接入
-如果你正在使用支持 Skills 的 AI 编程工具，建议先完成 [安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)，再让 AI 根据当前工程自动执行依赖安装、原生配置检查与接入改造。本页保留手动步骤，适合定制工程、混编项目或作为 AI 产出校对清单。
+:::tip 推荐优先用 AI 自动接入
+如果你正在使用 AI 编程工具，建议先[复制 AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 AI 根据当前工程完成依赖安装、原生配置检查与接入改造。本页保留手动步骤，适合定制工程、混编项目或作为 AI 产出校对清单。
 :::
 
 ## 安装与原生配置步骤
 
-
 ### 安装
+
 在你的项目根目录下运行以下命令（如果你使用 yarn 等其他包管理器，请自行替换命令）：
 
 **React Native**
@@ -1560,7 +1545,6 @@ npm i react-native-update
 cd ios && pod install
 
 ```
-
 
 **Expo**
 
@@ -1578,6 +1562,7 @@ npx expo prebuild
 cd ios && pod install
 
 ```
+
 :::warning
 注意：如果使用
 expo，请不要同时安装`expo-updates`，否则会导致热更新功能冲突。另外，expo 51
@@ -1588,30 +1573,38 @@ expo 版本。
 :::info
 如果下载极慢或者显示网络失败，请设置使用淘宝镜像 `npx nrm use taobao`
 :::
+
 :::warning
 注意请不要混用`npm/yarn/pnpm`等包管理器及对应的`lock`文件，团队成员请坚持使用同一包管理器，且仅保留统一格式的`lock`文件
 :::
+
 :::info
 请记得，任意在 ios 和 android 目录下的修改，一定要重新编译（使用 npx
 react-native run-ios 或 run-android 命令编译，或在 Xcode/Android Studio
 中重新编译）才能生效。
 :::
+
 ### 手动 link
+
 如果 RN 版本 >= 0.60 则不需要此手动 link 步骤。
+
 :::warning
 注意：如果是混编 RN
 项目，或monorepo，或任何其他自定义的情况，由于自定义的配置可能不完整或不适应RN的目录结构，导致自动
 link 的功能可能不能正常工作。此时即便 RN 版本 >= 0.60，你可能也需要执行手动
 link 操作。
 :::
+
 #### iOS
 
 RN \< 0.60且使用CocoaPods（推荐）
 
 1. 在 ios/Podfile 中添加
+
 ```
 pod 'react-native-update', path: '../node_modules/react-native-update'
 ```
+
 2. 在项目的 ios 目录下运行`pod install`
 3. 重新编译
 
@@ -1622,12 +1615,14 @@ RN \< 0.60且不使用CocoaPods
 3. 在 XCode 中的 project navigator 里,选中你的工程,在 `Build Phases` ➜ `Link Binary With Libraries` 中添加 `libRCTPushy.a`、`libz.tbd`、`libbz2.1.0.tbd`
 4. 继续在`Build Settings`里搜索`Header Search Path`，添加`$(SRCROOT)/../node_modules/react-native-update/ios`，勾选`recursive`。
 5. 在`Build Phases`添加一个`New Run Script Phase`运行脚本，内容如下
+
 ```
 #!/bin/bash
 set -x
 DEST="../node_modules/react-native-update/ios/"
 date +%s > "$DEST/pushy_build_time.txt"
 ```
+
 7. 尝试编译一下，顺利的话就会在`../node_modules/react-native-update/ios/`文件夹下面生成一个`pushy_build_time.txt`文件。然后在`Copy Bundle Resources`里把生成的`pushy_build_time.txt`文件添加进去。
 
 #### Android
@@ -1648,14 +1643,19 @@ RN \< 0.60 或其他不能自动 link 的情况
    ```
 
 3. 打开`android/app/src/main/java/[...]/MainApplication.java`,
+
 - 在文件开头增加 `import cn.reactnative.modules.update.UpdatePackage;`
 - 在`getPackages()` 方法中增加 `new UpdatePackage()`(注意上一行可能要增加一个逗号)
 
 ### 配置 Bundle URL
+
 如果你使用 `expo` 50 或更高版本，且 `react-native-update` >= 10.28.2，则可以自动配置 bundle url，请直接去往[下一个步骤](#添加测试用的-deep-link)。
 如果你没有使用 `expo`，或 `expo` 版本低于 50，则需要按以下步骤手动配置。
+
 #### iOS
+
 在提供 `bundleURL` 的文件中增加如下代码。RN 0.88 起，新建项目的 iOS 模板改用 UIScene 生命周期（使用 iOS 27 SDK 构建的应用必须采用），React Native 的启动入口和 `bundleURL` 方法从 `AppDelegate.swift` 移到了 `SceneDelegate.swift`；更早的版本则在 `AppDelegate.mm`、`AppDelegate.m` 或 `AppDelegate.swift` 中（不同 RN 版本可能后缀名不同）。不论在哪个文件里，需要修改的都是同一个 `bundleURL` 方法。
+
 :::warning
 注意：如果你是混编原生的项目，务必注意**不能直接指定 bundleURL 来初始化**
 rootView，需要先使用`initWithDelegate`方法来初始化
@@ -1685,8 +1685,8 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
   }
 }
 ```
-从 RN 0.87 或更早版本升级到 0.88 时，如果按 [Upgrade Helper](https://react-native-community.github.io/upgrade-helper/?from=0.87.1\&to=0.88.0) 把启动入口迁移到 `SceneDelegate`，记得把原先 `AppDelegate`（或 `ReactNativeDelegate`）中的 `RCTPushy.bundleURL()` 一并搬过来，否则 Release 包会一直加载安装包内置的 bundle，热更新不会生效。Objective-C 项目的写法可参考 [示例工程](https://github.com/reactnativecn/react-native-update/blob/master/Example/testHotUpdate/ios/AwesomeProject/AppDelegate.mm)。
 
+从 RN 0.87 或更早版本升级到 0.88 时，如果按 [Upgrade Helper](https://react-native-community.github.io/upgrade-helper/?from=0.87.1\&to=0.88.0) 把启动入口迁移到 `SceneDelegate`，记得把原先 `AppDelegate`（或 `ReactNativeDelegate`）中的 `RCTPushy.bundleURL()` 一并搬过来，否则 Release 包会一直加载安装包内置的 bundle，热更新不会生效。Objective-C 项目的写法可参考 [示例工程](https://github.com/reactnativecn/react-native-update/blob/master/Example/testHotUpdate/ios/AwesomeProject/AppDelegate.mm)。
 
 **Objective-C**
 
@@ -1729,7 +1729,6 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
 
 ```
 
-
 **Swift（RN 0.87 或以下，AppDelegate）**
 
 ```swift
@@ -1757,6 +1756,7 @@ class AppDelegate: RCTAppDelegate {
 ```
 
 #### Android
+
 在 MainApplication 中增加如下代码（如果是混编原生的项目或其他原因没有使用 ReactApplication，请[使用此 api 集成](https://pushy.reactnative.cn/docs/api.md#updatecontextsetcustominstancemanagerreactinstancemanager-instancemanager))：
 
 **Kotlin（RN 0.82 或以上）**
@@ -1790,7 +1790,6 @@ class MainApplication : Application(), ReactApplication {
 
 ```
 
-
 **Kotlin（RN 0.81 或以下）**
 
 ```kotlin
@@ -1815,7 +1814,6 @@ class MainApplication : Application(), ReactApplication {
       }
 }
 ```
-
 
 **Java**
 
@@ -1849,14 +1847,19 @@ public class MainApplication extends Application implements ReactApplication {
 run-ios 或 run-android 命令编译，或在 Xcode/Android Studio
 中重新编译）才能生效。
 :::
+
 #### Harmony
+
 在 `harmony/entry/src/main/cpp/CMakeLists.txt` 中，`add_library(rnoh_app ...)` 之后增加如下配置即可：
+
 ```cmake
 set(PUSHY_CPP_DIR "${NODE_MODULES}/react-native-update/harmony/pushy/src/main/cpp")
 target_include_directories(rnoh_app PRIVATE "${PUSHY_CPP_DIR}")
 target_sources(rnoh_app PRIVATE "${PUSHY_CPP_DIR}/PushyTurboModule.cpp")
 ```
+
 在 `harmony/entry/src/main/cpp/PackageProvider.cpp` 中增加如下依赖：
+
 ```cpp
 #include "RNOH/PackageProvider.h"
 #include "PushyPackage.h"
@@ -1868,13 +1871,17 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+
 在 `harmony/entry/oh-package.json5` 中增加如下依赖：
+
 ```json5
 "dependencies": {
   "pushy": "file:../../node_modules/react-native-update/harmony/pushy.har",
 }
 ```
+
 在 `harmony/hvigor/hvigor-config.json5` 中增加如下配置：
+
 ```json5
 {
   dependencies: {
@@ -1882,7 +1889,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
   },
 }
 ```
+
 在 `harmony/entry/hvigorfile.ts` 中增加如下配置：
+
 ```ts
 import {hapTasks} from '@ohos/hvigor-ohos-plugin';
 import {reactNativeUpdatePlugin} from 'pushy/hvigor-plugin';
@@ -1894,7 +1903,9 @@ export default {
   ] /* Custom plugin to extend the functionality of Hvigor. */,
 };
 ```
+
 在 `harmony/entry/src/main/ets/RNPackagesFactory.ts` 代码如下：
+
 ```ts
 import type {
   RNPackageContext,
@@ -1906,7 +1917,9 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [new PushyPackage(ctx)];
 }
 ```
+
 在 `harmony/entry/src/main/ets/pages/Index.ets` 中增加如下代码：
+
 ```ts
 // ... 其它代码
 
@@ -1958,10 +1971,13 @@ struct Index {
   }
 }
 ```
+
 :::info
 请记得，任意在 `ios`、`android` 或 `harmony` 目录下的修改，都需要重新编译后才能生效。
 :::
+
 ### 覆盖 android 的 onCreate
+
 如果你有安装 `react-native-screens` (使用 `react-navigation` 一般都会要求安装)，则安卓端在热更后重启可能会白屏。此时需要在 Android 的 `MainActivity` 中设置 `RNScreensFragmentFactory`，以确保 Fragment 恢复流程一致，避免崩溃。注意不要把这段覆盖写在 `MainActivityDelegate` 里，而是直接放在 `MainActivity` 中。
 更多说明可以参考 `react-native-screens` 的 [readme](https://github.com/software-mansion/react-native-screens?tab=readme-ov-file#android)
 
@@ -1984,7 +2000,6 @@ class MainActivity : ReactActivity() {
 }
 ```
 
-
 **Java**
 
 ```java
@@ -2006,11 +2021,13 @@ public class MainActivity extends ReactActivity {
 ```
 
 ### 添加测试用的 Deep Link
+
 此步骤可以极其便利的在和用户完全一致的环境中安全地测试热更新，无需额外的设备注册步骤，也不影响现有的热更新流程。
 
 **Android**
 
 在 `android/app/src/main/AndroidManifest.xml` 中添加如下代码：
+
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <application>
@@ -2042,15 +2059,14 @@ public class MainActivity extends ReactActivity {
 </manifest>
 ```
 
-
 **iOS**
 
 请参考 [React Native 的文档](https://reactnative.cn/docs/next/linking#%E5%90%AF%E7%94%A8-deep-links)
 
-
 **Harmony**
 
 在 `harmony/entry/src/main/module.json5` 中，给 `EntryAbility` 的 `skills` 增加一项（注意和原有的 `action.system.home` 是不同的一项）：
+
 ```json5
 {
   "module": {
@@ -2080,17 +2096,27 @@ public class MainActivity extends ReactActivity {
   }
 }
 ```
+
 RNOH 的 `RNAbility` 会把启动时的 `want.uri` 和之后 `onNewWant` 收到的链接转交给 RN 的 `Linking`，`UpdateProvider` 会自动解析，JS 代码无需改动。如果你的 `EntryAbility` 没有继承 `RNAbility`，需要自行把 `want.uri` 作为 `launchURI` 传给 `RNInstancesCoordinator`，并在 `onNewWant` 中转发给它。
+
 如果系统扫一扫无法拉起应用，也可以在应用内自带的扫码功能中调用 [parseTestQrCode](https://pushy.reactnative.cn/docs/api.md#function-parsetestqrcodeqrcode-string)。
 
 ***
+
 在完成上述配置并编译，并且日后上传了热更包，在后台能看到热更版本之后，你就可以将鼠标移到网页后台的二维码图标上，如下图所示：
-<img alt="Deep Link二维码" src={image0} />
+
+![Deep Link二维码](/static/image/deeplinkqrcode.e4a16cb983.jpg)
+
 勾选`使用 Deep Link`选项，在后面的输入框中填入你自定义的协议名，在二维码刷新后，即可在设备上直接使用系统相机或扫码功能（注意不能使用微信扫码）来扫描，即可自动触发热更检查功能。
+
 第一次扫码后可能只是触发服务器任务队列，会弹出提示 10 秒后重新扫码，此时会获得热更包，触发内置或自定义的更新策略。
+
 注意如果你使用自定义的更新策略，请务必从`useUpdate()`中获取`updateInfo`，而不要依赖`checkUpdate`方法的返回值，否则扫码不会有后续动作。
+
 ### 禁用 android 的 crunch 优化
+
 android 会在生成 apk 时自动对 png 图片进行压缩，此操作既耗时又影响增量补丁的生成。为了保证补丁能正常生成，您需要在`android/app/build.gradle`中关闭此操作：
+
 ```groovy
 // 在 android/app/build.gradle 文件中
 
@@ -2109,8 +2135,11 @@ android {
 }
 
 ```
+
 ### 禁用 aab 包的资源分割（如果你需要在 Google Play 上架）
+
 如果你需要打 aab 包以在 Google Play 上架，且 react-native-update 版本 低于 10.36.0，则需要禁用 aab 包的资源分割。若已升级到 10.36.0+ 版本，则不需要此设置。
+
 ```groovy
 // 在 android/app/build.gradle 文件中
 
@@ -2126,15 +2155,21 @@ android {
 }
 
 ```
+
 ### 登录与创建应用
+
 首先请在 [https://pushy-admin.reactnative.cn](https://pushy-admin.reactnative.cn) 注册帐号，然后在你的项目根目录下运行以下命令：
+
 ```bash
 $ pushy login
 email: <输入你的注册邮箱>
 password: <输入你的密码>
 ```
+
 这会在项目文件夹下创建一个`.update`文件，注意不要把这个文件上传到 Git 等 CVS 系统上。你可以在`.gitignore`末尾增加一行`.update`来忽略这个文件。
+
 登录之后可以创建应用。注意 iOS 平台、安卓平台、鸿蒙平台需要分别创建：
+
 ```bash
 $ pushy createApp --platform ios
 App Name: <输入应用名字>
@@ -2143,10 +2178,13 @@ App Name: <输入应用名字>
 $ pushy createApp --platform harmony
 App Name: <输入应用名字>
 ```
+
 :::info
 应用的名字可以相同，这没有关系。
 :::
+
 如果你已经在网页端或者其它地方创建过应用，也可以直接选择应用：
+
 ```bash
 $ pushy selectApp --platform ios
 1) 鱼多多(ios)
@@ -2155,7 +2193,9 @@ $ pushy selectApp --platform ios
 Total 2 ios apps
 Enter appId: <输入应用前面的编号>
 ```
+
 选择或者创建过应用后，你将可以在文件夹下看到`update.json`文件，其内容类似如下形式：
+
 ```bash
 {
     "ios": {
@@ -2172,9 +2212,10 @@ Enter appId: <输入应用前面的编号>
     }
 }
 ```
-你可以安全的把`update.json`上传到 Git 等 CVS 系统上，与你的团队共享这个文件，它不包含任何敏感信息。当然，他们在使用任何功能之前，都必须首先输入`pushy login`进行登录。
-至此应用的创建/选择就已经成功了。下一步，你需要给代码添加相应的功能，请参阅[代码集成](https://pushy.reactnative.cn/docs/integration.md)。
 
+你可以安全的把`update.json`上传到 Git 等 CVS 系统上，与你的团队共享这个文件，它不包含任何敏感信息。当然，他们在使用任何功能之前，都必须首先输入`pushy login`进行登录。
+
+至此应用的创建/选择就已经成功了。下一步，你需要给代码添加相应的功能，请参阅[代码集成](https://pushy.reactnative.cn/docs/integration.md)。
 
 
 ---
@@ -2192,7 +2233,7 @@ url: https://pushy.reactnative.cn/docs/integration.md
 安装配置完成后，确定应用编译顺利通过，下面我们来进行代码集成。
 
 :::tip 推荐做法
-优先使用 [安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md) 让 AI 自动完成 `UpdateProvider` 包裹、客户端初始化与常见策略配置。本页保留为手动接入参考，也适合用来校对 AI 生成的改动。
+优先[用 AI 自动接入](https://pushy.reactnative.cn/docs/skills.md)，让 AI 完成 `UpdateProvider` 包裹、客户端初始化与常见策略配置。本页保留为手动接入参考，也适合用来校对 AI 生成的改动。
 :::
 
 ## 获取 appKey
@@ -2453,15 +2494,15 @@ flowchart TD
 
 ## 发布命令速查表
 
-| 发布目标             | 执行命令                                                                                                      |
-| ---------------- | --------------------------------------------------------------------------------------------------------- |
-| 上传 iOS 原生基准包     | `pushy uploadIpa <file.ipa>`                                                                              |
-| 上传 Android 原生基准包 | `pushy uploadApk <file.apk>` 或 `pushy uploadAab <file.aab>`                                               |
-| 上传鸿蒙原生基准包        | `pushy uploadApp <file.app>`                                                                              |
-| 打包并发布热更新版本       | `pushy bundle --platform <ios\|android\|harmony>`                                                         |
-| 上传已生成的 `.ppk` 包  | `pushy publish <file.ppk> --platform <ios\|android\|harmony>`                                             |
-| 批量绑定原生版本范围       | `pushy update --platform <ios\|android\|harmony> --versionId <id> --packageVersionRange ">=1.0.0 <2.0.0"` |
-| 按 10% 设备灰度放量     | 在 `pushy bundle` 或 `pushy update` 后追加 `--rollout 10`                                                      |
+| 发布目标 | 执行命令 |
+| - | - |
+| 上传 iOS 原生基准包 | `pushy uploadIpa <file.ipa>` |
+| 上传 Android 原生基准包 | `pushy uploadApk <file.apk>` 或 `pushy uploadAab <file.aab>` |
+| 上传鸿蒙原生基准包 | `pushy uploadApp <file.app>` |
+| 打包并发布热更新版本 | `pushy bundle --platform <ios\|android\|harmony>` |
+| 上传已生成的 `.ppk` 包 | `pushy publish <file.ppk> --platform <ios\|android\|harmony>` |
+| 批量绑定原生版本范围 | `pushy update --platform <ios\|android\|harmony> --versionId <id> --packageVersionRange ">=1.0.0 <2.0.0"` |
+| 按 10% 设备灰度放量 | 在 `pushy bundle` 或 `pushy update` 后追加 `--rollout 10` |
 
 完整的命令参数见[命令行工具](https://pushy.reactnative.cn/docs/cli.md)，在流水线中无人值守执行见 [CI/CD 自动发布热更新](https://pushy.reactnative.cn/docs/cicd.md)。
 
@@ -2548,7 +2589,6 @@ $ pushy uploadApp harmony/build/outputs/default/harmony-default-unsigned.app
 ### 为什么重新打包后要先上传
 
 用户下载的热更新通常是基于原生包计算的差量补丁，只有设备上的原生包正是服务端登记的那一份，补丁才能打上。服务端靠编译时间戳和内容指纹来确认这一点：
-
 
 1补丁原理2身份核对3判定结果4如何避免
 
@@ -3294,8 +3334,9 @@ const ok = await pushyClient.resetToPackagedBundle();
 注意如果你使用自定义的[更新策略（updateStrategy）](https://pushy.reactnative.cn/docs/integration.md#updatestrategy%E6%9B%B4%E6%96%B0%E5%BA%94%E7%94%A8%E7%AD%96%E7%95%A5)，请务必从 `useUpdate()` 中获取 `updateInfo` ，而不要依赖 checkUpdate 方法的返回值，否则扫码不会有后续动作。
 
 ![testqrcode](/static/image/testqrcode.24c22c1ebe.png)
-注意使用此方法，上述界面中的"使用 Deep Link"选项 **请不要
-** 勾选。
+
+注意使用此方法，上述界面中的"使用 Deep Link"选项 **请不要** 勾选。
+
 代码示例：
 
 ```js
@@ -3369,15 +3410,15 @@ Pushy 提供 Android、iOS 和 HarmonyOS 原生宿主接口，支持**原生配�
 
 Android 使用 `JSONObject`，iOS 使用字典，HarmonyOS 使用导出的 `PushyConfiguration`。三端字段相同：
 
-| 字段               | 类型／默认值     | 含义                                                                     |
-| ---------------- | ---------- | ---------------------------------------------------------------------- |
-| `appKey`         | 必填字符串      | 当前平台对应的应用 appKey，不是管理端 API Token                                       |
-| `endpoints`      | 可选字符串数组    | 检查服务的基础地址；省略时使用 Pushy 内置服务地址                                           |
-| `queryUrls`      | 可选字符串数组    | 服务地址发现列表的 URL。使用内置服务时有内置默认值；显式指定 `endpoints` 后，省略此字段意味着空列表，不会偷偷回退到公共服务 |
-| `afterDownload`  | 默认 `none`  | `none` 表示普通下载不主动激活；`setNeedUpdate` 表示下载成功后设置为下次启动使用。两者都不会立即重载 RN       |
-| `disabled`       | 默认 `false` | 同时禁用原生自动检查和主动检查，不影响 JS 自己的检查策略                                         |
-| `packageVersion` | 可选字符串      | 覆盖请求中的原生包版本；通常应省略，让 SDK 读取实际安装包版本                                      |
-| `rnu`、`rn`       | 可选字符串      | SDK／RN 版本诊断信息；不是首次原生检查的必填项                                             |
+| 字段 | 类型／默认值 | 含义 |
+| - | - | - |
+| `appKey` | 必填字符串 | 当前平台对应的应用 appKey，不是管理端 API Token |
+| `endpoints` | 可选字符串数组 | 检查服务的基础地址；省略时使用 Pushy 内置服务地址 |
+| `queryUrls` | 可选字符串数组 | 服务地址发现列表的 URL。使用内置服务时有内置默认值；显式指定 `endpoints` 后，省略此字段意味着空列表，不会偷偷回退到公共服务 |
+| `afterDownload` | 默认 `none` | `none` 表示普通下载不主动激活；`setNeedUpdate` 表示下载成功后设置为下次启动使用。两者都不会立即重载 RN |
+| `disabled` | 默认 `false` | 同时禁用原生自动检查和主动检查，不影响 JS 自己的检查策略 |
+| `packageVersion` | 可选字符串 | 覆盖请求中的原生包版本；通常应省略，让 SDK 读取实际安装包版本 |
+| `rnu`、`rn` | 可选字符串 | SDK／RN 版本诊断信息；不是首次原生检查的必填项 |
 
 最小配置只需要 `appKey`。要让正常下载的更新在下次启动生效，还应显式设置 `afterDownload: 'setNeedUpdate'`。服务端 `forceBoot` 和已有崩溃救援规则继续生效，因此 `none` 不是关闭所有救援激活的开关。
 
@@ -3400,7 +3441,6 @@ PushyRuntime.prepareBundle(Context context,
 
 ### 原生配置
 
-
 **Kotlin**
 
 ```kotlin
@@ -3420,7 +3460,6 @@ PushyRuntime.configure(applicationContext, options) { error ->
     // 配置已完成。继续应用原有的 RN 启动流程，不要在这里重复解析 bundle。
 }
 ```
-
 
 **Java**
 
@@ -3447,11 +3486,9 @@ try {
 }
 ```
 
-
 ### 主动检查
 
 以下代码放在另一个业务入口，必须在配置成功且 bundle 已正常解析后执行，不要与上面的异步配置并排立即调用：
-
 
 **Kotlin**
 
@@ -3476,7 +3513,6 @@ PushyRuntime.prepareBundle(applicationContext) { result ->
 }
 ```
 
-
 **Java**
 
 ```java
@@ -3491,7 +3527,6 @@ PushyRuntime.prepareBundle(getApplicationContext(), result -> {
 });
 ```
 
-
 `BundlePreparationResult` 是不可变对象。检查可能持续一段时间，回调更新页面前仍应检查页面是否已经销毁。
 
 ## iOS
@@ -3499,7 +3534,6 @@ PushyRuntime.prepareBundle(getApplicationContext(), result -> {
 公开类方法不要求创建 `RCTPushy` 实例或获取 Bridge。配置与检查完成回调均在**主队列**执行。使用 Swift 时，在已有的 Objective-C bridging header 中引入 `RCTPushy.h`，Swift 方法名为 `configure(_:completion:)` 和 `prepareBundle(completion:)`。
 
 ### 原生配置
-
 
 **Objective-C**
 
@@ -3518,7 +3552,6 @@ PushyRuntime.prepareBundle(getApplicationContext(), result -> {
 }];
 ```
 
-
 **Swift**
 
 ```swift
@@ -3534,11 +3567,9 @@ RCTPushy.configure([
 })
 ```
 
-
 ### 主动检查
 
 本次启动的正常 bundle 解析完成后，再从业务入口主动检查：
-
 
 **Objective-C**
 
@@ -3553,7 +3584,6 @@ RCTPushy.configure([
 }];
 ```
 
-
 **Swift**
 
 ```swift
@@ -3564,7 +3594,6 @@ RCTPushy.prepareBundle(completion: { result in
     print("Pushy: \(status), activated=\(activated), reason=\(reason)")
 })
 ```
-
 
 completion 可以传 `nil`，但启动需要等待配置完成时应提供回调，不要依赖延迟几秒来猜测是否成功。页面相关的回调按生命周期使用弱引用。
 
@@ -3631,13 +3660,13 @@ export const pushyClient = new Pushy({
 
 三端检查结果字段一致：`status`、`reason`、`hash`、`activated`。`hash` 在本轮没有准备好更新时为空字符串；`activated: true` 表示本轮已选定下次启动版本，**不表示当前 RN 页面已更新**。
 
-| `status`     | 含义                                      |
-| ------------ | --------------------------------------- |
-| `skipped`    | 未完成启动解析、未配置、被禁用或调试构建等原因使检查跳过            |
-| `noUpdate`   | 获得有效响应，但原生规则判定没有可执行热更新；不等于服务器完全没有其他版本   |
+| `status` | 含义 |
+| - | - |
+| `skipped` | 未完成启动解析、未配置、被禁用或调试构建等原因使检查跳过 |
+| `noUpdate` | 获得有效响应，但原生规则判定没有可执行热更新；不等于服务器完全没有其他版本 |
 | `downloaded` | 更新已在本地准备好，也可能复用了已有完整下载；继续查看 `activated` |
-| `failed`     | 检查、下载、配置读取或提交失败；不要提示“已是最新版本”            |
-| `cancelled`  | 配置已变更或恢复内置包使这轮结果失效                      |
+| `failed` | 检查、下载、配置读取或提交失败；不要提示“已是最新版本” |
+| `cancelled` | 配置已变更或恢复内置包使这轮结果失效 |
 
 常见 `reason` 包括 `not_initialized`、`not_configured`、`disabled`、`debug`、`invalid_config`、`check_failed`、`download_failed`、`commit_failed`、`internal_error`、`reset` 和 `config_changed`。Android 等待被中断时还可能返回 `interrupted`；iOS 等待超时返回 `timeout`（v10.60.0+）。业务先按 `status` 分支，再用 `reason` 提示或诊断。
 
@@ -3695,11 +3724,11 @@ API Key 只会在创建时显示一次，之后无法再次查看。请务必在
 
 ## 权限说明
 
-| 权限              | 说明                 |
-| --------------- | ------------------ |
-| **读取 (read)**   | 查看应用、版本、原生包信息      |
-| **写入 (write)**  | 创建和更新应用、发布版本、上传原生包 |
-| **删除 (delete)** | 删除应用、版本、原生包        |
+| 权限 | 说明 |
+| - | - |
+| **读取 (read)** | 查看应用、版本、原生包信息 |
+| **写入 (write)** | 创建和更新应用、发布版本、上传原生包 |
+| **删除 (delete)** | 删除应用、版本、原生包 |
 
 :::info
 创建 API Key 时至少需要选择一个权限。根据实际需求选择最小必要权限是最佳实践。
@@ -3916,14 +3945,14 @@ AI 会汇总这个版本的下发、下载失败、patch 失败、激活与回�
 
 ## 能查到什么
 
-| 能力    | 说明                                                                                                                                    |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 应用列表  | 令牌授权范围内的应用                                                                                                                            |
-| 发布拓扑  | 每个原生包当前绑定的版本、灰度版本与灰度比例                                                                                                                |
-| 更新判定  | 用一组客户端参数重放判定，给出结论与原因                                                                                                                  |
-| 产物状态  | 增量补丁是否生成、生成任务是否失败                                                                                                                     |
-| 请求观测  | 近期真实请求按原生包版本汇总：上报的编译时间戳 / 内容指纹、客户端 SDK 版本，并与已登记的原生包逐一对照                                                                               |
-| 版本健康度 | 每个热更版本的下发方式，客户端上报的下载失败、patch 失败、激活与回滚次数，以及累计观测到的设备数（需 `pushy:health:read`，客户端 v10.47.0+）                                              |
+| 能力 | 说明 |
+| - | - |
+| 应用列表 | 令牌授权范围内的应用 |
+| 发布拓扑 | 每个原生包当前绑定的版本、灰度版本与灰度比例 |
+| 更新判定 | 用一组客户端参数重放判定，给出结论与原因 |
+| 产物状态 | 增量补丁是否生成、生成任务是否失败 |
+| 请求观测 | 近期真实请求按原生包版本汇总：上报的编译时间戳 / 内容指纹、客户端 SDK 版本，并与已登记的原生包逐一对照 |
+| 版本健康度 | 每个热更版本的下发方式，客户端上报的下载失败、patch 失败、激活与回滚次数，以及累计观测到的设备数（需 `pushy:health:read`，客户端 v10.47.0+） |
 | JS 报错 | 按指纹聚合的报错列表与详情，有归档 sourcemap 时把堆栈还原到源码位置（需 `pushy:health:read`，客户端 v10.55.0+，见 [JS 报错监控](https://pushy.reactnative.cn/docs/errors.md)） |
 
 ## 注意事项
@@ -4316,6 +4345,7 @@ url: https://pushy.reactnative.cn/docs/analytics.md
 ## 概览：先看规模，再看请求结果
 
 [![拾光商城分析概览：今日请求、活跃设备和按请求结果堆叠的每日趋势](/images/analytics/overview.webp)](/images/analytics/overview.webp)
+
 今日请求量、今日活跃设备、窗口内请求总量和峰值活跃设备，帮助你判断应用最近的更新活跃程度。每日趋势可以在**请求结果**与**活跃设备**之间切换。
 
 往下还能看到请求结果构成与版本速览：
@@ -4330,6 +4360,7 @@ url: https://pushy.reactnative.cn/docs/analytics.md
 ## 版本漏斗：从下发追到实际生效
 
 [![展开 3.6.2 的版本漏斗，查看原生包明细、累计激活设备以及下载和激活时延](/images/analytics/versions.webp)](/images/analytics/versions.webp)
+
 每个热更版本独立展示**下发 → 下载成功 → 激活 → 回滚**的数据，并列显示失败次数、累计激活率和回滚率。可筛选热更版本或原生包；展开一行，就能继续查看：
 
 - **原生包明细**：比较同一个热更在不同原生包上的下发、下载、激活、失败与回滚。
@@ -4341,31 +4372,33 @@ url: https://pushy.reactnative.cn/docs/analytics.md
 
 ### 正确理解几个比率
 
-| 指标    | 计算口径                    | 如何解读                                        |
-| ----- | ----------------------- | ------------------------------------------- |
-| 累计激活率 | 累计激活设备 ÷ 累计下载设备         | 两者均为该版本跨日去重的累计值，不随上方天数变化                    |
-| 覆盖率   | 累计激活该版本的设备 ÷ 今日活跃设备     | 是累计设备与今日活跃规模的对比，不是「今日设备中有多少运行此版本」，可能超过 100% |
-| 下载成功率 | 下载成功事件 ÷（下载成功 + 下载失败事件） | 按所选窗口的事件次数计算                                |
-| 回滚率   | 回滚事件 ÷（激活成功 + 回滚事件）     | 看启动结果中回滚的比例，结合样本量判断                         |
+| 指标 | 计算口径 | 如何解读 |
+| - | - | - |
+| 累计激活率 | 累计激活设备 ÷ 累计下载设备 | 两者均为该版本跨日去重的累计值，不随上方天数变化 |
+| 覆盖率 | 累计激活该版本的设备 ÷ 今日活跃设备 | 是累计设备与今日活跃规模的对比，不是「今日设备中有多少运行此版本」，可能超过 100% |
+| 下载成功率 | 下载成功事件 ÷（下载成功 + 下载失败事件） | 按所选窗口的事件次数计算 |
+| 回滚率 | 回滚事件 ÷（激活成功 + 回滚事件） | 看启动结果中回滚的比例，结合样本量判断 |
 
 窗口内的下载与激活事件可能不属于同一批设备，不宜直接相除作为转化率。累计激活率使用一致的累计去重口径。
 
 ## 流量画像：从访问节奏到网络与地区
 
 [![请求域名、IPv4 与 IPv6 占比，以及按省份和国家汇总的请求分布](/images/analytics/traffic.webp)](/images/analytics/traffic.webp)
+
 流量画像保留实时版本曲线，并增加多个互补维度：
 
-| 维度     | 可以回答的问题                              |
-| ------ | ------------------------------------ |
+| 维度 | 可以回答的问题 |
+| - | - |
 | 实时版本曲线 | 哪些热更包和原生包正在发起请求？可选择时间范围并查看曲线与 Top 分类 |
-| 小时分布   | 所选天数内，一天的哪些时段更新检查最密集？                |
-| 原生包    | 哪些安装版本仍有流量，各占多少，单日峰值设备数是多少？          |
-| 运营商    | 请求来自哪些网络类别？中国大陆以外统一归为「其他地区」          |
-| 请求域名   | 客户端通过哪些 Host 访问服务？                   |
-| IP 版本  | IPv4 与 IPv6 的请求各占多少？                 |
-| 地区分布   | 请求来自哪些省份或国家，各自的数量与占比是多少？             |
+| 小时分布 | 所选天数内，一天的哪些时段更新检查最密集？ |
+| 原生包 | 哪些安装版本仍有流量，各占多少，单日峰值设备数是多少？ |
+| 运营商 | 请求来自哪些网络类别？中国大陆以外统一归为「其他地区」 |
+| 请求域名 | 客户端通过哪些 Host 访问服务？ |
+| IP 版本 | IPv4 与 IPv6 的请求各占多少？ |
+| 地区分布 | 请求来自哪些省份或国家，各自的数量与占比是多少？ |
 
 [![小时分布与原生包、运营商构成](/images/analytics/traffic-hours.webp)](/images/analytics/traffic-hours.webp)
+
 地区面板单独支持**今日 / 近 7 天 / 近 30 天**。中国大陆按省级展示，其他地区按国家级展示；它统计的是完成的更新检查请求，不是设备定位。地区名称会随界面语言展示。
 
 原生包设备数采用所选窗口内的**单日峰值**，因为每日去重计数不能直接相加得到跨日去重设备数。
@@ -4373,11 +4406,13 @@ url: https://pushy.reactnative.cn/docs/analytics.md
 ## 失败诊断：把异常收敛到可排查的范围
 
 [![按版本筛选失败原因，显示原因次数、占比及相关事件类型](/images/analytics/failures.webp)](/images/analytics/failures.webp)
+
 页面汇总失败事件、最常见原因和失败率最高的系统版本。原因表同时展示**次数、占比、事件类型和受影响的热更版本**，可按热更版本筛选。
 
 已知原因包括超时、网络错误、磁盘空间不足、校验不一致、补丁应用失败、HTTP 错误、文件读写和解压失败等。未上报具体原因的事件会单独归类，避免把未知原因解释成某种故障。
 
 [![按系统版本和运营商比较下载成功、下载失败、补丁失败、激活、回滚及相应比率](/images/analytics/failure-dimensions.webp)](/images/analytics/failure-dimensions.webp)
+
 继续往下可按**操作系统版本**和**运营商**对比成功、失败与回滚，判断异常是否集中在某类环境。运营商事件当前没有热更版本维度，筛选单个版本时该表会说明限制，不会展示未经筛选的数据来代替。
 
 需要进一步检查 JavaScript 异常时，可进入「健康度」中的 [JS 报错监控](https://pushy.reactnative.cn/docs/errors.md)，查看聚合错误、运行环境和还原后的源码堆栈。
@@ -4411,6 +4446,7 @@ url: https://pushy.reactnative.cn/docs/errors.md
 在管理后台的[版本健康度](https://pushy-admin.reactnative.cn/#/version-health)页面选择应用，页面底部即是「JavaScript 报错」列表，点击任意一条打开详情：
 
 ![错误详情](/static/image/error-detail.b887d196ed.png)
+
 详情里包含：
 
 - **调用堆栈**：已还原到 `src/demo-crash.ts:18:17` 这样的原始位置与函数名，右上角标注还原了多少帧（`已还原 3 / 3 个堆栈帧`）
@@ -4536,6 +4572,7 @@ url: https://pushy.reactnative.cn/docs/bestpractice.md
 - 若因特殊原因仍在使用低于 `v2.20.0` 的旧版 CLI，对于同一份 Archive（其版本号、编译时间和内置 Bundle 已固定），可用不同选项多次导出 `.ipa`，选择体积最小的一份上传作为热更基准包：
 
 ![bitcode](/static/image/exportipa.91920cd4bf.png)
+
 ### Android 原生包优化(apk)
 
 - **优先升级 CLI**：使用新版 CLI（建议 `>= 2.29.4`）上传 APK 或 AAB 时，`.so` 动态库与 `.dex` 代码均已自动剔除，无需仅为了满足 Pushy 上传配额而手动拆分 ABI 上传。
@@ -4598,6 +4635,7 @@ $ npm run package:android:release
 自 v10.11.2 版本开始，可以使用以下两种快捷扫码方案来测试热更，而无需提前进行绑定：
 
 ![testqrcode](/static/image/testqrcode.24c22c1ebe.png)
+
 - 首先请添加测试用的 [DeepLink](https://pushy.reactnative.cn/docs/getting-started.md#%E6%B7%BB%E5%8A%A0%E6%B5%8B%E8%AF%95%E7%94%A8%E7%9A%84-deep-link) 功能
 
 先参考上述链接在原生端添加启用测试用的 [DeepLink](https://pushy.reactnative.cn/docs/getting-started.md#%E6%B7%BB%E5%8A%A0%E6%B5%8B%E8%AF%95%E7%94%A8%E7%9A%84-deep-link)，重新打包。JS 代码中无需任何改动，只需在上述界面中勾选“使用 Deep Link”，填入您应用的协议名，例如"pushy://"，然后使用系统相机或系统内置的扫一扫功能扫码（注意不能使用微信扫码），即可自动调起应用并触发更新。
@@ -4699,7 +4737,7 @@ url: https://pushy.reactnative.cn/docs/migrate-from-codepush.md
 本文面向正在使用 `react-native-code-push`（Microsoft CodePush）的 React Native 项目，说明如何把热更新迁移到 Pushy（npm 包名 `react-native-update`）：先对照两边的概念、API 和命令，再按步骤替换依赖与原生配置、发布第一个热更新，最后说明迁移期间需要注意的事项。
 
 :::tip 推荐做法
-如果你使用支持 Skills 的 AI 编程工具，可以先[安装 react-native-update Skill](https://pushy.reactnative.cn/docs/skills.md)，再让 AI 按本文的清单移除 CodePush 并完成 Pushy 接入，然后对照本文逐项校对改动。
+如果你使用 AI 编程工具，可以先复制[AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 AI 按本文的清单移除 CodePush 并完成 Pushy 接入，然后对照本文逐项校对改动。
 :::
 
 ## 背景：CodePush 已随 App Center 退役
@@ -4726,89 +4764,103 @@ CodePush 和 Pushy 最大的区别在于「热更新与原生包如何关联」�
 
 所以迁移后多了一个「上传原生包」的步骤，而且**上架分发的安装包必须和上传到 Pushy 的那一份完全一致**（服务器会比对编译时间戳），否则无法获取热更新，原因见[发布热更新](https://pushy.reactnative.cn/docs/publish.md)中「为什么重新打包后要先上传」一节。
 
-| CodePush                                        | Pushy                                             | 说明                                                                     |
-| ----------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------- |
-| App（通常 iOS、Android 各建一个）                        | 应用（iOS、Android、鸿蒙分别创建）                            | 用 `pushy createApp` 或 `pushy selectApp` 创建/选择，信息写入项目根目录的 `update.json` |
-| Deployment Key（写在 `Info.plist` / `strings.xml`） | `appKey`（写在 `update.json`，在 JS 中传给 `new Pushy()`） | Pushy 不需要在原生工程里配置 key                                                  |
-| Deployment（`Staging` / `Production`）            | 无 deployment 概念                                   | 测试用扫码/Deep Link 直接安装任意热更版本，线上用灰度控制范围，见下文                               |
-| Release（`v1`、`v2` 等 label）                      | 热更新版本（ppk 文件，含名称、描述和元信息）                          | 由 `pushy bundle` 生成并发布                                                 |
-| `targetBinaryVersion`                           | 绑定的原生包版本（`packageVersion`）                        | 可按单个版本、最低/最高版本或 semver 范围绑定                                            |
-| `--rollout` 百分比                                 | 灰度比例（`rollout`，1–100）                             | 同一原生包可同时有一个灰度版本和一个全量版本                                                 |
-| `--mandatory` 强制更新                              | 元信息（`metaInfo`）+ 自定义逻辑，或 `updateStrategy`         | Pushy 没有内置的「强制」标记，见[注意事项](#强制更新)                                       |
-| `rollback` / `promote`                          | 在管理后台或用 `pushy update` 重新绑定版本                     | 见[回滚](#回滚)                                                             |
+| CodePush | Pushy | 说明 |
+| - | - | - |
+| App（通常 iOS、Android 各建一个） | 应用（iOS、Android、鸿蒙分别创建） | 用 `pushy createApp` 或 `pushy selectApp` 创建/选择，信息写入项目根目录的 `update.json` |
+| Deployment Key（写在 `Info.plist` / `strings.xml`） | `appKey`（写在 `update.json`，在 JS 中传给 `new Pushy()`） | Pushy 不需要在原生工程里配置 key |
+| Deployment（`Staging` / `Production`） | 无 deployment 概念 | 测试用扫码/Deep Link 直接安装任意热更版本，线上用灰度控制范围，见下文 |
+| Release（`v1`、`v2` 等 label） | 热更新版本（ppk 文件，含名称、描述和元信息） | 由 `pushy bundle` 生成并发布 |
+| `targetBinaryVersion` | 绑定的原生包版本（`packageVersion`） | 可按单个版本、最低/最高版本或 semver 范围绑定 |
+| `--rollout` 百分比 | 灰度比例（`rollout`，1–100） | 同一原生包可同时有一个灰度版本和一个全量版本 |
+| `--mandatory` 强制更新 | 元信息（`metaInfo`）+ 自定义逻辑，或 `updateStrategy` | Pushy 没有内置的「强制」标记，见[注意事项](#强制更新) |
+| `rollback` / `promote` | 在管理后台或用 `pushy update` 重新绑定版本 | 见[回滚](#回滚) |
 
 ### 命令行
 
 App Center CLI（`appcenter codepush ...`）已随服务停用，下表 CodePush 一列以微软 code-push-server 自带的 CLI（命令名 `code-push-standalone`）为准。Pushy 的命令来自 `react-native-update-cli`，完整参数见[命令行工具](https://pushy.reactnative.cn/docs/cli.md)。
 
-| 用途          | CodePush（code-push-standalone）                     | Pushy                                                                                  |
-| ----------- | -------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 登录          | `login`                                            | `pushy login`                                                                          |
-| 创建应用        | `app add <appName>`                                | `pushy createApp --platform ios`                                                       |
-| 查看应用 / key  | `deployment ls <appName> -k`                       | `pushy apps`、`pushy selectApp`（或在网页管理端查看 appKey）                                       |
-| 上传原生基准包     | 无此步骤                                               | `pushy uploadIpa`、`pushy uploadApk`、`pushy uploadAab`、`pushy uploadApp`                |
-| 打包并发布热更新    | `release-react <appName> <platform> -d Production` | `pushy bundle --platform <ios/android/harmony>`                                        |
-| 发布时指定目标原生版本 | `--targetBinaryVersion`                            | `--packageVersion`、`--minPackageVersion`、`--maxPackageVersion`、`--packageVersionRange` |
-| 发布已打好的包     | —                                                  | `pushy publish <ppk 文件>`                                                               |
-| 调整灰度比例      | `patch <appName> <deploymentName> --rollout 50`    | `pushy update --versionId <id> --packageVersion <版本> --rollout 50`                     |
-| 回滚到上一版      | `rollback <appName> <deploymentName>`              | 把原生包重新绑定到之前的热更版本（管理后台拖拽，或 `pushy update`）                                              |
-| 查看历史版本      | `deployment history`                               | `pushy versions`、`pushy packages`                                                      |
+| 用途 | CodePush（code-push-standalone） | Pushy |
+| - | - | - |
+| 登录 | `login` | `pushy login` |
+| 创建应用 | `app add <appName>` | `pushy createApp --platform ios` |
+| 查看应用 / key | `deployment ls <appName> -k` | `pushy apps`、`pushy selectApp`（或在网页管理端查看 appKey） |
+| 上传原生基准包 | 无此步骤 | `pushy uploadIpa`、`pushy uploadApk`、`pushy uploadAab`、`pushy uploadApp` |
+| 打包并发布热更新 | `release-react <appName> <platform> -d Production` | `pushy bundle --platform <ios/android/harmony>` |
+| 发布时指定目标原生版本 | `--targetBinaryVersion` | `--packageVersion`、`--minPackageVersion`、`--maxPackageVersion`、`--packageVersionRange` |
+| 发布已打好的包 | — | `pushy publish <ppk 文件>` |
+| 调整灰度比例 | `patch <appName> <deploymentName> --rollout 50` | `pushy update --versionId <id> --packageVersion <版本> --rollout 50` |
+| 回滚到上一版 | `rollback <appName> <deploymentName>` | 把原生包重新绑定到之前的热更版本（管理后台拖拽，或 `pushy update`） |
+| 查看历史版本 | `deployment history` | `pushy versions`、`pushy packages` |
 
 ### 客户端 API
 
-| CodePush                                                                      | Pushy                                                                                                        | 说明                                                                  |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| `codePush(options)(App)` 高阶组件                                                 | `new Pushy({ appKey, ... })` + `<UpdateProvider client={pushyClient}>`                                       | 见[代码集成](https://pushy.reactnative.cn/docs/integration.md)           |
-| `checkFrequency: ON_APP_START`（默认）                                            | `checkStrategy: "onAppStart"`                                                                                | Pushy 默认值是 `"both"`（启动和回到前台都检查）                                     |
-| `checkFrequency: ON_APP_RESUME`                                               | `checkStrategy: "onAppResume"`                                                                               |                                                                     |
-| `checkFrequency: MANUAL`                                                      | `checkStrategy: null`，再手动调用 `checkUpdate()`                                                                  | `null` 需 v10.4.2+                                                   |
-| `installMode: IMMEDIATE`                                                      | `updateStrategy: "silentAndNow"`，或手动调用 `switchVersion()`                                                     | 下载后立即重启应用                                                           |
-| `installMode: ON_NEXT_RESTART`（默认）                                            | `updateStrategy: "silentAndLater"`，或手动调用 `switchVersionLater()`                                              | 下次冷启动时生效                                                            |
-| `installMode: ON_NEXT_RESUME` / `ON_NEXT_SUSPEND`、`minimumBackgroundDuration` | 无直接对应                                                                                                        | 如有需要，可在 `updateStrategy: null` 下自行监听 AppState 并调用 `switchVersion()` |
-| `updateDialog`                                                                | `updateStrategy: "alertUpdateAndIgnoreError"`（生产环境默认）                                                        | 用系统 alert 提示；完全自定义界面用 `updateStrategy: null` + `useUpdate()`        |
-| `codePush.sync()`                                                             | `checkUpdate()` → `downloadUpdate()` → `switchVersion()` / `switchVersionLater()`                            | 均可从 `useUpdate()` 中取得                                               |
-| `codePush.checkForUpdate()`                                                   | `checkUpdate()`，结果读 `useUpdate()` 的 `updateInfo`                                                             |                                                                     |
-| `codePush.notifyAppReady()`                                                   | 无需调用（`autoMarkSuccess` 默认开启）；手动时用 `markSuccess()`                                                            | 一般不建议手动标记                                                           |
-| `codePush.getUpdateMetadata()`                                                | `currentVersionInfo`（v10.31.2+）                                                                              | 返回当前热更版本的 `name`、`description`、`metaInfo`                           |
-| `codePush.restartApp()`                                                       | `restartApp()`（v10.28.2+）                                                                                    |                                                                     |
-| `codePush.disallowRestart()` / `allowRestart()`                               | `beforeReload` 回调返回 `false` 可取消一次重启（v10.42.2+）                                                               | 语义不完全相同，请按需评估                                                       |
-| `codePush.clearUpdates()`                                                     | `resetToPackagedBundle()`（v10.48.0+）                                                                         | 清空热更状态，回到安装包内置 bundle                                               |
-| `rollbackRetryOptions`                                                        | 无直接对应                                                                                                        | Pushy 不会自动重装已回滚过的版本                                                 |
-| `SyncStatus` 回调                                                               | `logger` 事件（`checking`、`downloading`、`downloadSuccess`、`rollback` 等）与 `useUpdate()` 的 `progress`、`lastError` | 见[API 参考](https://pushy.reactnative.cn/docs/api.md)                 |
+| CodePush | Pushy | 说明 |
+| - | - | - |
+| `codePush(options)(App)` 高阶组件 | `new Pushy({ appKey, ... })` + `<UpdateProvider client={pushyClient}>` | 见[代码集成](https://pushy.reactnative.cn/docs/integration.md) |
+| `checkFrequency: ON_APP_START`（默认） | `checkStrategy: "onAppStart"` | Pushy 默认值是 `"both"`（启动和回到前台都检查） |
+| `checkFrequency: ON_APP_RESUME` | `checkStrategy: "onAppResume"` | |
+| `checkFrequency: MANUAL` | `checkStrategy: null`，再手动调用 `checkUpdate()` | `null` 需 v10.4.2+ |
+| `installMode: IMMEDIATE` | `updateStrategy: "silentAndNow"`，或手动调用 `switchVersion()` | 下载后立即重启应用 |
+| `installMode: ON_NEXT_RESTART`（默认） | `updateStrategy: "silentAndLater"`，或手动调用 `switchVersionLater()` | 下次冷启动时生效 |
+| `installMode: ON_NEXT_RESUME` / `ON_NEXT_SUSPEND`、`minimumBackgroundDuration` | 无直接对应 | 如有需要，可在 `updateStrategy: null` 下自行监听 AppState 并调用 `switchVersion()` |
+| `updateDialog` | `updateStrategy: "alertUpdateAndIgnoreError"`（生产环境默认） | 用系统 alert 提示；完全自定义界面用 `updateStrategy: null` + `useUpdate()` |
+| `codePush.sync()` | `checkUpdate()` → `downloadUpdate()` → `switchVersion()` / `switchVersionLater()` | 均可从 `useUpdate()` 中取得 |
+| `codePush.checkForUpdate()` | `checkUpdate()`，结果读 `useUpdate()` 的 `updateInfo` | |
+| `codePush.notifyAppReady()` | 无需调用（`autoMarkSuccess` 默认开启）；手动时用 `markSuccess()` | 一般不建议手动标记 |
+| `codePush.getUpdateMetadata()` | `currentVersionInfo`（v10.31.2+） | 返回当前热更版本的 `name`、`description`、`metaInfo` |
+| `codePush.restartApp()` | `restartApp()`（v10.28.2+） | |
+| `codePush.disallowRestart()` / `allowRestart()` | `beforeReload` 回调返回 `false` 可取消一次重启（v10.42.2+） | 语义不完全相同，请按需评估 |
+| `codePush.clearUpdates()` | `resetToPackagedBundle()`（v10.48.0+） | 清空热更状态，回到安装包内置 bundle |
+| `rollbackRetryOptions` | 无直接对应 | Pushy 不会自动重装已回滚过的版本 |
+| `SyncStatus` 回调 | `logger` 事件（`checking`、`downloading`、`downloadSuccess`、`rollback` 等）与 `useUpdate()` 的 `progress`、`lastError` | 见[API 参考](https://pushy.reactnative.cn/docs/api.md) |
 
 ## 迁移步骤
 
 下面的步骤以「已有一个接入了 CodePush 的 React Native 工程」为起点。迁移需要发布新的原生包，建议在一个新的原生版本号上完成。
 
-
 ### 移除 react-native-code-push
+
 在项目根目录卸载依赖：
+
 ```bash
 npm uninstall react-native-code-push
 ```
+
 然后清理原生侧的 CodePush 配置。CodePush 的接入方式随 RN 版本和项目历史有所不同，请以你项目里实际存在的内容为准，逐项检查：
+
 **iOS**
+
 - `AppDelegate`（或你的 `bundleURL` 所在文件）中的 `#import <CodePush/CodePush.h>`，以及 `return [CodePush bundleURL];`（Swift 项目中为对应的 `CodePush.bundleURL()` 调用）。下一步会把它替换为 Pushy 的写法。
 - `Info.plist` 中的 `CodePushDeploymentKey`，以及可能存在的 `CodePushServerURL`（自建 code-push-server 时使用）、`CodePushPublicKey`（代码签名时使用）。
 - 如果是 RN 0.60 以下手动在 `Podfile` 中添加过 `pod 'CodePush', ...`，一并删除。修改后在 `ios` 目录重新执行 `pod install`。
+
 **Android**
+
 - `android/app/build.gradle` 中的 `apply from: "../../node_modules/react-native-code-push/android/codepush.gradle"`。
 - `android/settings.gradle` 中手动添加过的 `include ':react-native-code-push'` 和对应的 `projectDir` 配置（RN 0.60 以上的自动链接项目一般没有）。
 - `MainApplication` 中的 `import com.microsoft.codepush.react.CodePush` 和返回 `CodePush.getJSBundleFile()` 的 `getJSBundleFile` 覆盖。
 - `res/values/strings.xml` 中的 `CodePushDeploymentKey`，以及可能存在的 `CodePushServerUrl`、`CodePushPublicKey`。
+
 **JS**
+
 - 删除所有 `import codePush from "react-native-code-push"`，以及根组件外的 `codePush(...)(App)` 包裹和 `codePush.sync()` 调用。下文会用 Pushy 的写法替换。
+
 :::warning
 不要让 CodePush 和 Pushy 同时生效。两者都通过接管 `bundleURL` / `getJSBundleFile` 来加载热更新 bundle，同时保留会导致加载哪个 bundle 不可预期。
 :::
+
 ### 安装 react-native-update 并完成原生配置
+
 按[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)安装命令行工具和 `react-native-update`，并完成各平台的原生配置。对于 CodePush 迁移来说，关键是把上一步删掉的 bundle 入口换成 Pushy 的：
+
 ```bash
 npm i -g react-native-update-cli
 npm i react-native-update
 cd ios && pod install
 ```
+
 iOS（Objective-C 示例；Swift、RN 0.88 起的 `SceneDelegate` 写法见[配置 Bundle URL](https://pushy.reactnative.cn/docs/getting-started.md#%E9%85%8D%E7%BD%AE-bundle-url)）：
+
 ```diff
 -#import <CodePush/CodePush.h>
 +#import "RCTPushy.h"
@@ -4823,7 +4875,9 @@ iOS（Objective-C 示例；Swift、RN 0.88 起的 `SceneDelegate` 写法见[配�
  #endif
  }
 ```
+
 Android（Kotlin，RN 0.81 或以下的 `DefaultReactNativeHost` 写法；RN 0.82 起改为给 `getDefaultReactHost` 传入 `jsBundleFilePath = UpdateContext.getBundleUrl(this)`，见[配置 Bundle URL](https://pushy.reactnative.cn/docs/getting-started.md#%E9%85%8D%E7%BD%AE-bundle-url)）：
+
 ```diff
 -import com.microsoft.codepush.react.CodePush
 +import cn.reactnative.modules.update.UpdateContext
@@ -4836,22 +4890,32 @@ Android（Kotlin，RN 0.81 或以下的 `DefaultReactNativeHost` 写法；RN 0.8
 +    return UpdateContext.getBundleUrl(this@MainApplication)
 +}
 ```
+
 同时请按安装配置页完成这几项 CodePush 没有要求、但 Pushy 需要的设置：
+
 - Android 在 `android/app/build.gradle` 的 release 配置中[关闭 `crunchPngs`](https://pushy.reactnative.cn/docs/getting-started.md#%E7%A6%81%E7%94%A8-android-%E7%9A%84-crunch-%E4%BC%98%E5%8C%96)，否则会影响增量补丁生成；
 - 使用 `react-native-screens` 时，按文档覆盖 Android `MainActivity` 的 `onCreate`，避免热更后重启白屏；
 - 建议添加[测试用的 Deep Link](https://pushy.reactnative.cn/docs/getting-started.md#%E6%B7%BB%E5%8A%A0%E6%B5%8B%E8%AF%95%E7%94%A8%E7%9A%84-deep-link)，用来替代 CodePush 的 Staging deployment 做发布前测试（见下文）；
 - 鸿蒙项目按文档完成 Harmony 部分的配置。
+
 Expo 项目要求 Expo 50 或以上并通过 `npx expo prebuild` 预构建，且不要同时安装 `expo-updates`。
+
 ### 登录并创建应用
+
 在 [Pushy 管理后台](https://pushy-admin.reactnative.cn)注册账号后，在项目根目录登录并按平台分别创建应用：
+
 ```bash
 pushy login
 pushy createApp --platform ios
 pushy createApp --platform android
 ```
+
 完成后项目根目录会生成 `update.json`，其中包含各平台的 `appId` 和 `appKey`，可以提交到 Git；登录生成的 `.update` 文件则不要提交。详见[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)中的「登录与创建应用」。
+
 ### 替换 JS 代码
+
 以一个典型的 CodePush 接入为例：
+
 ```js
 // 迁移前（CodePush）
 import codePush from "react-native-code-push";
@@ -4863,7 +4927,9 @@ const codePushOptions = {
 
 export default codePush(codePushOptions)(App);
 ```
+
 对应的 Pushy 写法：
+
 ```js
 // 迁移后（Pushy）
 import { Platform } from "react-native";
@@ -4886,33 +4952,50 @@ export default function Root() {
   );
 }
 ```
+
 如果原来是用 `codePush.sync()` 手动控制流程、自己画更新界面，可以设置 `updateStrategy: null`，在 `UpdateProvider` 的子组件中通过 `useUpdate()` 取得 `checkUpdate`、`downloadUpdate`、`switchVersion`、`switchVersionLater`、`updateInfo`、`progress` 等自行组合，完整示例见[代码集成](https://pushy.reactnative.cn/docs/integration.md)中的「自定义更新界面」。注意 `useUpdate()` 只能在 `UpdateProvider` 的子组件里调用。
+
 Pushy 默认在开发环境（`__DEV__`）中不检查更新；即便打开 `debug: true`，也只能检查和下载，实际应用热更新必须在 release 包中进行。
+
 ### 打包并上传原生基准包
+
 这是 CodePush 没有、但 Pushy 必需的一步。先**提高原生版本号**（iOS 的 `CFBundleShortVersionString`、Android 的 `versionName`），按正常流程打 release 包，然后上传：
+
 ```bash
 pushy uploadIpa <ipa 文件>
 pushy uploadApk android/app/build/outputs/apk/release/app-release.apk
 # 如果实际分发的是 aab：
 pushy uploadAab android/app/build/outputs/bundle/release/app-release.aab
 ```
+
 上传后再把**同一份**安装包提交到应用商店或分发渠道。以后只要重新打原生包，都要先改版本号、再上传，最后分发。同时产出 apk 和 aab、iOS 不要重新 archive 等细节，见[发布热更新](https://pushy.reactnative.cn/docs/publish.md)。
+
 ### 发布第一个热更新
+
 修改一处 JS 代码后执行：
+
 ```bash
 pushy bundle --platform android
 ```
+
 按提示发布并绑定原生包即可；也可以一条命令完成打包、发布和绑定（需 cli v1.46.1+）：
+
 ```bash
 pushy bundle --platform android --name "1.0.1" --description "首个 Pushy 热更新" --packageVersion "2.0.0"
 ```
+
 其中 `--packageVersion` 换成你刚上传的原生版本号，作用类似 CodePush 的 `--targetBinaryVersion`；需要一次绑定多个原生版本时可改用 `--packageVersionRange`。绑定后服务器会在几秒内生成增量补丁。
+
 ### 测试与灰度验证
+
 CodePush 常用 `Staging` deployment 做发布前测试。在 Pushy 中，推荐用管理后台的测试二维码：配置好测试用 Deep Link 后，用系统相机扫描某个热更版本的二维码，即可在与线上用户完全一致的 release 包上安装该版本，**无需先绑定、也不影响线上用户**，详见[测试与回滚](https://pushy.reactnative.cn/docs/bestpractice.md#%E6%B5%8B%E8%AF%95%E4%B8%8E%E5%9B%9E%E6%BB%9A)。如果应用自带扫码功能，也可以用 [`parseTestQrCode`](https://pushy.reactnative.cn/docs/api.md) 实现。
+
 测试通过后，先以较小比例灰度发布，观察版本健康度和[数据分析](https://pushy.reactnative.cn/docs/analytics.md)，再逐步扩大到 100%：
+
 ```bash
 pushy update --platform android --versionId <热更版本 id> --packageVersion "2.0.0" --rollout 10
 ```
+
 灰度的工作原理和注意事项见[灰度发布](https://pushy.reactnative.cn/docs/publish.md#%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)。同一原生包同时保留一个灰度版本和一个全量版本需要客户端 `react-native-update` v10.32.0+、cli v2.4.0+。
 
 ## 注意事项
@@ -4972,8 +5055,8 @@ Expo 项目要做热更新（OTA），常见的选择有两个：Expo 官方的 
 
 本页先说明 Pushy 在 Expo 项目中是如何工作的，再给出两者的客观对比和选型建议，最后列出接入步骤。具体的原生配置、代码集成与发布命令请以[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)、[代码集成](https://pushy.reactnative.cn/docs/integration.md)和[发布热更新](https://pushy.reactnative.cn/docs/publish.md)为准，本页只做串联和 Expo 相关的补充。
 
-:::tip 推荐先用 Skill 自动接入
-如果你使用支持 Skills 的 AI 编程工具，可以先[安装 react-native-update Skill](https://pushy.reactnative.cn/docs/skills.md)。它覆盖 Expo prebuild 工程的接入流程，并会检查 `expo-updates` 冲突、原生目录是否已经生成等常见问题。
+:::tip 推荐先用 AI 自动接入
+如果你使用 Claude Code、Cursor 等 AI 编程工具，可以先复制[AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 AI 按最新文档改造工程，并检查 `expo-updates` 冲突。
 :::
 
 ## Pushy 在 Expo 项目中如何工作
@@ -5018,18 +5101,18 @@ Expo 项目要做热更新（OTA），常见的选择有两个：Expo 官方的 
 
 下表只比较热更新相关的能力。EAS Update 一侧的信息来自 Expo 官方文档（[How EAS Update works](https://docs.expo.dev/eas-update/how-it-works/)、[Bundle diffing](https://docs.expo.dev/eas-update/bundle-diffing/)、[Rollouts](https://docs.expo.dev/eas-update/rollouts/)、[Error recovery](https://docs.expo.dev/eas-update/error-recovery/)、[Standalone service](https://docs.expo.dev/eas-update/standalone-service/)、[Pricing](https://expo.dev/pricing)），产品会持续迭代，请以官方最新说明为准。
 
-| 对比项                | Pushy（react-native-update）                                                                                                                                        | EAS Update（expo-updates）                                                                                                                        |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **JS bundle 增量**   | 基于 hdiff 的差量补丁，并针对 Hermes 字节码做了专项优化；首次热更新即可基于安装包内置的 bundle 计算差量                                                                                                   | 支持基于 bsdiff 的 bundle diffing（需 SDK 55+，SDK 56 起默认开启）；仅在补丁明显更小时下发补丁，否则下发完整 bundle；基于安装包内置 bundle 的补丁在 SDK 58+ 配合 EAS Build 自动启用，SDK 57 及以下为实验性选项 |
-| **图片等资源**          | 只下发有变化的资源                                                                                                                                                         | 只下载设备上尚未拥有的资源                                                                                                                                   |
-| **分发网络**           | 国内使用阿里云 CDN，海外使用 Cloudflare                                                                                                                                       | Expo 托管的全球服务；官方文档未针对中国大陆网络做专门说明，建议在目标用户网络下实测                                                                                                    |
-| **计费方式**           | 提供免费版，按套餐计费，CDN 流量不单独计费，详见[价格页](https://pushy.reactnative.cn/pricing.md)与 [EAS Update 价格对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md)                | 提供免费额度；付费套餐按月活用户（MAU）计费，超出套餐带宽另行计费，详见 [Expo 价格页](https://expo.dev/pricing)                                                                      |
-| **灰度发布**           | 按比例灰度，按设备 UUID 哈希稳定分组，可与全量版本并存，见[灰度发布](https://pushy.reactnative.cn/docs/publish.md#%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)                                         | 支持按百分比灰度单个更新，也支持按分支（branch）灰度                                                                                                                   |
-| **出错回滚**           | 新版本启动崩溃自动回滚；可在后台暂停热更、改绑到旧版本；JS 无法运行时还可通过[强制启动（救砖）](https://pushy.reactnative.cn/docs/publish.md#%E5%BC%BA%E5%88%B6%E5%90%AF%E5%8A%A8%E6%95%91%E7%A0%96)由原生侧拉取修复版本 | 首屏渲染前出错时会标记该更新失败并回退到之前成功的更新；首屏渲染后出错则不再回退、只能向前修复；服务端可回滚灰度或回退到内置版本                                                                                |
-| **是否需要 EAS Build** | 不需要，本地编译、EAS Build 或其他 CI 均可                                                                                                                                      | 不强制，官方说明可脱离 EAS Build 单独使用，但需自行配置 channel，部分依赖构建信息的功能不可用                                                                                        |
-| **鸿蒙（HarmonyOS）**  | 第一方支持，见[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)中的 Harmony 部分                                                                                  | `expo-updates` 仅支持 iOS 和 Android                                                                                                                |
-| **Expo Go**        | 不支持，需要 prebuild 后自行编译                                                                                                                                             | 可配合 development build 预览更新                                                                                                                      |
-| **客户端与工具**         | 客户端、命令行工具与管理界面代码开源                                                                                                                                                | `expo-updates` 客户端开源，服务端为 Expo 托管服务                                                                                                             |
+| 对比项 | Pushy（react-native-update） | EAS Update（expo-updates） |
+| - | - | - |
+| **JS bundle 增量** | 基于 hdiff 的差量补丁，并针对 Hermes 字节码做了专项优化；首次热更新即可基于安装包内置的 bundle 计算差量 | 支持基于 bsdiff 的 bundle diffing（需 SDK 55+，SDK 56 起默认开启）；仅在补丁明显更小时下发补丁，否则下发完整 bundle；基于安装包内置 bundle 的补丁在 SDK 58+ 配合 EAS Build 自动启用，SDK 57 及以下为实验性选项 |
+| **图片等资源** | 只下发有变化的资源 | 只下载设备上尚未拥有的资源 |
+| **分发网络** | 国内使用阿里云 CDN，海外使用 Cloudflare | Expo 托管的全球服务；官方文档未针对中国大陆网络做专门说明，建议在目标用户网络下实测 |
+| **计费方式** | 提供免费版，按套餐计费，CDN 流量不单独计费，详见[价格页](https://pushy.reactnative.cn/pricing.md)与 [EAS Update 价格对比](https://pushy.reactnative.cn/expo-pricing-vs-pushy.md) | 提供免费额度；付费套餐按月活用户（MAU）计费，超出套餐带宽另行计费，详见 [Expo 价格页](https://expo.dev/pricing) |
+| **灰度发布** | 按比例灰度，按设备 UUID 哈希稳定分组，可与全量版本并存，见[灰度发布](https://pushy.reactnative.cn/docs/publish.md#%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83) | 支持按百分比灰度单个更新，也支持按分支（branch）灰度 |
+| **出错回滚** | 新版本启动崩溃自动回滚；可在后台暂停热更、改绑到旧版本；JS 无法运行时还可通过[强制启动（救砖）](https://pushy.reactnative.cn/docs/publish.md#%E5%BC%BA%E5%88%B6%E5%90%AF%E5%8A%A8%E6%95%91%E7%A0%96)由原生侧拉取修复版本 | 首屏渲染前出错时会标记该更新失败并回退到之前成功的更新；首屏渲染后出错则不再回退、只能向前修复；服务端可回滚灰度或回退到内置版本 |
+| **是否需要 EAS Build** | 不需要，本地编译、EAS Build 或其他 CI 均可 | 不强制，官方说明可脱离 EAS Build 单独使用，但需自行配置 channel，部分依赖构建信息的功能不可用 |
+| **鸿蒙（HarmonyOS）** | 第一方支持，见[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)中的 Harmony 部分 | `expo-updates` 仅支持 iOS 和 Android |
+| **Expo Go** | 不支持，需要 prebuild 后自行编译 | 可配合 development build 预览更新 |
+| **客户端与工具** | 客户端、命令行工具与管理界面代码开源 | `expo-updates` 客户端开源，服务端为 Expo 托管服务 |
 
 关于鸿蒙需要说明一点：Expo 本身不面向鸿蒙构建。如果你的 React Native 应用同时有鸿蒙版本（基于 React Native for OpenHarmony），Pushy 可以用同一套服务和命令行管理 iOS、Android 与鸿蒙三端的热更新；鸿蒙端的接入方式与 Expo 无关，按[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)中的 Harmony 部分进行即可。
 
@@ -5059,14 +5142,18 @@ Expo 项目要做热更新（OTA），常见的选择有两个：Expo 官方的 
 
 以下是 Expo 项目接入 Pushy 的主线，每一步的细节请点开对应文档。
 
-
 ### 确认 Expo 版本并移除 expo-updates
+
 确认 `expo` 为 SDK 50 或更高版本（使用新架构建议 51+）。如果项目已经安装了 `expo-updates`，先移除：
+
 ```bash
 npm uninstall expo-updates
 ```
+
 `app.json` 中仅供 `expo-updates` 使用的配置（如 `updates`、`runtimeVersion`）可以一并删掉。若此前用 EAS Build 发布过带 channel 的构建，`eas.json` 中的 channel 设置也不再需要。
+
 ### 安装 react-native-update 与命令行工具
+
 ```bash
 # 全局安装命令行工具
 npm i -g react-native-update-cli
@@ -5074,7 +5161,9 @@ npm i -g react-native-update-cli
 # 在项目中安装热更新模块
 npm i react-native-update
 ```
+
 ### 预构建原生工程
+
 ```bash
 npx expo prebuild
 
@@ -5084,18 +5173,29 @@ npx expo prebuild
 # 进入 iOS 目录安装 iOS 模块
 cd ios && pod install
 ```
+
 Bundle URL 会由 Expo 模块自动接管，无需手改。然后按[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)补齐 Android 关闭 `crunchPngs`、`MainActivity`（如使用 `react-native-screens`）和测试用 Deep Link 等步骤，并在其中的「登录与创建应用」一节创建应用、生成 `update.json`。
+
 ### 集成代码
+
 按[代码集成](https://pushy.reactnative.cn/docs/integration.md)，从 `update.json` 读取 `appKey`，创建 `Pushy` 客户端并用 `UpdateProvider` 包裹根组件。使用 Expo Router 时，可以在根布局（如 `app/_layout.tsx`）中包裹。
+
 ### 准备 index.js 入口
+
 `pushy bundle` 检测到 Expo 项目时会自动调用 `expo export:embed` 打包，默认入口文件为 `index.js`。使用 Expo Router 等没有 `index.js` 的项目，需要新建一个 `index.js` 引用框架入口，例如：
+
 ```js
 import "expo-router/entry";
 ```
+
 详见[发布热更新](https://pushy.reactnative.cn/docs/publish.md#%E5%8F%91%E5%B8%83%E7%83%AD%E6%9B%B4%E6%96%B0%E7%89%88%E6%9C%AC)中的说明。
+
 ### 编译 release 包并上传基准版本
+
 用本地编译或 EAS Build 生成 release 包，然后用 `pushy uploadIpa`、`pushy uploadApk` 或 `pushy uploadAab` 上传。**上传的必须是最终分发给用户的同一个文件**，否则服务端无法确认设备上的原生包，差量补丁也无法生成。使用 EAS Build 时，请下载构建产物后再上传，并用同一个产物提交商店。
+
 ### 发布热更新
+
 修改 JS 代码或图片后，运行 `pushy bundle --platform <ios|android>` 生成并上传热更新包，再绑定到对应的原生包版本即可。可以先用[扫码测试](https://pushy.reactnative.cn/docs/bestpractice.md#%E6%B5%8B%E8%AF%95%E4%B8%8E%E5%9B%9E%E6%BB%9A)验证，再通过[灰度发布](https://pushy.reactnative.cn/docs/publish.md#%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)逐步放量。命令参数见[命令行工具](https://pushy.reactnative.cn/docs/cli.md)。
 
 ## 常见问题
@@ -5255,8 +5355,8 @@ Pushy（npm 包 `react-native-update`）第一方支持鸿蒙：同一套 React 
 
 本页把鸿蒙相关的内容集中在一处，按「背景 → 原生配置 → 代码集成 → 发布原生基准包 → 发布热更新 → 原生侧接口 → 常见问题」的顺序组织。各步骤的权威说明仍以[安装配置](https://pushy.reactnative.cn/docs/getting-started.md#harmony)、[代码集成](https://pushy.reactnative.cn/docs/integration.md)和[发布热更新](https://pushy.reactnative.cn/docs/publish.md#harmony)为准，本页与之保持一致，并补充鸿蒙特有的注意事项。
 
-:::tip 推荐优先使用 Skill 自动接入
-如果你使用支持 Skills 的 AI 编程工具，可以先完成[安装与使用 Skill](https://pushy.reactnative.cn/docs/skills.md)，让 AI 根据工程自动完成依赖安装和原生配置，再用本页作为校对清单。
+:::tip 推荐优先用 AI 自动接入
+如果你使用 AI 编程工具，可以先[复制 AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 AI 根据工程完成依赖安装和原生配置，再用本页作为校对清单。
 :::
 
 ## React Native 如何运行在鸿蒙上
@@ -5295,17 +5395,22 @@ HarmonyOS NEXT（纯血鸿蒙）不再兼容 Android 应用，原生开发使用
 
 以下配置与[安装配置 - Harmony](https://pushy.reactnative.cn/docs/getting-started.md#harmony)一节完全相同，这里逐项说明每一步的作用。
 
-
 ### 编译 C++ 胶水代码
+
 在 `harmony/entry/src/main/cpp/CMakeLists.txt` 中，`add_library(rnoh_app ...)` 之后增加：
+
 ```cmake
 set(PUSHY_CPP_DIR "${NODE_MODULES}/react-native-update/harmony/pushy/src/main/cpp")
 target_include_directories(rnoh_app PRIVATE "${PUSHY_CPP_DIR}")
 target_sources(rnoh_app PRIVATE "${PUSHY_CPP_DIR}/PushyTurboModule.cpp")
 ```
+
 Pushy 的 RNOH TurboModule 胶水代码直接编译进 `rnoh_app`，负责补丁合成的原生库则由 `pushy.har` 提供。
+
 ### 注册 C++ 侧 Package
+
 在 `harmony/entry/src/main/cpp/PackageProvider.cpp` 中加入 `PushyPackage`：
+
 ```cpp
 #include "RNOH/PackageProvider.h"
 #include "PushyPackage.h"
@@ -5317,17 +5422,25 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
     };
 }
 ```
+
 如果工程里已有其他 Package，把 `std::make_shared<PushyPackage>(ctx)` 追加到返回列表中即可。
+
 ### 添加 har 依赖
+
 在 `harmony/entry/oh-package.json5` 中增加：
+
 ```json5
 "dependencies": {
   "pushy": "file:../../node_modules/react-native-update/harmony/pushy.har",
 }
 ```
+
 依赖名 `pushy` 会在后面的 ArkTS 代码和 hvigor 插件中用到。如果你改成了其他名字，后续 import 路径要一并修改。
+
 ### 注册 hvigor 插件
+
 在 `harmony/hvigor/hvigor-config.json5` 中增加：
+
 ```json5
 {
   dependencies: {
@@ -5335,7 +5448,9 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
   },
 }
 ```
+
 然后在 `harmony/entry/hvigorfile.ts` 中启用插件：
+
 ```ts
 import {hapTasks} from '@ohos/hvigor-ohos-plugin';
 import {reactNativeUpdatePlugin} from 'pushy/hvigor-plugin';
@@ -5347,9 +5462,13 @@ export default {
   ] /* Custom plugin to extend the functionality of Hvigor. */,
 };
 ```
+
 这个插件在构建时向 `entry/src/main/resources/rawfile/meta.json` 写入编译时间戳 `pushy_build_time` 和 `AppScope/app.json5` 中的 `versionName`，服务端靠它们识别原生包。它只在 `assemble` 类构建（包括 DevEco 的 Build 与 Run）时执行，IDE 同步和 `clean` 不会改写该文件；**debug 构建写入的时间戳固定为 `0`**，只有 release 构建才会写入真实时间，这一点在[发布原生基准包](#发布原生基准包)时很关键。插件应放在模块级的 `entry/hvigorfile.ts` 中，而不是工程根目录的 hvigorfile。
+
 ### 注册 ArkTS 侧 Package
+
 `harmony/entry/src/main/ets/RNPackagesFactory.ts`：
+
 ```ts
 import type {
   RNPackageContext,
@@ -5361,9 +5480,13 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
   return [new PushyPackage(ctx)];
 }
 ```
+
 已有其他 RNPackage 时同样只需追加 `new PushyPackage(ctx)`。
+
 ### 用 Pushy 加载 bundle
+
 在 `harmony/entry/src/main/ets/pages/Index.ets` 中，把 `PushyFileJSBundleProvider` 加入 `AnyJSBundleProvider` 的列表，放在内置 bundle 的 `ResourceJSBundleProvider` 之前：
+
 ```ts
 // ↓↓↓请注意不要少了这句import
 import { PushyFileJSBundleProvider } from 'pushy/src/main/ets/PushyFileJSBundleProvider';
@@ -5381,7 +5504,9 @@ jsBundleProvider: new TraceJSBundleProviderDecorator(
   ]),
   this.rnohCoreContext.logger),
 ```
+
 完整的 `Index.ets` 示例见[安装配置](https://pushy.reactnative.cn/docs/getting-started.md#harmony)。`AnyJSBundleProvider` 按顺序尝试：有已生效的热更新时由 `PushyFileJSBundleProvider` 加载热更新版本，否则回落到应用内置的 `bundle.harmony.js`。这也是热更新「重启后回滚」最常见的原因——如果没有正确接入这个 provider，下载的更新永远不会被加载。
+
 内置 bundle 的文件名必须保持为 `bundle.harmony.js`：命令行工具打包、上传原生包解析内置 bundle、生成增量补丁时都按这个固定文件名匹配。
 
 ## 代码集成
@@ -5432,22 +5557,32 @@ $ pushy selectApp --platform harmony
 
 热更新的增量补丁是基于用户设备上的原生包计算的，所以每个对外分发的鸿蒙原生包都要先上传到 Pushy 登记。流程与[发布热更新 - Harmony](https://pushy.reactnative.cn/docs/publish.md#harmony)一致：
 
-
 ### 生成内置 bundle
+
 在项目根目录执行：
+
 ```bash
 $ pushy bundle --platform harmony --no-interactive
 ```
+
 鸿蒙平台下，命令行会调用 `react-native bundle-harmony` 打包，除生成 ppk 外，还会把 `bundle.harmony.js` 复制到 `harmony/entry/src/main/resources/rawfile/`，把图片等资源复制到同目录的 `assets/` 下（sourcemap 不会复制进去），这样接下来编译的原生包就内置了最新的 JS。`--no-interactive` 表示打包后不询问是否发布，适合只为原生包准备内置 bundle 的场景。示例工程的 `npm run build` 就是这条命令。
+
 ### 以 release 模式编译 .app
+
 在 DevEco Studio 中通过 Build => Build Hap(s)/App(s) => Build App(s) 编译，产物位于 `harmony/build/outputs/default/harmony-default-unsigned.app`（实际文件名随工程名与签名配置变化）。
+
 请确认构建模式为 **release**。前面提到 hvigor 插件在 debug 构建中写入的编译时间戳为 `0`，这样的包上传时会因为取不到编译时间戳而失败。
+
 ### 上传 .app
+
 ```bash
 $ pushy uploadApp harmony/build/outputs/default/harmony-default-unsigned.app
 ```
+
 `AppScope/app.json5` 中的 `versionName` 会被记录为原生版本号 `packageVersion`。上传前可以用 `pushy parseApp <app文件>` 查看命令行从包中解析出的版本号与编译时间戳。`.app` 内部嵌套的 hap 会被自动解析，不需要单独上传 hap。
+
 ### 分发同一个包
+
 之后向华为应用市场提交，或用 `hdc` 安装到设备测试的，都必须是**刚才上传的这一个包**。如果修改了原生代码或配置需要重新打包，请先修改 `versionName`，再重新编译并 `uploadApp`。否则同版本号、不同编译时间戳的包会[无法获取热更新](https://pushy.reactnative.cn/docs/faq.md#%E7%83%AD%E6%9B%B4%E6%96%B0%E6%8A%A5%E9%94%99%E7%83%AD%E6%9B%B4%E6%96%B0%E5%B7%B2%E6%9A%82%E5%81%9C%E5%8E%9F%E5%9B%A0%E7%BC%96%E8%AF%91%E6%97%B6%E9%97%B4%E6%88%B3%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%AE%B0%E5%BD%95%E4%B8%8D%E4%B8%80%E8%87%B4)。原理可参考[为什么重新打包后要先上传](https://pushy.reactnative.cn/docs/publish.md#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%87%8D%E6%96%B0%E6%89%93%E5%8C%85%E5%90%8E%E8%A6%81%E5%85%88%E4%B8%8A%E4%BC%A0)。
 
 ## 发布热更新
@@ -5752,9 +5887,10 @@ url: https://pushy.reactnative.cn/docs/brownfield.md
 
 ## 混编接入步骤
 
-
 ### 安装依赖
+
 在 React Native 项目根目录下运行：
+
 ```bash
 # 先全局安装命令行工具
 npm i -g react-native-update-cli
@@ -5762,17 +5898,23 @@ npm i -g react-native-update-cli
 # 然后在项目目录中安装热更新模块
 npm i react-native-update
 ```
+
 请确认 AAR 中包含了 `react-native-update` 的 Android 模块。如果自动 link 没有把它加入你的 library 模块，请手动添加：
+
 ```groovy
 dependencies {
     api project(":react-native-update")
 }
 ```
+
 :::warning
 如果 `PackageList(application).packages` 中已经包含 `UpdatePackage()`，请不要重复添加。
 :::
+
 ### 在 AAR 模块中注册 UpdatePackage
+
 JS 接口依赖 Android 原生模块。请在 AAR 模块创建 package 列表的位置确认已包含 `UpdatePackage`：
+
 ```kotlin
 import cn.reactnative.modules.update.UpdatePackage
 import com.facebook.react.PackageList
@@ -5782,8 +5924,11 @@ val packages = PackageList(application).packages.apply {
   add(UpdatePackage())
 }
 ```
+
 ### 新架构：配置 ReactHost
+
 对于 RN 0.82 及以上版本，或任何通过 `ReactHost`／`getDefaultReactHost` 初始化 React Native 的混编模块，请把 Pushy 提供的 bundle 路径传给 `jsBundleFilePath`：
+
 ```kotlin
 package com.yourapp.reactnativeapp
 
@@ -5833,10 +5978,15 @@ object ReactNativeHostManager {
   fun getReactHost(): ReactHost? = reactHost
 }
 ```
+
 `assets://index.android.bundle` 是尚未应用任何热更新时使用的内置 bundle，请改成 AAR 中实际打包的 bundle 文件名。
+
 ### 在宿主 Application 中暴露 ReactHost
+
 新架构下，热更新完成后调用 `switchVersion()` 或 `restartApp()` 重载 RN 运行时，Pushy 需要找到当前活动的 `ReactHost`。
+
 如果宿主 `Activity` 不是 `ReactActivity`，宿主 `Application` 也不是 `ReactApplication`，请在宿主 `Application` 中提供一个 public 的 `getReactHost()` 方法：
+
 ```kotlin
 import android.app.Application
 import com.facebook.react.ReactHost
@@ -5853,12 +6003,17 @@ class MainApplication : Application() {
   }
 }
 ```
+
 Pushy 会通过反射查找这个方法，宿主 `Application` 不需要实现 `ReactApplication`。
+
 :::warning
 仅传入 `jsBundleFilePath` 即可保证冷启动加载热更新版本；而要让新架构混编 App 在 `switchVersion()`／`restartApp()` 时可靠地立即重载运行时，还需要暴露 `getReactHost()`。
 :::
+
 ### 旧架构或自定义 ReactInstanceManager
+
 如果你的混编方案仍然手动创建 `ReactInstanceManager`，请在这里设置 bundle 路径：
+
 ```kotlin
 import cn.reactnative.modules.update.UpdateContext
 
@@ -5875,9 +6030,13 @@ val reactInstanceManager = ReactInstanceManager.builder()
 
 UpdateContext.setCustomInstanceManager(reactInstanceManager)
 ```
+
 `setCustomInstanceManager` 的说明见 [API 文档](https://pushy.reactnative.cn/docs/api.md#updatecontextsetcustominstancemanagerreactinstancemanager-instancemanager)。新架构 App 请优先使用上面的 `ReactHost` 方式。
+
 ### 包裹 JS 根组件
+
 JS 端与普通 React Native 应用相同（详见[代码集成](https://pushy.reactnative.cn/docs/integration.md)）：
+
 ```tsx
 import { Platform } from "react-native";
 import { Pushy, UpdateProvider } from "react-native-update";
@@ -5898,16 +6057,19 @@ export default function Root() {
   );
 }
 ```
+
 `update.json` 由 `pushy createApp` 或 `pushy selectApp` 生成，请参阅[安装配置](https://pushy.reactnative.cn/docs/getting-started.md)中的「登录与创建应用」。
+
 ### 打包与发布
+
 1. 重新编译 React Native AAR，并确认宿主 App 引用的是新产物。
 2. 编译最终的宿主 APK／AAB。
 3. 使用 `pushy uploadApk` 或 `pushy uploadAab` 上传最终的宿主安装包（参阅[命令行工具](https://pushy.reactnative.cn/docs/cli.md)）。
 4. 发布热更新时，选择与最终宿主 App 的 `versionName` 和编译时间戳一致的原生包版本（参阅[发布热更新](https://pushy.reactnative.cn/docs/publish.md)）。
+
 :::info
 Pushy 只更新 JS bundle 和 JS 引用的静态资源。新增原生模块、修改 Kotlin／Java 代码、修改 Manifest 或 `.so` 等原生改动，仍需重新发布 AAR 和宿主 App。
 :::
-
 
 
 ---
@@ -6365,7 +6527,7 @@ Microsoft App Center（含 CodePush）已于 2025 年 3 月 31 日停止服务�
 
 完整的概念、命令与 API 对照见[从 CodePush 迁移](https://pushy.reactnative.cn/docs/migrate-from-codepush.md)。
 
-如果使用支持 Skills 的 AI 编程工具，可以先[安装 react-native-update Skill](https://pushy.reactnative.cn/docs/skills.md)，让 AI 自动完成大部分改动。
+如果使用 AI 编程工具，可以复制[AI 接入提示词](https://pushy.reactnative.cn/docs/skills.md)，让 AI 完成大部分改动。
 
 ***
 
@@ -6556,13 +6718,13 @@ Microsoft App Center（含 CodePush）已于 2025 年 3 月 31 日停止服务�
 
 可以的。请对照[价格表](https://pushy.reactnative.cn/pricing.md)，将对应版本的款项转账至：
 
-| 公司名称  | 武汉青罗网络科技有限公司     |
-| ----- | ---------------- |
-| 账号    | 8888888048825564 |
-| 开户行名称 | 浙江网商银行           |
-| 开户地区  | 浙江省杭州市           |
-| 支行名称  | 浙江网商银行股份有限公司     |
-| 联行号   | 323331000001     |
+| 公司名称 | 武汉青罗网络科技有限公司 |
+| - | - |
+| 账号 | 8888888048825564 |
+| 开户行名称 | 浙江网商银行 |
+| 开户地区 | 浙江省杭州市 |
+| 支行名称 | 浙江网商银行股份有限公司 |
+| 联行号 | 323331000001 |
 
 转账完成后请截图发送至 [hi@charmlot.com](mailto:hi@charmlot.com) ，并写明注册邮箱，我们将在一个工作日内开通对应服务。
 
@@ -6587,11 +6749,11 @@ Microsoft App Center（含 CodePush）已于 2025 年 3 月 31 日停止服务�
 当前价格如下表：
 
 | 服务版本 | 日均总热更查询次数 | 价格（元/年） |
-| ---- | --------- | ------- |
-| VIP1 | 1000 万次   | 30000   |
-| VIP2 | 5000 万次   | 60000   |
-| VIP3 | 1 亿次      | 120000  |
-| VIP4 | 1 亿次以上    | 请联系客服   |
+| - | - | - |
+| VIP1 | 1000 万次 | 30000 |
+| VIP2 | 5000 万次 | 60000 |
+| VIP3 | 1 亿次 | 120000 |
+| VIP4 | 1 亿次以上 | 请联系客服 |
 
 具体试用和对接请联系 QQ 客服 34731408
 
@@ -6605,9 +6767,29 @@ url: https://pushy.reactnative.cn/docs/changelog.md
 
 # 更新日志
 
-本页由 [GitHub Releases](https://github.com/reactnativecn/react-native-update/releases) 自动生成，列出最近的 22 个版本。更早的版本请查看 GitHub Releases。
+本页由 [GitHub Releases](https://github.com/reactnativecn/react-native-update/releases) 自动生成，列出最近的 23 个版本。更早的版本请查看 GitHub Releases。
 
 升级原生依赖后需要重新打包并上传原生包，参见[发布热更新](https://pushy.reactnative.cn/docs/publish.md)。
+
+## v10.63.1
+
+发布于 2026-12-14
+
+### 修复
+
+- **更新服务器较慢或无法访问时（例如在海外），减少多余请求。**
+  - 备用端点列表（`queryUrls`，默认托管在 gitee 和 jsDelivr）现在只在所有 `main` 端点都失败后才拉取。之前第一个端点失败或超时就会拉取。
+  - 每次检查最多拉取一次列表，不再每轮失败后重复拉取。
+
+### 行为变化
+
+- **连续失败后暂停切回前台的检查。** 从连续第二次检查失败起，切回前台时的自动检查依次暂停 1、5、30 分钟，被暂停的检查会让 `afterCheckUpdate` 收到 `skipped`。启动检查和手动调用 `checkUpdate()` 不受影响，任意一次检查成功即结束暂停。
+
+如果不希望访问备用列表的域名，可将 `server.queryUrls` 设为 `[]`。
+
+这次只改了 JavaScript，应用使用这个 SDK 版本后可通过热更新生效，不需要重新打原生包，也不需要改服务端或 CLI。
+
+[完整变更](https://github.com/reactnativecn/react-native-update/compare/v10.63.0...v10.63.1)
 
 ## v10.63.0
 
