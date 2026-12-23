@@ -1,7 +1,7 @@
 ---
 order: 1
 title: 用 AI 接入 React Native 热更新
-description: 复制一段提示词，让 Claude Code、Cursor、Codex 等 AI 编程工具读取 Pushy 最新文档，自动完成 React Native / Expo 项目的热更新接入，并附校对清单。
+description: 复制一段提示词，让 Claude Code、Cursor、Codex 等 AI 编程工具读取 Pushy 最新文档，自动完成 React Native / Expo 项目的热更新接入。
 type: 快速开始
 ---
 
@@ -11,7 +11,7 @@ type: 快速开始
 
 1. 在 AI 编程工具中打开 React Native / Expo 项目的根目录。
 2. 复制下面的提示词发给 AI。
-3. 用[校对清单](#校对清单)检查改动，再打 Release 包验证。
+3. 检查 AI 列出的改动，再打 Release 包验证一次热更新；Debug 模式下无法验证。
 
 ## 接入提示词
 
@@ -75,22 +75,13 @@ type: 快速开始
 
 如果要让 AI 查询线上的发布状态、灰度比例或某台设备为什么没收到更新，请使用 [MCP 服务](/docs/mcp)。
 
-## 校对清单
-
-- `update.json` 中有每个目标平台的 `appKey`，并已提交到仓库；`.update` 含登录信息，不能提交。
-- iOS 的 Release 分支返回 `RCTPushy.bundleURL()`，Android 使用 `UpdateContext.getBundleUrl(...)`。
-- 全应用只有一个 `Pushy` 客户端和一个 `UpdateProvider`。
-- Expo 项目没有同时安装 `expo-updates`。
-- 修改原生代码后重新打包，并把实际分发的安装包上传为原生基线。
-- 在 Release 包中完成一次检查、下载和切换；Debug 模式不能验证应用热更新。
-
 ## 何时直接看手动文档
 
 工程是混编原生项目、monorepo 或目录高度定制，或者原生构建本身已经报错时，建议直接按[安装配置](/docs/getting-started)和[代码集成](/docs/integration)逐步操作。
 
 ## 已安装 react-native-update Skill 的用户
 
-`react-native-update` Skill 已停止维护，内容不再随 SDK 更新。建议卸载，改用上面的提示词：
+`react-native-update` Skill 已停止维护，内容不再随 SDK 更新，继续保留可能让 AI 参考过期的用法。建议运行下面的命令卸载；之后需要 AI 协助时，直接复制本页的[接入提示词](#接入提示词)或[其他场景的提示词](#其他场景的提示词)即可，无需安装 Skill。
 
 ```bash
 npx skills remove react-native-update
