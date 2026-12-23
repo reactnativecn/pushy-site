@@ -15,7 +15,7 @@
 ## 文档
 
 - [产品简介](https://pushy.reactnative.cn/docs/intro.md): Pushy（react-native-update）是专为 React Native 打造的热更新服务：bsdiff/hdiff 增量包通常仅几十 KB，国内外 CDN 分发，崩溃自动回滚，支持 iOS、Android、鸿蒙与新架构。
-- [用 AI 接入 React Native 热更新](https://pushy.reactnative.cn/docs/skills.md): 复制一段提示词，让 Claude Code、Cursor、Codex 等 AI 编程工具读取 Pushy 最新文档，自动完成 React Native / Expo 项目的热更新接入，并附校对清单。
+- [用 AI 接入 React Native 热更新](https://pushy.reactnative.cn/docs/skills.md): 复制一段提示词，让 Claude Code、Cursor、Codex 等 AI 编程工具读取 Pushy 最新文档，自动完成 React Native / Expo 项目的热更新接入。
 - [安装配置](https://pushy.reactnative.cn/docs/getting-started.md): 在 React Native 或 Expo 项目中安装 react-native-update 与命令行工具，完成 iOS、Android、鸿蒙的原生配置，为接入 Pushy 热更新做好准备。
 - [代码集成](https://pushy.reactnative.cn/docs/integration.md): 在 React Native 应用中获取 appKey、初始化 Pushy 客户端并用 UpdateProvider 包裹应用，配置检查、下载和应用热更新的策略。
 - [发布热更新](https://pushy.reactnative.cn/docs/publish.md): Pushy 热更新发布流程：上传 apk/aab/ipa/app 原生基准包、打包并发布热更新版本，以及灰度发布与强制启动（救砖）的使用方法。
