@@ -1,9 +1,33 @@
 "use strict";(self.rspackChunkpushy_site=self.rspackChunkpushy_site||[]).push([["j"],{UJ(e,d,r){r.N(d);var i=r.r("X"),c=r.r("l");function s(e){let d={a:"a",blockquote:"blockquote",code:"code",h1:"h1",h2:"h2",h3:"h3",li:"li",p:"p",strong:"strong",ul:"ul",...c.R(),...e.components};return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsxs)(d.h1,{id:"更新日志",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#更新日志",children:"#"}),"更新日志"]}),`
-`,(0,i.jsxs)(d.p,{children:["本页由 ",(0,i.jsx)(d.a,{href:"https://github.com/reactnativecn/react-native-update/releases",rel:"noopener noreferrer",target:"_blank",children:"GitHub Releases"})," 自动生成，列出最近的 23 个版本。更早的版本请查看 GitHub Releases。"]}),`
+`,(0,i.jsxs)(d.p,{children:["本页由 ",(0,i.jsx)(d.a,{href:"https://github.com/reactnativecn/react-native-update/releases",rel:"noopener noreferrer",target:"_blank",children:"GitHub Releases"})," 自动生成，列出最近的 24 个版本。更早的版本请查看 GitHub Releases。"]}),`
 `,(0,i.jsxs)(d.p,{children:["升级原生依赖后需要重新打包并上传原生包，参见",(0,i.jsx)(d.a,{href:"/docs/publish.html",children:"发布热更新"}),"。"]}),`
+`,(0,i.jsxs)(d.h2,{id:"v10640",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#v10640",children:"#"}),"v10.64.0"]}),`
+`,(0,i.jsx)(d.p,{children:"发布于 2026-12-23"}),`
+`,(0,i.jsxs)(d.h3,{id:"新功能",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#新功能",children:"#"}),"新功能"]}),`
+`,(0,i.jsxs)(d.ul,{children:[`
+`,(0,i.jsxs)(d.li,{children:[(0,i.jsx)(d.strong,{children:"iOS 支持 Swift Package Manager。"}),` React Native 0.89 与 Expo SDK 59 的新项目默认使用 SwiftPM，不再使用 CocoaPods，现在两种方式都会自动链接本库。CocoaPods 项目不受影响。
+`,(0,i.jsxs)(d.ul,{children:[`
+`,(0,i.jsx)(d.li,{children:"Expo 项目无需编写原生代码。"}),`
+`,(0,i.jsxs)(d.li,{children:["裸 React Native 项目中，Swift 使用 ",(0,i.jsx)(d.code,{children:"import RNUpdate"}),"（CocoaPods 下为 ",(0,i.jsx)(d.code,{children:"import react_native_update"}),"），Objective-C 使用 ",(0,i.jsx)(d.code,{children:"#import <RNUpdate/RCTPushy.h>"}),"。"]}),`
+`,(0,i.jsxs)(d.li,{children:["如果添加本库之前项目已在使用 SwiftPM，请执行一次 ",(0,i.jsx)(d.code,{children:"npx react-native spm update"}),"（Expo 项目执行 ",(0,i.jsx)(d.code,{children:"npx expo prebuild"}),"）。它会加入生成 ",(0,i.jsx)(d.code,{children:"pushy_build_time.txt"})," 的构建阶段，命令行工具上传 IPA 时需要该文件。"]}),`
+`,(0,i.jsx)(d.li,{children:"SwiftPM 下 ZipArchive 限定为 2.4.x，因为 2.5 起要求 iOS 15.5。如果其他依赖包要求 2.5 及以上版本，会与本库冲突。"}),`
+`]}),`
+`]}),`
+`]}),`
+`,(0,i.jsxs)(d.h3,{id:"修复",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复",children:"#"}),"修复"]}),`
+`,(0,i.jsxs)(d.ul,{children:[`
+`,(0,i.jsxs)(d.li,{children:[(0,i.jsxs)(d.strong,{children:["iOS：缺少 ",(0,i.jsx)(d.code,{children:"pushy_build_time.txt"})," 时，重新构建的应用不再残留旧热更。"]})," 原来的回退只看 ",(0,i.jsx)(d.code,{children:"Info.plist"}),"，而增量构建可能不会更新它；现在同时参考可执行文件和 ",(0,i.jsx)(d.code,{children:"main.jsbundle"}),"。"]}),`
+`]}),`
+`,(0,i.jsxs)(d.h3,{id:"其他",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#其他",children:"#"}),"其他"]}),`
+`,(0,i.jsxs)(d.ul,{children:[`
+`,(0,i.jsxs)(d.li,{children:["仓库已迁移到 ",(0,i.jsx)(d.a,{href:"https://github.com/react-native-update/react-native-update",rel:"noopener noreferrer",target:"_blank",children:"react-native-update/react-native-update"}),"，默认的 jsDelivr 备用端点列表随之更新，旧地址仍可使用。"]}),`
+`,(0,i.jsxs)(d.li,{children:["鸿蒙：",(0,i.jsx)(d.code,{children:"PushyPackageCompat"})," 标记为弃用，请改为在 ",(0,i.jsx)(d.code,{children:".ets"})," 文件中从 ",(0,i.jsx)(d.code,{children:"pushy"})," 引入 ",(0,i.jsx)(d.code,{children:"PushyPackage"}),"。"]}),`
+`]}),`
+`,(0,i.jsx)(d.p,{children:"iOS 的改动需要重新打原生包，不需要改服务端或 CLI。"}),`
+`,(0,i.jsx)(d.p,{children:(0,i.jsx)(d.a,{href:"https://github.com/react-native-update/react-native-update/compare/v10.63.1...v10.64.0",rel:"noopener noreferrer",target:"_blank",children:"完整变更"})}),`
 `,(0,i.jsxs)(d.h2,{id:"v10631",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#v10631",children:"#"}),"v10.63.1"]}),`
 `,(0,i.jsx)(d.p,{children:"发布于 2026-12-14"}),`
-`,(0,i.jsxs)(d.h3,{id:"修复",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复",children:"#"}),"修复"]}),`
+`,(0,i.jsxs)(d.h3,{id:"修复-1",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-1",children:"#"}),"修复"]}),`
 `,(0,i.jsxs)(d.ul,{children:[`
 `,(0,i.jsxs)(d.li,{children:[(0,i.jsx)(d.strong,{children:"更新服务器较慢或无法访问时（例如在海外），减少多余请求。"}),`
 `,(0,i.jsxs)(d.ul,{children:[`
@@ -29,7 +53,7 @@
 `,(0,i.jsx)(d.p,{children:"这次只改了 JavaScript，应用使用这个 SDK 版本后可通过热更新生效，不需要重新打原生包，也不需要改服务端或 CLI。"}),`
 `,(0,i.jsxs)(d.h2,{id:"v10623",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#v10623",children:"#"}),"v10.62.3"]}),`
 `,(0,i.jsx)(d.p,{children:"发布于 2026-11-03"}),`
-`,(0,i.jsxs)(d.h3,{id:"修复-1",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-1",children:"#"}),"修复"]}),`
+`,(0,i.jsxs)(d.h3,{id:"修复-2",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-2",children:"#"}),"修复"]}),`
 `,(0,i.jsxs)(d.ul,{children:[`
 `,(0,i.jsxs)(d.li,{children:[(0,i.jsx)(d.strong,{children:"Android：无界面启动后的误回滚。"})," 推送消息、HeadlessJS 任务等无界面启动会创建 React Native 实例，但不会挂载 ",(0,i.jsx)(d.code,{children:"UpdateProvider"}),"，因此无法标记成功。如果此时有更新在等待首次加载，这次启动会把机会用掉，下次启动就会回滚一个并没有出错的版本，客户端之后也会忽略该版本。"]}),`
 `]}),`
@@ -39,7 +63,7 @@
 `,(0,i.jsx)(d.p,{children:(0,i.jsx)(d.a,{href:"https://github.com/reactnativecn/react-native-update/compare/v10.62.2...v10.62.3",rel:"noopener noreferrer",target:"_blank",children:"完整变更"})}),`
 `,(0,i.jsxs)(d.h2,{id:"v10622",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#v10622",children:"#"}),"v10.62.2"]}),`
 `,(0,i.jsx)(d.p,{children:"发布于 2026-11-03"}),`
-`,(0,i.jsxs)(d.h3,{id:"修复-2",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-2",children:"#"}),"修复"]}),`
+`,(0,i.jsxs)(d.h3,{id:"修复-3",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-3",children:"#"}),"修复"]}),`
 `,(0,i.jsxs)(d.ul,{children:[`
 `,(0,i.jsxs)(d.li,{children:[(0,i.jsx)(d.strong,{children:"Android：密度分包安装下的差量更新。"})," 通过 App Bundle 安装（Google Play 或 ",(0,i.jsx)(d.code,{children:"bundletool"}),"）时，设备上只有所在分包的图片密度。其他密度的拷贝条目会被当成内容漂移，导致整个补丁以 ",(0,i.jsx)(d.code,{children:"Bundled resource content mismatch (crc32)"})," 失败，然后回退全量包；没有全量包时更新失败。现在这些目标文件用该资源已安装的变体填充，补丁可以成功，之后设备密度变化时图片也能正常加载。"]}),`
 `]}),`
@@ -50,7 +74,7 @@
 `,(0,i.jsx)(d.p,{children:"发布于 2026-10-19"}),`
 `,(0,i.jsxs)(d.h3,{id:"发布类型声明不再发布-ts-源码",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#发布类型声明不再发布-ts-源码",children:"#"}),"发布类型声明，不再发布 TS 源码"]}),`
 `,(0,i.jsxs)(d.p,{children:["包里现在附带编译好的类型声明（",(0,i.jsx)(d.code,{children:"lib/typescript/*.d.ts"}),"），",(0,i.jsx)(d.code,{children:"package.json"})," 的 ",(0,i.jsx)(d.code,{children:"types"})," 指向它，不再指向 ",(0,i.jsx)(d.code,{children:"src/index.ts"}),"。应用跑 ",(0,i.jsx)(d.code,{children:"tsc --noEmit"})," 时不会再检查本包源码：",(0,i.jsx)(d.code,{children:"skipLibCheck"})," 重新生效，应用自己的编译选项（如 ",(0,i.jsx)(d.code,{children:"noUnusedLocals"}),"）和 React Native 类型版本的差异，都不会再在 ",(0,i.jsx)(d.code,{children:"react-native-update"})," 里报错。"]}),`
-`,(0,i.jsxs)(d.h3,{id:"修复-3",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-3",children:"#"}),"修复"]}),`
+`,(0,i.jsxs)(d.h3,{id:"修复-4",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-4",children:"#"}),"修复"]}),`
 `,(0,i.jsxs)(d.ul,{children:[`
 `,(0,i.jsxs)(d.li,{children:["在 React Native 0.88 类型、开启 ",(0,i.jsx)(d.code,{children:"noUnusedLocals"})," 的情况下，10.62.0 会让应用的 ",(0,i.jsx)(d.code,{children:"tsc"})," 报两个错误：",(0,i.jsx)(d.code,{children:"src/client.ts"})," 的 TS6133（未使用的私有 ",(0,i.jsx)(d.code,{children:"emitError"}),"）和 ",(0,i.jsx)(d.code,{children:"src/clientDownload.ts"})," 的 TS2349（对事件发射器的联合类型调用 ",(0,i.jsx)(d.code,{children:"addListener"}),"）。两处均已修复，运行时行为不变。"]}),`
 `]}),`
@@ -102,7 +126,7 @@
 `,(0,i.jsxs)(d.ul,{children:[`
 `,(0,i.jsxs)(d.li,{children:[(0,i.jsxs)(d.strong,{children:["Android 与鸿蒙的 ",(0,i.jsx)(d.code,{children:"prepareBundle"})," 可以设置超时"]}),"：",(0,i.jsx)(d.code,{children:"PushyRuntime.prepareBundle(context, timeoutMillis, callback)"})," 和 ",(0,i.jsx)(d.code,{children:"PushyFileJSBundleProvider.prepareBundle(timeoutMs)"}),"，iOS 此前已有。超时返回 ",(0,i.jsx)(d.code,{children:"failed"})," / ",(0,i.jsx)(d.code,{children:"timeout"}),"，流程继续在后台运行。不传超时时，Android 现在最多等 30 分钟（与 iOS 默认值相同），并发调用者也不再互相排队。"]}),`
 `]}),`
-`,(0,i.jsxs)(d.h3,{id:"修复-4",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-4",children:"#"}),"修复"]}),`
+`,(0,i.jsxs)(d.h3,{id:"修复-5",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-5",children:"#"}),"修复"]}),`
 `,(0,i.jsxs)(d.ul,{children:[`
 `,(0,i.jsxs)(d.li,{children:["iOS：原生流程和崩溃救援在激活版本前会校验 bundle 摘要（",(0,i.jsx)(d.code,{children:"CheckActivation"}),"），与 ",(0,i.jsx)(d.code,{children:"switchVersion"})," 和其他两端一致。"]}),`
 `,(0,i.jsx)(d.li,{children:"iOS 与鸿蒙：共享内核抛出的 C++ 异常会在 iOS 入口和鸿蒙 NAPI 回调处被捕获，不再穿透到运行时。启动状态无法解析时，iOS 回退到内置包。"}),`
@@ -130,7 +154,7 @@
 `,(0,i.jsxs)(d.li,{children:[(0,i.jsx)(d.strong,{children:"安装记录"}),"：三端统一原子写入（临时文件、fsync、rename、目录 fsync）。缺少 ",(0,i.jsx)(d.code,{children:"bundleSha256"})," 的 schema 1 记录不再被信任；记录在 current/last 中的版本激活前也会校验；计算 bundle 摘要失败会让安装失败。"]}),`
 `,(0,i.jsxs)(d.li,{children:[(0,i.jsx)(d.strong,{children:"归档限额"}),"：三端执行同一套检查：单条和整包都按精确的 100:1 压缩比限制，拒绝符号链接，任意层级的 ",(0,i.jsx)(d.code,{children:".pushy-"})," 保留名都拒绝。"]}),`
 `]}),`
-`,(0,i.jsxs)(d.h3,{id:"修复-5",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-5",children:"#"}),"修复"]}),`
+`,(0,i.jsxs)(d.h3,{id:"修复-6",children:[(0,i.jsx)(d.a,{className:"rp-header-anchor","aria-hidden":"true",tabIndex:"-1",href:"#修复-6",children:"#"}),"修复"]}),`
 `,(0,i.jsxs)(d.ul,{children:[`
 `,(0,i.jsxs)(d.li,{children:["iOS：使用 ",(0,i.jsx)(d.code,{children:"use_frameworks!"})," 时找不到 ",(0,i.jsx)(d.code,{children:"hpatch.h"}),"、编译失败的问题。"]}),`
 `,(0,i.jsxs)(d.li,{children:["iOS 15.4 以下（JSC）：复用原生检查缓存时因 ",(0,i.jsx)(d.code,{children:"Object.hasOwn"})," 抛错而被静默跳过的问题。"]}),`
@@ -322,4 +346,4 @@
 `,(0,i.jsx)(d.p,{children:"为 Pushy preset 新增更多 API 端点。"}),`
 `,(0,i.jsxs)(d.blockquote,{children:[`
 `,(0,i.jsxs)(d.p,{children:[(0,i.jsx)(d.strong,{children:"注意："})," 此 tag 的发布流程在 ",(0,i.jsx)(d.code,{children:"prepack"})," 阶段失败，因此从未发布到 npm。它已由包含其全部变更的 ",(0,i.jsx)(d.a,{href:"https://github.com/reactnativecn/react-native-update/releases/tag/v10.52.3",rel:"noopener noreferrer",target:"_blank",children:(0,i.jsx)(d.code,{children:"v10.52.3"})})," 取代。"]}),`
-`]})]})}function n(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:d}={...c.R(),...e.components};return d?(0,i.jsx)(d,{...e,children:(0,i.jsx)(s,{...e})}):s(e)}n.__RSPRESS_PAGE_META={},n.__RSPRESS_PAGE_META["docs%2Fchangelog.md"]={toc:[{id:"v10631",text:"v10.63.1",depth:2},{id:"修复",text:"修复",depth:3},{id:"行为变化",text:"行为变化",depth:3},{id:"v10630",text:"v10.63.0",depth:2},{id:"改进",text:"改进",depth:3},{id:"v10623",text:"v10.62.3",depth:2},{id:"修复-1",text:"修复",depth:3},{id:"v10622",text:"v10.62.2",depth:2},{id:"修复-2",text:"修复",depth:3},{id:"v10621",text:"v10.62.1",depth:2},{id:"发布类型声明不再发布-ts-源码",text:"发布类型声明，不再发布 TS 源码",depth:3},{id:"修复-3",text:"修复",depth:3},{id:"v10620",text:"v10.62.0",depth:2},{id:"三端统一的落盘格式",text:"三端统一的落盘格式",depth:3},{id:"行为变化-1",text:"行为变化",depth:3},{id:"接入方须知",text:"接入方须知",depth:3},{id:"v10610",text:"v10.61.0",depth:2},{id:"原生更新流程只用一个引擎",text:"原生更新流程只用一个引擎",depth:3},{id:"行为变化-2",text:"行为变化",depth:3},{id:"新增",text:"新增",depth:3},{id:"修复-4",text:"修复",depth:3},{id:"接入方须知-1",text:"接入方须知",depth:3},{id:"v10600",text:"v10.60.0",depth:2},{id:"三端共用一份原生内核",text:"三端共用一份原生内核",depth:3},{id:"修复-5",text:"修复",depth:3},{id:"接入方须知-2",text:"接入方须知",depth:3},{id:"v10592",text:"v10.59.2",depth:2},{id:"android应用内-apk-安装恢复可用",text:"Android：应用内 APK 安装恢复可用",depth:3},{id:"v10591",text:"v10.59.1",depth:2},{id:"原生内部整理",text:"原生内部整理",depth:3},{id:"androidpnpm-workspace-下的-expo-检测",text:"Android：pnpm workspace 下的 Expo 检测",depth:3},{id:"v10590",text:"v10.59.0",depth:2},{id:"原生宿主接口",text:"原生宿主接口",depth:3},{id:"v10581",text:"v10.58.1",depth:2},{id:"react-native-087-的-typescript-修复",text:"React Native 0.87 的 TypeScript 修复",depth:3},{id:"v10580",text:"v10.58.0",depth:2},{id:"支持-tvos-并提升-ios-启动可靠性",text:"支持 tvOS 并提升 iOS 启动可靠性",depth:3},{id:"v10571",text:"v10.57.1",depth:2},{id:"xcode-27-编译修复ios",text:"Xcode 27 编译修复（iOS）",depth:3},{id:"v10570",text:"v10.57.0",depth:2},{id:"原生配置与更新接口",text:"原生配置与更新接口",depth:3},{id:"兼容性与接入",text:"兼容性与接入",depth:3},{id:"测试与示例",text:"测试与示例",depth:3},{id:"v10561",text:"v10.56.1",depth:2},{id:"v10560",text:"v10.56.0",depth:2},{id:"安全加固",text:"安全加固",depth:3},{id:"稳定性",text:"稳定性",depth:3},{id:"需要留意的行为变化",text:"需要留意的行为变化",depth:3},{id:"类型文档与工具",text:"类型、文档与工具",depth:3},{id:"v10551",text:"v10.55.1",depth:2},{id:"问题修复",text:"问题修复",depth:3},{id:"v10550",text:"v10.55.0",depth:2},{id:"v10540",text:"v10.54.0",depth:2},{id:"v10531",text:"v10.53.1",depth:2},{id:"v10523",text:"v10.52.3",depth:2},{id:"修复-react-native-087-类型错误",text:"修复 React Native 0.87+ 类型错误",depth:3},{id:"pushy新增-api-端点",text:"Pushy：新增 API 端点",depth:3},{id:"v10522",text:"v10.52.2",depth:2}],title:"更新日志",headingTitle:"更新日志",frontmatter:{title:"更新日志",description:"react-native-update（Pushy 热更新 React Native SDK）版本更新日志：新功能、行为变更、问题修复与升级注意事项，最新版本 v10.63.1。",type:"其他"}},r.d(d,{},{default:n})}}]);
+`]})]})}function n(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},{wrapper:d}={...c.R(),...e.components};return d?(0,i.jsx)(d,{...e,children:(0,i.jsx)(s,{...e})}):s(e)}n.__RSPRESS_PAGE_META={},n.__RSPRESS_PAGE_META["docs%2Fchangelog.md"]={toc:[{id:"v10640",text:"v10.64.0",depth:2},{id:"新功能",text:"新功能",depth:3},{id:"修复",text:"修复",depth:3},{id:"其他",text:"其他",depth:3},{id:"v10631",text:"v10.63.1",depth:2},{id:"修复-1",text:"修复",depth:3},{id:"行为变化",text:"行为变化",depth:3},{id:"v10630",text:"v10.63.0",depth:2},{id:"改进",text:"改进",depth:3},{id:"v10623",text:"v10.62.3",depth:2},{id:"修复-2",text:"修复",depth:3},{id:"v10622",text:"v10.62.2",depth:2},{id:"修复-3",text:"修复",depth:3},{id:"v10621",text:"v10.62.1",depth:2},{id:"发布类型声明不再发布-ts-源码",text:"发布类型声明，不再发布 TS 源码",depth:3},{id:"修复-4",text:"修复",depth:3},{id:"v10620",text:"v10.62.0",depth:2},{id:"三端统一的落盘格式",text:"三端统一的落盘格式",depth:3},{id:"行为变化-1",text:"行为变化",depth:3},{id:"接入方须知",text:"接入方须知",depth:3},{id:"v10610",text:"v10.61.0",depth:2},{id:"原生更新流程只用一个引擎",text:"原生更新流程只用一个引擎",depth:3},{id:"行为变化-2",text:"行为变化",depth:3},{id:"新增",text:"新增",depth:3},{id:"修复-5",text:"修复",depth:3},{id:"接入方须知-1",text:"接入方须知",depth:3},{id:"v10600",text:"v10.60.0",depth:2},{id:"三端共用一份原生内核",text:"三端共用一份原生内核",depth:3},{id:"修复-6",text:"修复",depth:3},{id:"接入方须知-2",text:"接入方须知",depth:3},{id:"v10592",text:"v10.59.2",depth:2},{id:"android应用内-apk-安装恢复可用",text:"Android：应用内 APK 安装恢复可用",depth:3},{id:"v10591",text:"v10.59.1",depth:2},{id:"原生内部整理",text:"原生内部整理",depth:3},{id:"androidpnpm-workspace-下的-expo-检测",text:"Android：pnpm workspace 下的 Expo 检测",depth:3},{id:"v10590",text:"v10.59.0",depth:2},{id:"原生宿主接口",text:"原生宿主接口",depth:3},{id:"v10581",text:"v10.58.1",depth:2},{id:"react-native-087-的-typescript-修复",text:"React Native 0.87 的 TypeScript 修复",depth:3},{id:"v10580",text:"v10.58.0",depth:2},{id:"支持-tvos-并提升-ios-启动可靠性",text:"支持 tvOS 并提升 iOS 启动可靠性",depth:3},{id:"v10571",text:"v10.57.1",depth:2},{id:"xcode-27-编译修复ios",text:"Xcode 27 编译修复（iOS）",depth:3},{id:"v10570",text:"v10.57.0",depth:2},{id:"原生配置与更新接口",text:"原生配置与更新接口",depth:3},{id:"兼容性与接入",text:"兼容性与接入",depth:3},{id:"测试与示例",text:"测试与示例",depth:3},{id:"v10561",text:"v10.56.1",depth:2},{id:"v10560",text:"v10.56.0",depth:2},{id:"安全加固",text:"安全加固",depth:3},{id:"稳定性",text:"稳定性",depth:3},{id:"需要留意的行为变化",text:"需要留意的行为变化",depth:3},{id:"类型文档与工具",text:"类型、文档与工具",depth:3},{id:"v10551",text:"v10.55.1",depth:2},{id:"问题修复",text:"问题修复",depth:3},{id:"v10550",text:"v10.55.0",depth:2},{id:"v10540",text:"v10.54.0",depth:2},{id:"v10531",text:"v10.53.1",depth:2},{id:"v10523",text:"v10.52.3",depth:2},{id:"修复-react-native-087-类型错误",text:"修复 React Native 0.87+ 类型错误",depth:3},{id:"pushy新增-api-端点",text:"Pushy：新增 API 端点",depth:3},{id:"v10522",text:"v10.52.2",depth:2}],title:"更新日志",headingTitle:"更新日志",frontmatter:{title:"更新日志",description:"react-native-update（Pushy 热更新 React Native SDK）版本更新日志：新功能、行为变更、问题修复与升级注意事项，最新版本 v10.64.0。",type:"其他"}},r.d(d,{},{default:n})}}]);

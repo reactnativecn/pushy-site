@@ -2,9 +2,34 @@
 
 # 更新日志
 
-本页由 [GitHub Releases](https://github.com/reactnativecn/react-native-update/releases) 自动生成，列出最近的 23 个版本。更早的版本请查看 GitHub Releases。
+本页由 [GitHub Releases](https://github.com/reactnativecn/react-native-update/releases) 自动生成，列出最近的 24 个版本。更早的版本请查看 GitHub Releases。
 
 升级原生依赖后需要重新打包并上传原生包，参见[发布热更新](https://pushy.reactnative.cn/docs/publish.md)。
+
+## v10.64.0
+
+发布于 2026-12-23
+
+### 新功能
+
+- **iOS 支持 Swift Package Manager。** React Native 0.89 与 Expo SDK 59 的新项目默认使用 SwiftPM，不再使用 CocoaPods，现在两种方式都会自动链接本库。CocoaPods 项目不受影响。
+  - Expo 项目无需编写原生代码。
+  - 裸 React Native 项目中，Swift 使用 `import RNUpdate`（CocoaPods 下为 `import react_native_update`），Objective-C 使用 `#import <RNUpdate/RCTPushy.h>`。
+  - 如果添加本库之前项目已在使用 SwiftPM，请执行一次 `npx react-native spm update`（Expo 项目执行 `npx expo prebuild`）。它会加入生成 `pushy_build_time.txt` 的构建阶段，命令行工具上传 IPA 时需要该文件。
+  - SwiftPM 下 ZipArchive 限定为 2.4.x，因为 2.5 起要求 iOS 15.5。如果其他依赖包要求 2.5 及以上版本，会与本库冲突。
+
+### 修复
+
+- **iOS：缺少 `pushy_build_time.txt` 时，重新构建的应用不再残留旧热更。** 原来的回退只看 `Info.plist`，而增量构建可能不会更新它；现在同时参考可执行文件和 `main.jsbundle`。
+
+### 其他
+
+- 仓库已迁移到 [react-native-update/react-native-update](https://github.com/react-native-update/react-native-update)，默认的 jsDelivr 备用端点列表随之更新，旧地址仍可使用。
+- 鸿蒙：`PushyPackageCompat` 标记为弃用，请改为在 `.ets` 文件中从 `pushy` 引入 `PushyPackage`。
+
+iOS 的改动需要重新打原生包，不需要改服务端或 CLI。
+
+[完整变更](https://github.com/react-native-update/react-native-update/compare/v10.63.1...v10.64.0)
 
 ## v10.63.1
 

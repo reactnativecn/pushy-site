@@ -36,7 +36,7 @@
 - [CI/CD 自动发布热更新](https://pushy.reactnative.cn/docs/cicd.md): 在 GitHub Actions、GitLab CI、Jenkins 与 Fastlane 中使用 PUSHY_API_TOKEN 非交互式自动上传原生基准包、打包发布热更新、灰度放量与 --dryRun 预览。
 - [热更新不生效与回滚排查](https://pushy.reactnative.cn/docs/troubleshooting.md): 系统排查 React Native 热更新常见问题：检查不到更新、编译时间戳不匹配、热更重启后回滚、Android 白屏、图片资源不显示以及强制启动救砖。
 - [常见问题](https://pushy.reactnative.cn/docs/faq.md): Pushy 热更新常见问题：能否上架 App Store、海外能否使用、哪些修改可以热更新、回滚原因排查，以及配额、付费与发票等问题解答。
-- [更新日志](https://pushy.reactnative.cn/docs/changelog.md): react-native-update（Pushy 热更新 React Native SDK）版本更新日志：新功能、行为变更、问题修复与升级注意事项，最新版本 v10.63.1。
+- [更新日志](https://pushy.reactnative.cn/docs/changelog.md): react-native-update（Pushy 热更新 React Native SDK）版本更新日志：新功能、行为变更、问题修复与升级注意事项，最新版本 v10.64.0。
 
 ## 价格
 
